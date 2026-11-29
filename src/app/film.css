@@ -2,12 +2,13 @@
    app.css, theme.css and dashboard.css. Only looks: no layout of flows, texts or functions changes.
    Same variables as on the landing page. */
 @import '@fontsource/newsreader/400.css';
+@import '../styles/grain.css'; /* fine film grain (.grain) */
 
 .app {
   --film: #0B0B0C;
   --papier: #F4F1EA;
   --tinte: #1D1D1F;
-  --warmgrau: #8A867E;
+  --warmgrau: #6F6B63;
   --linie: #E3DED3;
   --linie-dunkel: #2A2A2E;
   --blau: #0066CC;
@@ -340,16 +341,7 @@
   background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.75));
   pointer-events: none;
 }
-.login-film .film-grain {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
+.login-film .grain { z-index: 2; }
 .login-film__claim {
   position: absolute;
   left: clamp(32px, 4vw, 64px);
@@ -381,7 +373,7 @@
 }
 .app .empty-film__img { position: relative; display: block; overflow: hidden; isolation: isolate; }
 .app .empty-film__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(0.965); }
-.app .empty-film__img .film-grain { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; image-rendering: pixelated; mix-blend-mode: overlay; pointer-events: none; }
+.app .empty-film__img .grain { z-index: 1; }
 .app .empty-film__text { display: grid; gap: 8px; justify-items: start; }
 .app .empty-film__title { margin: 0; font: 400 30px / 1.1 var(--serif); letter-spacing: -0.02em; color: var(--tinte); }
 .app .empty-film__text p:not(.empty-film__title) { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-muted); }

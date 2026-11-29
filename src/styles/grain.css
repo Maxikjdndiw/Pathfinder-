@@ -1,0 +1,27 @@
+/* Fine film grain (replaces the old canvas FilmGrain): one SVG noise tile (public/film/grain.svg),
+   laid over pictures and films with mix-blend-mode overlay. Strength via --grain (default 0.6).
+   The tile jumps between 8 offsets, 8 times a second; with reduced motion it stands still. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image: url('/film/grain.svg');
+  background-size: 220px;
+  mix-blend-mode: overlay;
+  opacity: var(--grain, 0.6);
+  animation: grain-shift 1s steps(1) infinite;
+}
+@keyframes grain-shift {
+  0% { background-position: 0 0; }
+  12.5% { background-position: -73px 41px; }
+  25% { background-position: 96px -58px; }
+  37.5% { background-position: -18px -102px; }
+  50% { background-position: 64px 87px; }
+  62.5% { background-position: -105px -12px; }
+  75% { background-position: 29px 70px; }
+  87.5% { background-position: -46px -84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}

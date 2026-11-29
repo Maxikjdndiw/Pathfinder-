@@ -75,7 +75,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
 }
 
 /** the photo, covering the picture area, in greyscale with a little more contrast (like the films) */
-function photoLayer(photo: HTMLImageElement | null): HTMLCanvasElement {
+function photoLayer(photo: HTMLImageElement | null, grain: HTMLImageElement | null): HTMLCanvasElement {
   const [c, ctx] = canvas(IW, IH);
   ctx.fillStyle = '#222224';
   ctx.fillRect(0, 0, IW, IH);
@@ -98,32 +98,31 @@ function photoLayer(photo: HTMLImageElement | null): HTMLCanvasElement {
       /* not readable: the photo stays as it is */
     }
   }
-  // film grain over the picture (random grey values, overlay, 0.2)
-  const [n, nctx] = canvas(IW / 2, IH / 2);
-  const noise = nctx.createImageData(n.width, n.height);
-  const px = new Uint32Array(noise.data.buffer);
-  for (let i = 0; i < px.length; i++) {
-    const g = (Math.random() * 256) | 0;
-    px[i] = 0xff000000 | (g << 16) | (g << 8) | g;
+  // the same fine film grain as on the site (public/film/grain.svg, 220 px tiles, overlay, 0.5
+  // like the picture on the test result card), at a random offset
+  const pattern = grain ? ctx.createPattern(grain, 'repeat') : null;
+  if (pattern) {
+    const ox = Math.round(Math.random() * 220);
+    const oy = Math.round(Math.random() * 220);
+    ctx.save();
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.globalAlpha = 0.5;
+    ctx.translate(-ox, -oy);
+    ctx.fillStyle = pattern;
+    ctx.fillRect(ox, oy, IW, IH);
+    ctx.restore();
   }
-  nctx.putImageData(noise, 0, 0);
-  ctx.save();
-  ctx.globalCompositeOperation = 'overlay';
-  ctx.globalAlpha = 0.2;
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(n, 0, 0, IW, IH);
-  ctx.restore();
   return c;
 }
 
 /** the polaroid, flat, as an image */
-function polaroid(d: PosterData, photo: HTMLImageElement | null): HTMLCanvasElement {
+function polaroid(d: PosterData, photo: HTMLImageElement | null, grain: HTMLImageElement | null): HTMLCanvasElement {
   const [c, ctx] = canvas(CW, CH);
   ctx.fillStyle = FRAME;
   ctx.fillRect(0, 0, CW, CH);
   ctx.save();
   ctx.translate(BORDER, BORDER);
-  ctx.drawImage(photoLayer(photo), 0, 0);
+  ctx.drawImage(photoLayer(photo, grain), 0, 0);
 
   // dark at the top for the label, much darker towards the bottom for the text
   const top = ctx.createLinearGradient(0, 0, 0, IH * 0.25);
@@ -311,7 +310,7 @@ export async function renderPoster(d: PosterData): Promise<Blob> {
     new Promise((r) => setTimeout(r, 3000)),
   ]);
   await document.fonts.ready;
-  const [photo, mark] = await Promise.all([loadImg(d.photo), loadImg('/pathfinder-mark-dark.svg')]);
+  const [photo, mark, grain] = await Promise.all([loadImg(d.photo), loadImg('/pathfinder-mark-dark.svg'), loadImg('/film/grain.svg')]);
 
   const [c, ctx] = canvas(W, H);
   ctx.fillStyle = FILM;
@@ -333,7 +332,7 @@ export async function renderPoster(d: PosterData): Promise<Blob> {
   ctx.textBaseline = 'alphabetic';
 
   // the polaroid
-  drawTilted(ctx, polaroid(d, photo), W / 2, 960);
+  drawTilted(ctx, polaroid(d, photo, grain), W / 2, 960);
 
   // bottom: the question left, the address right
   ctx.fillStyle = PAPER;

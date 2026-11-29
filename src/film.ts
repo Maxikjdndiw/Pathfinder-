@@ -6,7 +6,7 @@
  * - sections fade in with a light blur when they come into view
  * - the navigation turns white while it sits over the dark hero
  */
-import { mountFilmGrain } from './components/film-grain';
+import { mountGrain } from './components/film-grain';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // data saver: posters only
@@ -131,14 +131,11 @@ export function initFilmNav(): void {
   });
 }
 
-/* 5. film grain (src/components/film-grain.ts): only on pictures and films. Paper sections and
-   dark areas without a film (Netzwerk background, footer) stay smooth. */
+/* 5. fine film grain (src/components/film-grain.ts, src/styles/grain.css): only on pictures and
+   films. Films 0.6, photos 0.5. Paper sections and plain dark areas stay smooth. */
 export function initFilmGrain(): void {
-  const hosts = [
-    ...document.querySelectorAll<HTMLElement>('.film-bg'), // background films: hero, Warum, quote
-    ...document.querySelectorAll<HTMLElement>('[data-film-dialog]'), // the launch film
-    ...document.querySelectorAll<HTMLElement>('.polaroid__img'), // polaroids (and their clip)
-    ...document.querySelectorAll<HTMLElement>('.network__canvas'), // globe photos
-  ];
-  hosts.forEach((el) => mountFilmGrain(el));
+  document.querySelectorAll<HTMLElement>('.film-bg').forEach((el) => mountGrain(el, 0.6)); // hero, Warum, quote
+  document.querySelectorAll<HTMLElement>('[data-film-dialog]').forEach((el) => mountGrain(el, 0.6)); // the launch film
+  document.querySelectorAll<HTMLElement>('.polaroid__img').forEach((el) => mountGrain(el, 0.5)); // polaroids (and their clip)
+  document.querySelectorAll<HTMLElement>('.network__canvas').forEach((el) => mountGrain(el, 0.5)); // globe photos
 }

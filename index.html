@@ -33,26 +33,34 @@
     })();
   </script>
   <script type="module" src="/src/main.ts"></script>
-  <!-- title sequence: black with grain, the logo fades in, then "Pathfinder DE" in Newsreader,
-       a soft fade into the hero. At most 1.2 s, once per session, never with reduced motion,
-       never waits for the film or anything else. -->
+  <!-- title sequence: black with grain, the logo fades in, then "Pathfinder DE" in Newsreader.
+       If the intro clip (/film/intro.mp4, 4 s, silent: browsers only autoplay muted) starts in
+       time, it plays over it in full; then a soft fade into the hero. Once per session, never with
+       reduced motion; a click or a key skips it. If the clip does not start within 1.5 s, the
+       sequence ends as before without it, so the page never waits for it. -->
   <style>
     .intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 18px; background: #0B0B0C; transition: opacity 0.4s ease; }
-    .intro__grain { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; mix-blend-mode: screen; opacity: 0.2; pointer-events: none; }
+    /* fine film grain, as .grain in src/styles/grain.css (inline here, the intro shows before the page styles) */
+    .intro__grain { position: absolute; inset: 0; pointer-events: none; background-image: url('/film/grain.svg'); background-size: 220px; mix-blend-mode: overlay; opacity: 0.6; animation: intro-grain 1s steps(1) infinite; }
+    @keyframes intro-grain { 0% { background-position: 0 0; } 12.5% { background-position: -73px 41px; } 25% { background-position: 96px -58px; } 37.5% { background-position: -18px -102px; } 50% { background-position: 64px 87px; } 62.5% { background-position: -105px -12px; } 75% { background-position: 29px 70px; } 87.5% { background-position: -46px -84px; } }
     .intro__logo { position: relative; width: 44px; height: 44px; opacity: 0; transform: scale(0.94); animation: intro-in 0.45s ease-out 0.05s forwards; }
     .intro__logo svg { width: 100%; height: 100%; }
     .intro__logo [fill="#1D1D1F"] { fill: #F4F1EA; }
     .intro__logo [fill="#6E6E73"] { fill: #ABA79E; }
     .intro__name { position: relative; margin: 0; color: #F4F1EA; font: 400 30px/1 'Newsreader', Georgia, serif; letter-spacing: -0.02em; opacity: 0; transform: translateY(6px); animation: intro-in 0.45s ease-out 0.25s forwards; }
+    .intro__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0B0B0C; opacity: 0; transition: opacity 0.35s ease; }
+    .intro.is-film .intro__video { z-index: 1; opacity: 1; }
+    .intro.is-film .intro__grain { z-index: 2; }
     .intro.is-out { opacity: 0; pointer-events: none; }
     @keyframes intro-in { to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
   </style>
 </head>
 <body>
-  <div class="intro" id="intro" aria-hidden="true"><canvas class="intro__grain"></canvas><div class="intro__logo"><!--brand-mark--></div><p class="intro__name">Pathfinder DE</p></div>
+  <div class="intro" id="intro" aria-hidden="true"><video class="intro__video" muted playsinline preload="auto" poster="/film/intro-poster.jpg"></video><div class="intro__grain"></div><div class="intro__logo"><!--brand-mark--></div><p class="intro__name">Pathfinder DE</p></div>
   <script>
-    /* the title sequence: once per session, gone after 1.2 s at the latest, skipped with reduced motion */
+    /* the title sequence: once per session, skipped with reduced motion; with the intro clip
+       about 4.5 s, without it 1.2 s; a click or a key skips it */
     (function () {
       var el = document.getElementById('intro');
       var seen = false;
@@ -60,23 +68,29 @@
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (seen || reduce) { el.remove(); return; }
       document.documentElement.style.overflow = 'hidden';
-      // film grain: random grey values at half size, about 12 frames a second
-      var c = el.querySelector('canvas'), ctx = c.getContext && c.getContext('2d'), t = 0;
-      if (ctx) {
-        c.width = Math.ceil(innerWidth / 2); c.height = Math.ceil(innerHeight / 2);
-        var img = ctx.createImageData(c.width, c.height), px = new Uint32Array(img.data.buffer);
-        var draw = function () {
-          for (var i = 0; i < px.length; i++) { var g = (Math.random() * 256) | 0; px[i] = 0xff000000 | (g << 16) | (g << 8) | g; }
-          ctx.putImageData(img, 0, 0);
-        };
-        draw(); t = setInterval(draw, 80);
-      }
-      // 0.8 s on screen, then a 0.4 s fade into the hero: 1.2 s in all
-      setTimeout(function () {
+      var done = false, playing = false;
+      function out() {
+        if (done) return; done = true;
         el.classList.add('is-out');
         document.documentElement.style.overflow = '';
-        setTimeout(function () { clearInterval(t); el.remove(); }, 400);
-      }, 800);
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      var video = el.querySelector('video');
+      var saveData = navigator.connection && navigator.connection.saveData;
+      if (video && !saveData) {
+        video.addEventListener('playing', function () { playing = true; el.classList.add('is-film'); }, { once: true });
+        video.addEventListener('ended', out);
+        video.src = '/film/intro.mp4';
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { /* autoplay blocked: without the clip */ });
+      }
+      // without the clip (not started within 1.5 s): end as before, after the logo
+      setTimeout(function () { if (!playing) out(); }, 1500);
+      // with the clip: never longer than its 4 s plus a little loading time
+      setTimeout(out, 6000);
+      // a click or a key skips it
+      el.addEventListener('click', out);
+      window.addEventListener('keydown', out, { once: true });
     })();
   </script>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -108,7 +122,7 @@
           <p class="hero__sub">Berufe, Unis und Stipendien, von denen dir keiner erzählt. Und Hilfe, um dort hinzukommen.</p>
           <div class="hero__actions cta-pair">
             <a class="cta-editorial" data-signup href="%SIGNUP_URL%">Kostenlos mitmachen<svg class="cta-editorial__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
-            <button class="film-play" type="button" data-film-open aria-haspopup="dialog"><span class="film-play__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>Film ansehen (0:50)</button>
+            <button class="film-play" type="button" data-film-open aria-haspopup="dialog"><span class="film-play__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>Film ansehen (0:54)</button>
           </div>
         </div>
       </div>
@@ -479,8 +493,8 @@
     <section class="section cta" id="signup" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta__panel">
-          <!-- Grainient (src/grainient/grainient.js); the panel's CSS gradient is the fallback -->
-          <div class="cta__grain" id="cta-grain" aria-hidden="true"></div>
+          <!-- film look: blue light from the top right over film black (src/styles/film.css), fine grain on top -->
+          <div class="grain cta__film-grain" style="--grain: 1" aria-hidden="true"></div>
           <div class="cta__inner">
             <h2 class="display-2" id="cta-title" data-reveal>Sei bei der kostenlosen Pilotphase dabei.</h2>
             <p class="lead" data-reveal>Wir melden uns, sobald es losgeht.</p>

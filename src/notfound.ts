@@ -5,10 +5,10 @@
 import './styles/index.css';
 import './styles/film.css';
 import { initNavGlass, initNavWave, initSignupLinks } from './common';
-import { mountFilmGrain } from './components/film-grain';
+import { mountGrain } from './components/film-grain';
 
 initSignupLinks();
 initNavGlass();
 initNavWave();
 const grain = document.querySelector<HTMLElement>('[data-notfound-grain]');
-if (grain) mountFilmGrain(grain);
+if (grain) mountGrain(grain, 0.6);

@@ -7,14 +7,14 @@
  * - saving (a "Speichern" or "Zu Meine Fristen hinzufügen" button): a short "GESPEICHERT" stamp on
  *   the card. It only listens; saving itself stays in main.ts (toggleSaved) exactly as it was.
  */
-import { mountFilmGrain } from '../components/film-grain';
+import { mountGrain } from '../components/film-grain';
 import { initLowerThirds } from '../components/lower-third';
 
 export function initAppFilmLook(): void {
   const panel = document.querySelector<HTMLElement>('[data-login-film]');
   const video = panel?.querySelector<HTMLVideoElement>('video[data-film-src]');
   if (panel && video) {
-    mountFilmGrain(panel);
+    mountGrain(panel, 0.6);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
     if (!reduce && !saveData) {

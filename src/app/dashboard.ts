@@ -7,7 +7,7 @@
 import './dashboard.css';
 import content from '../../app-data/dashboard.json';
 import { FIELD_LABEL, formatDate, OFFERS, TYP_LABEL, type Offer } from './offers';
-import { mountFilmGrain } from '../components/film-grain';
+import { mountGrain } from '../components/film-grain';
 
 interface TickerItem {
   id?: string;
@@ -440,7 +440,7 @@ export function renderDashboard(root: HTMLElement, ctx: DashboardContext): void 
   root.querySelectorAll<HTMLButtonElement>('[data-ask-chip]').forEach((b) => b.addEventListener('click', () => ctx.ask(b.textContent!.trim())));
   root.querySelector<HTMLButtonElement>('[data-ask-empty]')?.addEventListener('click', () => ctx.ask());
   // empty "Meine Fristen": the photo gets the film grain
-  root.querySelectorAll<HTMLElement>('[data-empty-grain]').forEach((el) => mountFilmGrain(el));
+  root.querySelectorAll<HTMLElement>('[data-empty-grain]').forEach((el) => mountGrain(el, 0.5));
   root.querySelector<HTMLButtonElement>('[data-dash="mentor"]')?.addEventListener('click', () => ctx.openMentor());
   root.querySelectorAll<HTMLButtonElement>('[data-unsave]').forEach((b) =>
     b.addEventListener('click', () => {

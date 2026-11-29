@@ -10,7 +10,7 @@ import { initSvgLiquidGlass } from './liquidGlass';
 import { mountResultCard } from './quiz/card';
 import { ARCHETYPES } from './quiz/content';
 import { initFilmBackgrounds, initFilmGrain, initFilmNav, initFilmOverlay, initSectionReveal } from './film';
-import { mountFilmGrain } from './components/film-grain';
+import { mountGrain } from './components/film-grain';
 import { initPolaroidClips } from './components/polaroid-clips';
 import { initLowerThirds, lowerThirdHTML, playLowerThird } from './components/lower-third';
 
@@ -322,7 +322,7 @@ if (exampleHost) {
   );
   // film look: the illustration as a film still, with the grain of the films
   const front = exampleHost.querySelector<HTMLElement>('.rc-front');
-  if (front) mountFilmGrain(front);
+  if (front) mountGrain(front, 0.5);
 }
 
 /* 11. Netzwerk section: tile list, bento effects; sphere + Three.js only near the viewport */
@@ -401,9 +401,7 @@ if (exampleHost) {
    Grainient, ported). WebGL2 only; each panel's CSS gradient stays underneath as the fallback. */
 {
   const panels: [string, Record<string, unknown>][] = [
-    // accent to its hover blue with the original grain (0.16, contrast 1.15)
-    // film look: grain only on pictures and films, so the pilot panel stays smooth
-    ['cta-grain', { colors: ['#004F9E', '#00559F', '#005AB4', '#0060C0', '#0066CC'], grainAmount: 0 }],
+    // the pilot panel no longer uses a Grainient: its film-look gradient and grain are in CSS
     // the same flow, light: surface grey to light accent, dark text reads above 4.5:1
     ['why-grain', { colors: ['#F5F5F7', '#F1F3F8', '#EDF1F9', '#EAF1FA', '#E8F1FB'], grainAmount: 0.14 }],
   ];

@@ -3,12 +3,13 @@
    only type, colours, backgrounds and films change. */
 @import '@fontsource/newsreader/400.css';
 @import '@fontsource/newsreader/400-italic.css';
+@import './grain.css'; /* fine film grain (.grain) */
 
 :root {
   --film: #0B0B0C;
   --papier: #F4F1EA;
   --tinte: #1D1D1F;
-  --warmgrau: #8A867E;
+  --warmgrau: #6F6B63;
   --linie: #E3DED3;
   --linie-dunkel: #2A2A2E;
   --blau: #0066CC;
@@ -38,22 +39,12 @@ html, body { background: var(--papier); }
   color: var(--ink);
 }
 
-/* ---------- grain: canvas FilmGrain (src/components/film-grain.ts), no image file ---------- */
-.film-grain {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
+/* ---------- grain: .grain from src/styles/grain.css (src/components/film-grain.ts) ---------- */
 /* the grain stays on its picture: each host is its own blending group */
 .film-bg,
 .polaroid__img,
 .network__canvas { isolation: isolate; }
-.film-overlay .film-grain { z-index: 1; } /* under the close button */
+.film-overlay .grain { z-index: 1; } /* under the close button */
 
 /* ---------- type: headings in Newsreader, body text stays in the sans ---------- */
 main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
@@ -323,7 +314,7 @@ main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
 #example-card .rc-name,
 #example-card .rc-heading { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
 #example-card .rc-name { line-height: 1; }
-#example-card .rc-front .film-grain { z-index: 4; }
+#example-card .rc-front .grain { z-index: 4; }
 
 /* Vier Schritte: numbers in Newsreader italic */
 .how .story__num { font: italic 400 22px / 1 var(--serif); letter-spacing: 0; color: var(--ink-muted); }
@@ -494,14 +485,14 @@ main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
 
 /* ---------- scenes fade in with a light blur (src/film.ts) ---------- */
 .film-reveal .film-in:not(.film-dark),
-.film-reveal .film-dark.film-in > :not(.film-bg, .film-grain) {
+.film-reveal .film-dark.film-in > :not(.film-bg, .grain) {
   opacity: 0;
   filter: blur(8px);
   transition: opacity 0.5s ease-out, filter 0.5s ease-out;
 }
 /* dark scenes keep their black ground and film; only their content fades in */
 .film-reveal .film-in.is-shown:not(.film-dark),
-.film-reveal .film-dark.film-in.is-shown > :not(.film-bg, .film-grain) { opacity: 1; filter: none; }
+.film-reveal .film-dark.film-in.is-shown > :not(.film-bg, .grain) { opacity: 1; filter: none; }
 /* the pinned step story and the 3D result card: a filter would break the pinning or leave the
    card soft, so these only fade */
 .film-reveal .how.film-in,
@@ -556,3 +547,19 @@ main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
 .notfound__link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
 .notfound__link:hover svg { transform: translateX(3px); }
 .notfound__link:focus-visible { outline: 2px solid var(--blau-dunkel); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- pilot banner "Sei bei der kostenlosen Pilotphase dabei." ---------- */
+.cta .cta__panel {
+  background:
+    radial-gradient(ellipse 70% 90% at 88% 8%, rgba(156, 199, 245, 0.95), rgba(46, 139, 255, 0.55) 35%, transparent 65%),
+    linear-gradient(100deg, #0B0B0C 0%, #06244A 28%, #0058B8 62%, #2E8BFF 100%);
+}
+.cta .cta__film-grain { z-index: 0; }
+.cta .display-2 { font-family: var(--serif); font-weight: 400; }
+.cta .btn--light,
+.cta .btn--light:hover {
+  background: var(--papier);
+  border-color: var(--papier);
+  color: var(--tinte);
+}
+.cta .btn--light:hover { background: #FFFFFF; border-color: #FFFFFF; }
