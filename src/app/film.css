@@ -1,0 +1,440 @@
+/* Film look of the app, matching the landing page (src/styles/film.css). Loaded last, after
+   app.css, theme.css and dashboard.css. Only looks: no layout of flows, texts or functions changes.
+   Same variables as on the landing page. */
+@import '@fontsource/newsreader/400.css';
+
+.app {
+  --film: #0B0B0C;
+  --papier: #F4F1EA;
+  --tinte: #1D1D1F;
+  --warmgrau: #8A867E;
+  --linie: #E3DED3;
+  --linie-dunkel: #2A2A2E;
+  --blau: #0066CC;
+  --papierkarte: #FBF9F4;
+  --code-bg: #EDE8DD;
+  --serif: 'Newsreader', Georgia, serif;
+  /* the app's own tokens, warmed to the film look */
+  --stone: var(--papier);
+  --paper: var(--papierkarte);
+  --card: #EFEAE0;
+  --line: var(--linie);
+  --line-strong: #D3CCBD;
+  --ink: var(--tinte);
+  --ink-muted: #66625A;
+  --accent: var(--blau); /* links, focus and ticks only */
+  --accent-light: #EDE8DD; /* former light blue fills become warm paper */
+  --shadow-soft: 0 1px 2px rgba(29, 29, 31, 0.05), 0 12px 28px -18px rgba(29, 29, 31, 0.28);
+  --shadow-lift: 0 2px 4px rgba(29, 29, 31, 0.05), 0 22px 44px -22px rgba(29, 29, 31, 0.34);
+  background: var(--papier);
+}
+
+/* ---------- type: headings and card titles in Newsreader, everything else stays in the sans ---------- */
+.app h1, .app h2, .app h3, .app h4,
+.app .welcome__title, .app .hero__title, .app .dash-sec__title, .app .dash-story__title, .app .dash-modal h2,
+.app .frist__title, .app .fristen-empty__title, .app .dl-card__title, .app .offer__name, .app .recs__title,
+.app .vorlage h2, .app .mentor h2, .app .pp h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.app .welcome__title { font-size: clamp(36px, 5.4vw, 56px); line-height: 1.02; }
+.app .hero__title { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.02; }
+.app .dash-sec__title { font-size: 30px; line-height: 1.1; }
+.app .dash-story__title { font-size: 26px; line-height: 1.15; }
+.app .offer__name { font-size: 21px; line-height: 1.2; }
+.app .dl-card__title, .app .frist__title { font-size: 19px; line-height: 1.25; }
+.app .fristen-empty__title { font-size: 22px; line-height: 1.2; }
+
+/* small labels: capitals, wide spacing, warm grey */
+.app .register__label, .app .dash-story__label, .app .dash-modal__label, .app .offer__meta dt,
+.app .dl-card__type, .app .offer__typ, .app .field__label, .app .msg__who {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--warmgrau);
+}
+.app .offer__meta div { grid-template-columns: 96px 1fr; align-items: baseline; }
+
+/* ---------- buttons: main ones flat in ink, secondary ones clear with a fine line ---------- */
+.app .btn--primary,
+.app .qbtn--strong, .app .qbtn--accent,
+.app .btn--solid {
+  background: var(--tinte);
+  background-image: none;
+  border: 1px solid var(--tinte);
+  color: var(--papier);
+  box-shadow: none;
+}
+.app .btn--primary:hover, .app .btn--primary:active,
+.app .qbtn--strong:hover, .app .qbtn--accent:hover,
+.app .btn--solid:hover { background: #000000; border-color: #000000; color: var(--papier); box-shadow: none; transform: none; }
+.app .btn--primary::before, .app .btn--primary::after { display: none; }
+.app .btn--primary:focus-visible { outline: 2px solid var(--blau); outline-offset: 3px; box-shadow: none; }
+.app .btn--quiet, .app .qbtn:not(.qbtn--strong, .qbtn--accent), .app .chip-s, .app .chip:not(.opt), .app .mentor-slot__title,
+.app .to-bottom, .app .map__btn, .app .app-head__menu {
+  background: transparent;
+  border-color: var(--linie);
+  box-shadow: none;
+}
+.app .btn--quiet:hover, .app .qbtn:not(.qbtn--strong, .qbtn--accent):hover, .app .chip-s:hover, .app .chip:not(.opt):hover, .app .mentor-slot__title:hover {
+  background: rgba(29, 29, 31, 0.03);
+  border-color: var(--tinte);
+  color: var(--tinte);
+  box-shadow: none;
+}
+.app .qbtn--strong:hover, .app .qbtn--accent:hover { color: var(--papier); }
+.app .qbtn[aria-pressed="true"], .app .qbtn[aria-pressed="true"]:hover,
+.app .offer__save[aria-pressed="true"], .app .chip:not(.opt)[aria-pressed="true"] {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: var(--papier);
+}
+.app .btn--quiet:disabled { background: transparent; }
+
+/* ---------- header ---------- */
+.app .app-head { background: rgba(244, 241, 234, 0.92); border-bottom-color: var(--linie); }
+.app .app-nav button[aria-current="page"]::after { background: var(--tinte); }
+.app .sheet__nav button[aria-current="page"] { color: var(--tinte); }
+.app .menu__avatar { background: var(--tinte); color: var(--papier); }
+.app .menu__list, .app .sheet { background: var(--papierkarte); }
+
+/* ---------- cards: paper, fine line, soft shadow ---------- */
+.app .dash-story, .app .frist, .app .fristen-empty, .app .dl-card, .app .offer, .app .vorlage,
+.app .dash-modal, .app .mentor, .app .notice, .app .recs__filters, .app .fit, .app .start, .app .opt, .app .map__stage {
+  background: var(--papierkarte);
+  border: 1px solid var(--linie);
+}
+.app .dash-story, .app .frist, .app .dl-card, .app .offer, .app .vorlage { box-shadow: var(--shadow-soft); }
+.app .fristen-empty { border-style: dashed; border-color: var(--line-strong); }
+.app .start:hover, .app .opt:hover { background: var(--papierkarte); border-color: var(--tinte); }
+.app .opt[aria-pressed="true"] { border-color: var(--tinte); box-shadow: 0 0 0 1px var(--tinte) inset; }
+.app .opt[aria-pressed="true"] .opt__check { background: var(--blau); border-color: var(--blau); } /* a tick: blue */
+.app .offer--pinned { box-shadow: 0 0 0 2px var(--tinte) inset; }
+.app .frist__date { background: var(--papier); }
+.app .frist__day { font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.app .count { background: var(--tinte); color: var(--papier); }
+.app .pill { background: transparent; border: 1px solid var(--linie); color: var(--tinte); font-weight: 500; letter-spacing: 0.04em; }
+.app .pill--past, .app .pill--quiet { color: var(--warmgrau); }
+.app .verdict--teils { background: var(--code-bg); color: var(--tinte); }
+.app .verdict--wahr { background: var(--tinte); color: var(--papier); }
+.app .src { background: transparent; border-color: var(--linie); }
+.app a.src:hover { border-color: var(--tinte); color: var(--tinte); }
+.app .mapwrap .map__land { fill: #ECE6DA; }
+.app .map__borders { stroke: #D3CCBD; }
+
+/* recommendation tags: capitals in warm grey with a fine line, no coloured pills */
+.app .offer__label, .app .offer__form, .app .offer__fit, .app .offer__sel, .app .offer__lang,
+.app .offer__label--staatlich, .app .offer__label--gering, .app .offer__label--kostenintensiv, .app .offer__label--sehr-kostenintensiv,
+.app .offer__form--oeffentlich, .app .offer__fit--ueber, .app .offer__fit--nahe, .app .offer__fit--unter,
+.app .offer__fit--gut, .app .offer__fit--gut-schwach, .app .offer__fit--offen, .app .offer__sel--sehr-hoch {
+  padding: 3px 8px;
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--warmgrau);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.app .offer__hint--fit { border-left-color: var(--line-strong); }
+
+/* ---------- dashboard ---------- */
+.app .ticker-band { background: transparent; border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+.app .ticker__label {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--tinte);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.app .ticker a, .app .ticker__src { color: var(--warmgrau); }
+.app .ticker a:hover { color: var(--tinte); }
+/* the dot cloud: warm grey, quiet */
+.app .hero__dots { filter: grayscale(1) sepia(0.35) brightness(0.9); opacity: 0.28; }
+.app .dash-story__media img { filter: grayscale(1); }
+.app .dash-story__more { color: var(--tinte); text-decoration: underline; text-decoration-color: var(--linie); text-underline-offset: 4px; }
+.app .dash-story__more::after { content: ' →'; }
+/* the search field looks like the chat input */
+.app .ask {
+  border-radius: 28px;
+  border-color: var(--linie);
+  background: var(--papierkarte);
+  box-shadow: var(--shadow-soft);
+}
+.app .ask:focus-within { border-color: var(--tinte); box-shadow: var(--shadow-soft); }
+.app .ask__send { border-radius: 50%; background: var(--tinte); color: var(--papier); }
+.app .ask__send:hover { background: #000000; }
+.app .chip-s:hover { color: var(--tinte); }
+
+/* ---------- AI assistant ---------- */
+/* tabs: a row of capital labels; the current one in ink with a 2 px line below */
+.app .modes {
+  display: flex;
+  gap: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.app .modes::-webkit-scrollbar { display: none; }
+.app .modes button,
+.app .modes button.is-current {
+  flex: none;
+  position: relative;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--warmgrau);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.app .modes button:hover { color: var(--tinte); }
+.app .modes button.is-current { color: var(--tinte); }
+.app .modes button.is-current::after { content: ''; position: absolute; left: 0; right: 0.25em; bottom: 6px; height: 2px; background: var(--tinte); }
+@media (max-width: 760px) {
+  /* phones: one line, scrolls sideways, never wraps */
+  .app .modes { justify-self: stretch; width: 100%; gap: 22px; }
+  .app .modes button, .app .modes button.is-current { flex: none; padding: 0; font-size: 11px; line-height: 1; white-space: nowrap; text-align: left; }
+}
+
+/* messages: the AI writes straight on the paper, the student's messages are ink bubbles */
+.app .msg--coach .msg__body {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--tinte);
+}
+.app .msg__avatar { background: var(--papierkarte); border-color: var(--linie); }
+.app .msg--me .msg__body { background: var(--tinte); color: var(--papier); border-radius: 18px 18px 4px 18px; }
+.app .msg--me .msg__body a { color: var(--papier); }
+.app .msg--mentor .msg__body { background: var(--papierkarte); border: 1px solid var(--linie); }
+.app .msg__pre { background: var(--code-bg); border: 1px solid var(--linie); }
+.app .typing { background: none; border: 0; padding: 0; }
+.app .typing i { background: var(--warmgrau); }
+.app .welcome__lead { color: var(--ink-muted); }
+
+/* the composer: paper, a fine line, no blue glow; a round ink send button */
+.app .composer-wrap { background: linear-gradient(rgba(244, 241, 234, 0), var(--papier) 32%); }
+.app .composer { background: var(--papierkarte); border-color: var(--linie); box-shadow: var(--shadow-soft); }
+.app .composer:focus-within { border-color: var(--tinte); box-shadow: var(--shadow-soft); }
+.app .composer__send { border-radius: 50%; background: var(--tinte); border-color: var(--tinte); }
+.app .composer__send svg { stroke: var(--papier); }
+.app .composer__attach:hover { background: var(--code-bg); }
+
+/* the buttons under an answer ("Weiter mit Studium" and similar) only slide in, never fade:
+   they are always fully visible, even if the fade-in were held up */
+@keyframes film-actions-in { from { translate: 0 6px; } }
+.app .actions { animation: film-actions-in 0.3s ease-out both; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .app .actions { animation: none; } }
+
+/* slide to confirm: ink instead of blue; the tick when done stays */
+.app .slide { background: var(--papierkarte); border-color: var(--linie); }
+.app .slide__fill { background: var(--code-bg); }
+.app .slide__knob { background: var(--tinte); color: var(--papier); }
+.app .slide__pending { color: var(--tinte); }
+.app .slide[data-state="done"] { background: var(--tinte); border-color: var(--tinte); }
+
+/* Coach or Mentor switch */
+.app .views { background: var(--code-bg); }
+.app .views button[aria-selected="true"] { background: var(--papierkarte); }
+.app .views__dot { background: var(--tinte); }
+
+/* map: public places in ink-blue stay recognisable, private ones in ink */
+.app .map__cluster.is-hi { border-color: var(--tinte); color: var(--tinte); }
+
+/* ---------- mentor chat ---------- */
+/* the AI tabs do not belong here */
+.app .chat.is-mentor .modes { display: none; }
+/* the conversation fills the height, so the composer sits at the bottom like in the other chats */
+.app .chat.is-mentor .mentor-chat { flex: 1; display: flex; flex-direction: column; }
+.app .chat.is-mentor .mentor-chat .chat__log { flex: 1; }
+.app .mentor-chat__lt { margin-top: 28px; }
+.app .mentor-chat__status { margin-top: 14px; padding: 0; background: none; border-radius: 0; color: var(--ink-muted); }
+
+/* documentary name insert (as on the landing page): a thin line draws, then the name slides in */
+.app .lower-third { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 0; }
+.app .lower-third__line { display: block; width: 40px; height: 1px; background: currentColor; }
+.app .lower-third__text { font-size: 12px; line-height: 1.6; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--tinte); }
+.lt-anim .app .lower-third__line, .lt-anim.app .lower-third__line { transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease-out; }
+.lt-anim .app .lower-third__text, .lt-anim.app .lower-third__text {
+  opacity: 0;
+  transform: translateX(-14px);
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 0.6s ease-out 0.3s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s, clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+}
+.app .lower-third.is-played .lower-third__line { transform: none; }
+.app .lower-third.is-played .lower-third__text { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+/* ---------- login and access code ---------- */
+.app .login h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.02; }
+.app .slot { background: var(--papierkarte); border-color: var(--linie); }
+.app .slot.is-filled { background: var(--papierkarte); }
+.app .slot:focus { background: var(--papierkarte); border-color: var(--blau); box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.18); }
+.app .input { background: var(--papierkarte); }
+/* the code shown like a ticket */
+.app .register__done { padding: 24px 28px 28px; border: 1.5px dashed var(--linie); border-radius: 14px; background: var(--papierkarte); justify-items: start; }
+.app .register__code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: 400 clamp(44px, 9vw, 64px) / 1 var(--serif);
+  letter-spacing: 0.04em;
+  color: var(--tinte);
+}
+
+/* desktop: the form on paper on the left, a dark film on the right (src/app/film-look.ts) */
+.login-film { display: none; }
+@media (min-width: 900px) {
+  .app:has(.login:not([hidden])) .app-main {
+    width: 50vw;
+    max-width: none;
+    margin: 0;
+    padding-inline: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .app:has(.login:not([hidden])) .login { width: 100%; max-width: 480px; }
+  .app:has(.login:not([hidden])) .login-film {
+    display: block;
+    position: fixed;
+    top: var(--film-head-h, 61px); /* below the header */
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: 50vw;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--film);
+  }
+}
+.login-film__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  filter: grayscale(1) contrast(1.05);
+}
+.login-film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+}
+.login-film .film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.login-film__claim {
+  position: absolute;
+  left: clamp(32px, 4vw, 64px);
+  bottom: clamp(32px, 6vh, 64px);
+  z-index: 3;
+  margin: 0;
+  font: 400 28px / 1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: #F4F1EA;
+}
+
+/* ---------- empty states in the film look ---------- */
+.app .empty-film {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: 680px;
+  padding: 28px;
+}
+.app .fristen-empty.empty-film { border-style: dashed; }
+.app .empty-film__photo {
+  flex: none;
+  display: block;
+  width: 180px;
+  padding: 10px 10px 30px;
+  background: #FBF9F4;
+  box-shadow: 0 1px 2px rgba(29, 29, 31, 0.08), 0 14px 30px -14px rgba(29, 29, 31, 0.35);
+  transform: rotate(-3deg);
+}
+.app .empty-film__img { position: relative; display: block; overflow: hidden; isolation: isolate; }
+.app .empty-film__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(0.965); }
+.app .empty-film__img .film-grain { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; image-rendering: pixelated; mix-blend-mode: overlay; pointer-events: none; }
+.app .empty-film__text { display: grid; gap: 8px; justify-items: start; }
+.app .empty-film__title { margin: 0; font: 400 30px / 1.1 var(--serif); letter-spacing: -0.02em; color: var(--tinte); }
+.app .empty-film__text p:not(.empty-film__title) { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-muted); }
+.app .empty-film__text .qbtn { margin-top: 10px; }
+.app .empty-film--plain { padding: 8px 0; max-width: none; }
+.app .cards > .empty-film { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .app .empty-film { flex-direction: column; align-items: flex-start; gap: 22px; padding: 22px; }
+  .app .empty-film--plain { padding: 8px 0; }
+  .app .empty-film__photo { width: 150px; }
+}
+/* mentor chat: only while there are no messages yet */
+.app .mentor-empty { display: none; margin-top: 32px; }
+.app .mentor-chat:has(> [data-mentor-log]:empty) .mentor-empty { display: flex; }
+/* the photo placeholder in the profile picture dialog */
+.app .pp__empty { border-color: var(--line-strong); background: var(--papierkarte); font: 400 20px / 1.2 var(--serif); color: var(--tinte); }
+
+/* ---------- the "GESPEICHERT" stamp when something is saved (src/app/film-look.ts) ---------- */
+.app .has-stamp { position: relative; }
+.app .save-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  padding: 8px 14px 8px calc(14px + 0.25em);
+  border: 2px solid var(--tinte);
+  border-radius: 6px;
+  background: rgba(251, 249, 244, 0.9);
+  color: var(--tinte);
+  font: 600 15px / 1 var(--font-body);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  /* 0.3 s in with a small spring, 1.2 s standing, then a fade */
+  animation: save-stamp 1.85s ease-out both;
+}
+@keyframes save-stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.4); }
+  11% { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(0.94); }
+  16% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.03); }
+  19% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+  84% { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+}
+/* reduced motion: no stamping, it only shows briefly */
+@keyframes save-stamp-still {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .save-stamp { animation: save-stamp-still 1.6s linear both; }
+}

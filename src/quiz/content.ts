@@ -502,7 +502,7 @@ export const COPY = {
     pathsHeading: 'Deine Wege',
     wildcard: 'Wildcard',
     cta: 'Kostenlos mitmachen',
-    share: 'Ergebnis teilen',
+    share: 'Als Story teilen',
     shareTitle: 'Mein Pathfinder Run Ergebnis',
     radarHeading: 'Dein Profil',
     whyHeading: 'Warum?',

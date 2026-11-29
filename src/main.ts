@@ -1,19 +1,36 @@
 import './styles/index.css';
+import './styles/film.css'; // film look of the landing page (after the base styles)
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initNavGlass, initNavWave, initSignupLinks } from './common';
-import { initHeroTrail } from './components/hero-trail';
 import { initScrollStory } from './components/scroll-story';
 import { initFaq } from './components/faq';
 import './components/topography.css'; // the hero fallback gradient needs it before the WebGL chunk loads
 import { initSvgLiquidGlass } from './liquidGlass';
 import { mountResultCard } from './quiz/card';
 import { ARCHETYPES } from './quiz/content';
+import { initFilmBackgrounds, initFilmGrain, initFilmNav, initFilmOverlay, initSectionReveal } from './film';
+import { mountFilmGrain } from './components/film-grain';
+import { initPolaroidClips } from './components/polaroid-clips';
+import { initLowerThirds, lowerThirdHTML, playLowerThird } from './components/lower-third';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Film look: background films, the launch film, section fades, white nav over the hero */
+initFilmBackgrounds();
+initFilmOverlay();
+initSectionReveal();
+initFilmNav();
+initFilmGrain();
+
+/* "Für wen": field chips play a mini clip in the first polaroid */
+initPolaroidClips();
+
+/* documentary name inserts (Wer dahintersteht); the insider cards play theirs below */
+initLowerThirds('.card-swap');
 
 /* 1. Every "Kostenlos mitmachen" button uses the one link from src/config.ts */
 initSignupLinks();
@@ -33,10 +50,6 @@ if (!reduceMotion) {
       gsap.to(els, { y: 0, duration: 0.45, ease: 'power2.out', stagger: 0.05, overwrite: true }),
   });
 }
-
-/* 5. Hero: trail with 12 stops (src/components/hero-trail.ts) */
-const heroTrail = document.querySelector<HTMLElement>('[data-hero-trail]');
-if (heroTrail) initHeroTrail(heroTrail);
 
 /* "Wie es funktioniert": pinned scroll story on desktop (src/components/scroll-story.ts) */
 const story = document.querySelector<HTMLElement>('[data-story]');
@@ -83,24 +96,11 @@ if (faq) initFaq(faq);
   }
 }
 
-/* "Test starten" in metal: the blue glint follows the pointer (CSS does the rest) */
-{
-  const metal = document.querySelector<HTMLElement>('[data-metal]');
-  if (metal) {
-    metal.addEventListener('pointermove', (e) => {
-      const r = metal.getBoundingClientRect();
-      metal.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-    });
-    metal.addEventListener('pointerleave', () => metal.style.removeProperty('--mx'));
-  }
-}
-
-/* 6. Scroll transition into "Für wen": the trail and the text fade a little. */
+/* 6. Scroll transition into "Für wen": the hero text fades a little. */
 if (!reduceMotion) {
   const mm = gsap.matchMedia();
   const scrub = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
   mm.add('(min-width: 900px)', () => {
-    gsap.to('[data-hero-trail]', { autoAlpha: 0.35, ease: 'none', scrollTrigger: scrub });
     gsap.to('[data-hero-text]', { autoAlpha: 0.35, ease: 'none', scrollTrigger: scrub });
   });
   mm.add('(max-width: 899px)', () => {
@@ -189,9 +189,12 @@ if (insiderStack) {
     const total = String(MENTORS.length).padStart(2, '0');
     const compact = window.matchMedia('(max-width: 560px)').matches;
     const num = (i: number) => `${String(i + 1).padStart(2, '0')} / ${total}`;
-    // neutral default profile picture: light grey circle, grey head and shoulders
-    const avatar =
-      '<span class="insider__avatar" aria-hidden="true"><svg viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="21" r="10" fill="#B0B0B0"/><ellipse cx="28" cy="52" rx="19" ry="15" fill="#B0B0B0"/></svg></span>';
+    // no photo: the initials (first and last name) in Newsreader on a paper circle
+    const initials = (name: string) => {
+      const parts = name.trim().split(/\s+/);
+      return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+    };
+    const avatar = (name: string) => `<span class="insider__avatar insider__avatar--initials" aria-hidden="true">${esc(initials(name))}</span>`;
 
     const real = MENTORS.map((m, i) => {
       const el = document.createElement('article');
@@ -199,11 +202,8 @@ if (insiderStack) {
       el.innerHTML = `
         <div class="insider__top"><span class="insider__field">${esc(m.field)}</span><span class="insider__num">${num(i)}</span></div>
         <div class="insider__who">
-          ${avatar}
-          <div>
-            <p class="insider__name">${esc(m.name)}</p>
-            <p class="insider__role">${esc(m.role)}</p>
-          </div>
+          ${avatar(m.name)}
+          ${lowerThirdHTML(`${esc(m.name)} · ${esc(m.role)}`)}
         </div>${m.headline ? `
         <p class="insider__headline">${esc(m.headline)}</p>` : ''}
         <ul class="insider__bullets">${m.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
@@ -243,6 +243,7 @@ if (insiderStack) {
     const several = cards.length > 1;
     // one card: no arrows, no counter, nothing to swap
     document.querySelector<HTMLElement>('.insiders__controls')?.toggleAttribute('hidden', !several);
+    let stackSeen = false;
     const swap = createCardSwap(insiderStack, cards, {
       ...geo,
       width,
@@ -257,9 +258,40 @@ if (insiderStack) {
       label: 'Insider-Tipps',
       onChange: (i) => {
         if (count) count.textContent = String(i + 1).padStart(2, '0');
+        // a card that comes to the front plays its name insert (once)
+        if (stackSeen) playLowerThird(cards[i]?.querySelector('[data-lower-third]'));
       },
     });
+    // the front card's name insert plays when the stack first comes into view
+    const seenIo = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        seenIo.disconnect();
+        stackSeen = true;
+        playLowerThird(insiderStack.querySelector('[data-front] [data-lower-third]') ?? cards[0]?.querySelector('[data-lower-third]'));
+      },
+      { threshold: 0.5 },
+    );
+    seenIo.observe(insiderStack);
     insiderStack.classList.add('is-sized');
+    // phones (no arrows): the first time the cards come into view they nudge once, 6 px to the
+    // side and back, as a hint that a tap shows the next one. Never again, never with reduced motion.
+    if (several && !reduceMotion && window.matchMedia('(max-width: 768px)').matches) {
+      const nudge = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          nudge.disconnect();
+          window.setTimeout(() => {
+            insiderStack.animate(
+              [{ transform: 'translateX(0)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],
+              { duration: 400, easing: 'ease-in-out' },
+            );
+          }, 350);
+        },
+        { threshold: 0.6 },
+      );
+      nudge.observe(insiderStack);
+    }
     document.querySelector('[data-swap-prev]')?.addEventListener('click', () => swap.prev());
     document.querySelector('[data-swap-next]')?.addEventListener('click', () => swap.next());
   });
@@ -288,6 +320,9 @@ if (exampleHost) {
     // screen); phones and tablets keep the card still. Reduced motion is handled in the card.
     { intro: false, still: !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)').matches },
   );
+  // film look: the illustration as a film still, with the grain of the films
+  const front = exampleHost.querySelector<HTMLElement>('.rc-front');
+  if (front) mountFilmGrain(front);
 }
 
 /* 11. Netzwerk section: tile list, bento effects; sphere + Three.js only near the viewport */
@@ -367,7 +402,8 @@ if (exampleHost) {
 {
   const panels: [string, Record<string, unknown>][] = [
     // accent to its hover blue with the original grain (0.16, contrast 1.15)
-    ['cta-grain', { colors: ['#004F9E', '#00559F', '#005AB4', '#0060C0', '#0066CC'], grainAmount: 0.16 }],
+    // film look: grain only on pictures and films, so the pilot panel stays smooth
+    ['cta-grain', { colors: ['#004F9E', '#00559F', '#005AB4', '#0060C0', '#0066CC'], grainAmount: 0 }],
     // the same flow, light: surface grey to light accent, dark text reads above 4.5:1
     ['why-grain', { colors: ['#F5F5F7', '#F1F3F8', '#EDF1F9', '#EAF1FA', '#E8F1FB'], grainAmount: 0.14 }],
   ];

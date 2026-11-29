@@ -122,6 +122,7 @@ export default defineConfig({
         quiz: 'quiz.html',
         app: 'app.html',
         mentor: 'mentor.html',
+        notfound: '404.html',
       },
     },
   },

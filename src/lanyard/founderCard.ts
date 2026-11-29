@@ -14,6 +14,7 @@ const C = {
 };
 const DISPLAY = '"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
 const BODY = 'Inter, system-ui, sans-serif';
+const SERIF = 'Newsreader, Georgia, serif'; // the headings of the film look
 
 const loadImg = (src: string) =>
   new Promise<HTMLImageElement | null>((res) => {
@@ -65,6 +66,20 @@ function front(photo: HTMLImageElement | null): string {
     const w = photo.naturalWidth * s;
     const h = photo.naturalHeight * s;
     ctx.drawImage(photo, (W - w) / 2, (H - h) * 0.3, w, h);
+    // a little film grain on the photo (only the image, the card itself is unchanged)
+    try {
+      const img = ctx.getImageData(0, 0, W, H);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const n = (Math.random() - 0.5) * 22;
+        d[i] = Math.max(0, Math.min(255, d[i] + n));
+        d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n));
+        d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n));
+      }
+      ctx.putImageData(img, 0, 0);
+    } catch {
+      /* canvas not readable: the photo stays without grain */
+    }
   }
 
   // soft dark gradient at the bottom for the text
@@ -83,17 +98,17 @@ function front(photo: HTMLImageElement | null): string {
   ctx.fillRect(PAD, 1018, 48, 3);
   ctx.fillText('GRÜNDER', PAD + 70, 1030);
 
-  // name
-  ctx.font = `700 150px ${DISPLAY}`;
-  spaced(ctx, -4);
+  // name, in Newsreader like the headings
+  ctx.font = `400 160px ${SERIF}`;
+  spaced(ctx, -3);
   ctx.fillText('Maxi', PAD - 6, 1170);
 
   // lines
   ctx.font = `500 44px ${BODY}`;
   spaced(ctx, 0);
-  ctx.fillText('IB Schüler, Schule Louisenlund', PAD, 1236);
+  ctx.fillText('IB Schüler, Privatschule', PAD, 1236);
   ctx.globalAlpha = 0.85;
-  ctx.fillText('Schleswig', PAD, 1290);
+  ctx.fillText('bei Schleswig', PAD, 1290);
   ctx.globalAlpha = 1;
 
   // hint with arrow
@@ -175,6 +190,7 @@ export async function founderArtwork() {
       document.fonts.load(`700 64px ${DISPLAY}`),
       document.fonts.load(`400 32px ${BODY}`),
       document.fonts.load(`500 32px ${BODY}`),
+      document.fonts.load(`400 160px ${SERIF}`),
     ]),
     new Promise((r) => setTimeout(r, 2000)),
   ]);

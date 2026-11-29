@@ -7,6 +7,7 @@
 import './dashboard.css';
 import content from '../../app-data/dashboard.json';
 import { FIELD_LABEL, formatDate, OFFERS, TYP_LABEL, type Offer } from './offers';
+import { mountFilmGrain } from '../components/film-grain';
 
 interface TickerItem {
   id?: string;
@@ -411,7 +412,7 @@ export function renderDashboard(root: HTMLElement, ctx: DashboardContext): void 
       ${
         deadlines.length
           ? `<ol class="fristen">${rows}</ol>`
-          : `<div class="fristen-empty"><p class="fristen-empty__title">Noch keine Fristen gespeichert.</p><p>Frag den KI-Assistenten nach Wettbewerben, Sommerkursen oder Hochschulen und tippe bei einer Empfehlung auf "Zu Meine Fristen hinzufügen".</p><button type="button" class="qbtn qbtn--strong" data-ask-empty>Zum KI-Assistenten</button></div>`
+          : `<div class="fristen-empty empty-film"><span class="empty-film__photo" aria-hidden="true"><span class="empty-film__img" data-empty-grain><img src="/film/studio.jpg" alt="" width="900" height="640" loading="lazy" decoding="async" /></span></span><div class="empty-film__text"><p class="fristen-empty__title empty-film__title">Noch leer.</p><p>Deine erste Frist wartet im KI-Assistenten.</p><button type="button" class="qbtn qbtn--strong" data-ask-empty>Zum KI-Assistenten</button></div></div>`
       }
     </section>
     <dialog class="dash-modal" data-dash-modal aria-labelledby="dash-modal-title"></dialog>`;
@@ -438,6 +439,8 @@ export function renderDashboard(root: HTMLElement, ctx: DashboardContext): void 
   });
   root.querySelectorAll<HTMLButtonElement>('[data-ask-chip]').forEach((b) => b.addEventListener('click', () => ctx.ask(b.textContent!.trim())));
   root.querySelector<HTMLButtonElement>('[data-ask-empty]')?.addEventListener('click', () => ctx.ask());
+  // empty "Meine Fristen": the photo gets the film grain
+  root.querySelectorAll<HTMLElement>('[data-empty-grain]').forEach((el) => mountFilmGrain(el));
   root.querySelector<HTMLButtonElement>('[data-dash="mentor"]')?.addEventListener('click', () => ctx.openMentor());
   root.querySelectorAll<HTMLButtonElement>('[data-unsave]').forEach((b) =>
     b.addEventListener('click', () => {

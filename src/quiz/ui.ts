@@ -679,7 +679,7 @@ export class QuizApp {
       this.metrics = {};
       this.go('setup-grade');
     });
-    el.querySelector('[data-share]')!.addEventListener('click', (e) => this.share(e.currentTarget as HTMLButtonElement, card.archetype.id));
+    el.querySelector('[data-share]')!.addEventListener('click', (e) => this.share(e.currentTarget as HTMLButtonElement, card));
     // radar draws in when it scrolls into view
     const radar = el.querySelector<SVGElement>('.q-radar');
     if (radar) {
@@ -694,25 +694,23 @@ export class QuizApp {
     }
   }
 
-  /** Card front as PNG: native share sheet on phones, download elsewhere */
-  private async share(btn: HTMLButtonElement, slug: string) {
+  /** Result poster (1080 x 1920, src/quiz/poster.ts): the share sheet on phones, a download elsewhere */
+  private async share(btn: HTMLButtonElement, card: CardData) {
     const status = this.current?.querySelector<HTMLElement>('[data-share-status]');
-    const front = this.card?.frontFace;
-    if (!front) return;
     btn.disabled = true;
+    if (status) status.textContent = '';
     try {
-      const { toBlob } = await import('html-to-image');
-      const blob = await toBlob(front, {
-        pixelRatio: 2,
-        cacheBust: true,
-        backgroundColor: '#1D1D1F',
-        filter: (n) => !(n instanceof HTMLElement && (n.classList.contains('tc__glare') || n.classList.contains('tc__edge') || n.classList.contains('rc-hint'))),
-        style: { transform: 'none', borderRadius: '24px' },
+      const { renderPoster } = await import('./poster');
+      const blob = await renderPoster({
+        name: card.archetype.name,
+        line: card.archetype.line,
+        photo: card.archetype.photo,
+        fields: card.top.map((f) => f.name),
       });
-      if (!blob) throw new Error('no image');
-      const file = new File([blob], `pathfinder-run-${slug}.png`, { type: 'image/png' });
+      const file = new File([blob], 'pathfinder-typ.png', { type: 'image/png' });
       const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-      if (nav.share && nav.canShare?.({ files: [file] })) {
+      const phone = window.matchMedia('(pointer: coarse)').matches;
+      if (phone && nav.share && nav.canShare?.({ files: [file] })) {
         await nav.share({ files: [file], title: COPY.result.shareTitle });
       } else {
         const url = URL.createObjectURL(blob);

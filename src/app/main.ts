@@ -10,6 +10,9 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import './app.css';
 import './theme.css';
+import './dashboard.css';
+import './film.css'; // film look, after all other app styles
+import { initAppFilmLook } from './film-look';
 import { parseMarkers, visibleText, type ModeButton, type Recommendation } from './markers';
 import { createSlideConfirm, type SlideResult } from './slide-confirm';
 import { createCodeSlots } from './code-slots';
@@ -693,7 +696,10 @@ function renderRecommendations(after: HTMLElement, rec: Recommendation, mapOpts:
       : known.length
         ? 'Keine Treffer.'
         : 'Noch keine geprüften Angebote für diese Felder.';
-    box.querySelector('[data-cards]')!.innerHTML = list.map((o) => card(o, pinnedIds.has(o.id), fitP)).join('');
+    box.querySelector('[data-cards]')!.innerHTML = list.length
+      ? list.map((o) => card(o, pinnedIds.has(o.id), fitP)).join('')
+      : // nothing to show: a quiet empty state in the film look (the count line above stays as it was)
+        `<div class="empty-film empty-film--plain"><div class="empty-film__text"><p class="empty-film__title">Nichts gefunden.</p><p>${known.length ? 'Lockere die Filter, dann erscheinen wieder Angebote.' : 'Für diese Felder prüfen wir noch Angebote.'}</p></div></div>`;
     // the map keeps every university and only dims the ones that do not match (and by the fit check)
     const fitMap = new Map<string, FitStatus>();
     if (fitP) for (const o of UNIS) {
@@ -1249,6 +1255,18 @@ async function sendToMentor(text: string, files: FileRef[] = []) {
 }
 
 // ---------- request access ----------
+/** a note to the team via the hidden Netlify form "neue-anmeldung": first name and time only,
+    never the code or the e-mail. Fire and forget: the sign-up never waits for it or fails with it. */
+function notifyNewSignup(vorname: string) {
+  try {
+    const zeitpunkt = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' });
+    const body = new URLSearchParams({ 'form-name': 'neue-anmeldung', vorname: vorname.trim().slice(0, 40), zeitpunkt }).toString();
+    fetch('/', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body }).catch(() => {});
+  } catch {
+    /* never in the way of the sign-up */
+  }
+}
+
 const registerForm = $<HTMLFormElement>('[data-register-form]');
 const registerDone = $<HTMLElement>('[data-register-done]');
 let requestedCode = '';
@@ -1284,6 +1302,7 @@ registerForm.addEventListener('submit', async (e) => {
       : 'Schreib ihn dir auf. Er ist dein Schlüssel.';
     registerForm.hidden = true;
     registerDone.hidden = false;
+    notifyNewSignup((f.namedItem('vorname') as HTMLInputElement).value);
   } catch (x) {
     err.textContent = (x as Error).message;
   } finally {
@@ -1739,3 +1758,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => window.dispatchEvent(new
 window.addEventListener('hashchange', () => {
   if (!code) show(location.hash === '#zugang' ? 'register' : 'login');
 });
+
+// film look: the login film panel and the name insert in the mentor chat (only looks)
+initAppFilmLook();

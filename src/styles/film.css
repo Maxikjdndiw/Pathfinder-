@@ -1,0 +1,558 @@
+/* Film look of the landing page. Loaded after the base styles, only by src/main.ts (the bot,
+   dashboard, admin, quiz and legal pages do not load it). Structure, texts and components stay;
+   only type, colours, backgrounds and films change. */
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/400-italic.css';
+
+:root {
+  --film: #0B0B0C;
+  --papier: #F4F1EA;
+  --tinte: #1D1D1F;
+  --warmgrau: #8A867E;
+  --linie: #E3DED3;
+  --linie-dunkel: #2A2A2E;
+  --blau: #0066CC;
+  --blau-dunkel: #2E8BFF; /* the blue on black */
+  --papierkarte: #FBF9F4;
+  --serif: 'Newsreader', Georgia, serif;
+  /* the base tokens on paper: page background and lines; muted text a warm grey that still reads (AA) */
+  --stone: var(--papier);
+  --card: var(--papierkarte);
+  --line: var(--linie);
+  --ink: var(--tinte);
+  --ink-muted: #66625A;
+}
+html, body { background: var(--papier); }
+
+/* dark scenes: the same tokens, turned around */
+.film-dark {
+  --ink: #F4F1EA;
+  --ink-muted: #ABA79E;
+  --card: #141416;
+  --stone: #141416;
+  --line: var(--linie-dunkel);
+  --accent: var(--blau-dunkel);
+  position: relative;
+  isolation: isolate;
+  background: var(--film);
+  color: var(--ink);
+}
+
+/* ---------- grain: canvas FilmGrain (src/components/film-grain.ts), no image file ---------- */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+/* the grain stays on its picture: each host is its own blending group */
+.film-bg,
+.polaroid__img,
+.network__canvas { isolation: isolate; }
+.film-overlay .film-grain { z-index: 1; } /* under the close button */
+
+/* ---------- type: headings in Newsreader, body text stays in the sans ---------- */
+main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
+.footer__claim,
+.founder__quote blockquote {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  font-variation-settings: normal;
+}
+.hero__accent { font-style: normal; color: inherit; }
+/* section labels */
+.eyebrow {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.eyebrow::before { display: none; }
+
+/* ---------- films behind a scene ---------- */
+.film-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--film);
+  pointer-events: none;
+}
+.film-bg__video { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.film-bg::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+/* hero: dark from the left for the text, plus a vignette */
+.film-bg--hero::after {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.75)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.15) 100%);
+}
+/* other scenes: the film quiet in the background, with a vignette */
+.film-bg--section .film-bg__video { opacity: 0.35; }
+.film-bg--section::after { background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.75)); }
+
+/* ---------- navigation: clearly opaque, paper on light scenes, film black on dark ones ---------- */
+.nav-wrap .nav,
+.nav-wrap .nav.lg-svg {
+  background: rgba(244, 241, 234, 0.92);
+  border-color: var(--linie);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.nav-wrap .nav.lg-svg::before { opacity: 0.35; }
+.nav-on-film .nav-wrap .nav,
+.nav-on-film .nav-wrap .nav.lg-svg {
+  background: rgba(11, 11, 12, 0.85);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+.nav-on-film .nav-wrap .nav.lg-svg::before { opacity: 0.15; }
+.nav-on-film .nav .wordmark,
+.nav-on-film .nav__links a { color: #FFFFFF; }
+.nav-on-film .nav__links a:hover { background: rgba(255, 255, 255, 0.1); }
+.nav-on-film .nav .brand__mark [fill="#1D1D1F"],
+.film-dark .brand__mark [fill="#1D1D1F"] { fill: #F4F1EA; }
+.nav-on-film .nav .brand__mark [fill="#6E6E73"],
+.film-dark .brand__mark [fill="#6E6E73"] { fill: #ABA79E; }
+
+/* ---------- hero ---------- */
+.hero.film-dark { background: var(--film); }
+/* the heading across the whole width: two lines, up to about 1400 px */
+.hero .hero__grid {
+  /* the same left edge as the other sections (.container: max width plus gutter) */
+  width: 100%;
+  max-width: var(--max-width);
+  padding-inline: var(--gutter);
+}
+.hero .hero__text { grid-column: 1 / -1; }
+/* desktop: always two lines, the break fixed after "welche". The longer line ("Wege dir
+   offenstehen?") is about 9 times the font size wide, so the size follows the container width:
+   120 px where it fits, smaller on narrower screens */
+.hero .hero__title {
+  font-size: clamp(56px, calc((min(100vw, var(--max-width)) - 2 * var(--gutter)) / 9.2), 120px);
+  line-height: 1.02;
+  white-space: nowrap; /* only the <br> breaks the line */
+  text-wrap-style: balance; /* the shorthand text-wrap would undo nowrap */
+}
+.hero__kicker-short { display: none; }
+@media (max-width: 899px) {
+  /* phones: more lines are fine, evenly balanced */
+  .hero__br { display: none; }
+  .hero .hero__title { white-space: normal; text-wrap: balance; }
+}
+.hero::after { display: none; } /* FilmGrain replaces it */
+/* photos: grey like the films (polaroids above, globe and test card here) */
+.network__canvas canvas { filter: grayscale(1) contrast(1.2) brightness(0.965); }
+.hero__kicker { color: rgba(255, 255, 255, 0.72); letter-spacing: 0.25em; font-size: 13px; }
+.hero__title { color: #FFFFFF; }
+.hero__sub { color: rgba(255, 255, 255, 0.82); }
+.hero .cta-editorial { color: #FFFFFF; text-decoration-color: var(--blau-dunkel); }
+.hero .cta-editorial__arrow { stroke: #FFFFFF; }
+.film-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #FFFFFF;
+  font: 500 1rem / 1.2 var(--font-body);
+  cursor: pointer;
+}
+.film-play__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.film-play__icon svg { width: 18px; height: 18px; fill: #FFFFFF; margin-left: 2px; }
+.film-play:hover .film-play__icon { background: rgba(255, 255, 255, 0.18); transform: scale(1.04); }
+.film-play:focus-visible { outline: 2px solid var(--blau-dunkel); outline-offset: 4px; border-radius: 999px; }
+
+/* the launch film */
+.film-overlay {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000000;
+}
+.film-overlay[open] { display: grid; place-items: center; }
+.film-overlay::backdrop { background: rgba(0, 0, 0, 0.92); }
+.film-overlay__video { width: min(100vw, calc(100dvh * 16 / 9)); max-height: 100dvh; background: #000000; }
+.film-overlay__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.film-overlay__close svg { width: 22px; height: 22px; fill: none; stroke: #FFFFFF; stroke-width: 1.8; stroke-linecap: round; }
+.film-overlay__close:focus-visible { outline: 2px solid var(--blau-dunkel); outline-offset: 3px; }
+
+/* ---------- blue only for buttons, links and the pilot banner ---------- */
+.glow, .section-ascii { display: none; }
+
+/* ---------- Für wen: polaroids on the right ---------- */
+.fields .container { position: relative; }
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+.polaroid {
+  margin: 0;
+  padding: 10px 10px 28px;
+  background: #FBF9F4;
+  box-shadow: 0 1px 2px rgba(29, 29, 31, 0.08), 0 14px 30px -14px rgba(29, 29, 31, 0.35);
+  transform: rotate(var(--r));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.polaroid { position: relative; }
+.polaroid__img { position: relative; display: block; overflow: hidden; }
+.polaroid img,
+.polaroid__clip { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(0.965); }
+/* the mini clip of a field (src/components/polaroid-clips.ts): over the photo while it plays */
+.polaroid__clip { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 0.25s ease; }
+.polaroid.is-clip .polaroid__clip { opacity: 1; }
+.polaroid__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  text-align: center;
+  font: italic 400 16px / 20px var(--serif);
+  color: var(--tinte);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.polaroid.is-clip .polaroid__caption { opacity: 1; }
+.tag[data-clip] { cursor: default; }
+@media (max-width: 1099px) { .polaroid__caption { bottom: 1px; font-size: 13px; line-height: 16px; } }
+/* on hover the four drift a little apart */
+.polaroids:hover .polaroid { transform: translate(calc((var(--x) * 2 - 1) * 10px), calc((var(--y) * 2 - 1) * 10px)) rotate(var(--r)); }
+@media (min-width: 1100px) {
+  .polaroids { position: absolute; top: -8px; right: var(--gutter); width: min(400px, 34%); margin: 0; }
+  .fields .display-2, .fields .lead { max-width: min(58%, 26ch); }
+  .fields .lead { max-width: min(58%, 56ch); }
+  .fields .container { min-height: 420px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  /* a small row of four above the heading */
+  .polaroids { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+  .polaroid { padding: 5px 5px 14px; }
+}
+@media (max-width: 899px) {
+  /* phones: two larger ones (Mailand, Studio), overlapping a little, turned */
+  .polaroids { display: flex; align-items: flex-start; max-width: 420px; margin-bottom: var(--s-4); }
+  .polaroid--wide-only { display: none; }
+  .polaroid { flex: 0 0 54%; padding: 8px 8px 26px; }
+  .polaroid + .polaroid:not(.polaroid--wide-only),
+  .polaroid--wide-only ~ .polaroid:not(.polaroid--wide-only) { margin-left: -12%; margin-top: 28px; position: relative; z-index: 1; }
+  .polaroids:hover .polaroid { transform: rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { transition: none; }
+  .polaroids:hover .polaroid { transform: rotate(var(--r)); }
+}
+
+/* ---------- light scenes on paper ---------- */
+.section--alt { background: var(--papier); }
+.tag { color: var(--tinte); }
+
+/* Test: paper, the contour lines from the hero as a quiet background */
+.section.test { background: var(--papier); }
+.test .test__topo,
+.test .test__topo.topography-container {
+  z-index: 0;
+  background: none;
+}
+.test .test__topo::after { display: none; } /* no white fade at the bottom */
+.test .test__topo.is-on .topography-canvas { opacity: 0.3; mix-blend-mode: multiply; } /* the white of the canvas drops out, the paper stays */
+.test .test__inner { position: relative; z-index: 1; }
+/* "Test starten": flat, ink with paper text, the shape of the other main buttons */
+.test .test__actions .btn--primary,
+.test .test__actions .btn--primary:hover,
+.test .test__actions .btn--primary:active {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: var(--papier);
+  box-shadow: none;
+}
+.test .test__actions .btn--primary:hover { background: #000000; }
+
+/* the example result as a film still: the front gets a polaroid frame (14 px, 48 px at the
+   bottom) that tilts and turns with the card, the whole card turned a little */
+.test__card #example-card { transform: rotate(-2deg); }
+#example-card .tc__shadow { display: none; }
+#example-card .tc__face {
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(29, 29, 31, 0.06), 0 24px 48px -24px rgba(29, 29, 31, 0.38);
+}
+#example-card .tc__face--front { border: 14px solid #FBF9F4; border-bottom-width: 48px; }
+#example-card .rc-back { background: #FBF9F4; }
+#example-card .rc-photo { filter: grayscale(1) contrast(1.2); }
+#example-card .rc-label { letter-spacing: 0.25em; text-transform: uppercase; }
+#example-card .rc-name,
+#example-card .rc-heading { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+#example-card .rc-name { line-height: 1; }
+#example-card .rc-front .film-grain { z-index: 4; }
+
+/* Vier Schritte: numbers in Newsreader italic */
+.how .story__num { font: italic 400 22px / 1 var(--serif); letter-spacing: 0; color: var(--ink-muted); }
+/* the example cards: paper, fine lines, titles in Newsreader, ink instead of blue (blue only
+   for the ticks) */
+/* the progress line next to the steps: ink, not blue */
+.how .is-story .story__progress span { background: var(--tinte); }
+.how .story__visual,
+.how .story__card { background: #FBF9F4; border: 1px solid var(--linie); }
+.how :is(.cv, .pf, .op, .todo) { background: #FBF9F4; border-color: var(--linie); }
+.how :is(.sc-result__name, .cv__name, .pf__name, .op__title, .todo__title) {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.how .sc-result__name { font-size: clamp(38px, 3.8vw, 54px); letter-spacing: -0.02em; }
+.how :is(.cv__name, .pf__name, .op__title) { font-size: 17px; }
+.how .todo__title { font-size: 20px; }
+.how .sc-result__kicker { letter-spacing: 0.25em; }
+.how .sc-bar s,
+.how .todo__bar s { background: var(--tinte); }
+.how :is(.sc-bar b, .todo__bar) { background: var(--linie); }
+.how .op__type {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--warmgrau);
+}
+.how .op__fit { border-color: var(--linie); }
+.how .cv__list .is-better { background: rgba(29, 29, 31, 0.04); box-shadow: inset 2px 0 0 var(--tinte); }
+.how .cv__better,
+.how .pf__contacts { color: var(--tinte); }
+.how .pf__btn--fill { background: var(--tinte); border-color: var(--tinte); }
+
+/* Insider tips: paper cards */
+.tips .card-swap {
+  --swap-tile: #FBF9F4;
+  --swap-tile-edge: var(--linie);
+  --swap-tile-highlight: rgba(255, 255, 255, 0.7);
+}
+/* phones: no arrows; a quiet hint next to the counter that a tap shows the next card */
+.insiders__hint { display: none; }
+@media (max-width: 768px) {
+  .insiders .insiders__btn { display: none; }
+  .insiders__hint {
+    display: inline;
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warmgrau);
+  }
+}
+/* ---------- documentary name inserts (src/components/lower-third.ts) ---------- */
+.lower-third { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; }
+.lower-third__line { display: block; width: 40px; height: 1px; background: currentColor; }
+.lower-third__text {
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.founder__lt { margin-top: var(--s-3); }
+.insider__who .lower-third { min-width: 0; }
+/* once on screen: first the line draws itself, then the name slides in from the left (0.6 s) */
+.lt-anim .lower-third__line { transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease-out; }
+.lt-anim .lower-third__text {
+  opacity: 0;
+  transform: translateX(-14px);
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 0.6s ease-out 0.3s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s, clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+}
+.lt-anim .lower-third.is-played .lower-third__line { transform: none; }
+.lt-anim .lower-third.is-played .lower-third__text { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+.tips .insider__avatar--initials {
+  display: grid;
+  place-items: center;
+  background: var(--papier);
+  border: 1px solid var(--linie);
+  color: var(--tinte);
+  font: 400 22px / 1 var(--serif);
+  letter-spacing: 0.02em;
+}
+.tips .insider { box-shadow: 0 1px 2px rgba(29, 29, 31, 0.05), 0 18px 40px -22px rgba(29, 29, 31, 0.3); }
+
+/* FAQ: lines and questions */
+.faq__list { border-top-color: var(--linie); }
+.faq__item { border-bottom-color: var(--linie); }
+.faq .faq__q { font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); font-weight: 400; letter-spacing: -0.01em; }
+.faq .faq__q span { font-weight: 400; }
+
+/* ---------- Warum Pathfinder DE: dark, the corridor film behind ---------- */
+.why.film-dark { padding-bottom: var(--s-section); }
+.why .why__panel { background: none; border: 0; box-shadow: none; padding-inline: 0; }
+.why .why__grain { display: none; }
+.why__pre {
+  margin-bottom: var(--s-2);
+  font: italic 400 clamp(22px, 2.4vw, 30px) / 1.2 var(--serif);
+  color: var(--ink-muted);
+}
+.why .why__quote, .why .why__intro { color: #FFFFFF; }
+.why .why__point {
+  background: #141416;
+  border: 1px solid var(--linie-dunkel);
+  box-shadow: none;
+}
+.why .why__point h3 { color: #FFFFFF; }
+.why .why__point p { color: var(--ink-muted); }
+
+/* ---------- Netzwerk: dark, the globe unchanged, a faint blue glow in the middle ---------- */
+.network.film-dark { padding-bottom: var(--s-section); }
+.network.film-dark::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 120vw);
+  height: min(1100px, 120vw);
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(46, 139, 255, 0.16), rgba(46, 139, 255, 0));
+}
+.network .network__title { color: #FFFFFF; }
+/* arrow buttons like the ones at the insider tips: light surface, ink arrow */
+.network .network__btn,
+.network .network__btn:hover { color: var(--tinte); border-color: var(--linie); }
+/* tile titles in Newsreader */
+.network :is(.network__tile-title, .network__item-title) { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+
+/* ---------- Wer dahintersteht and the quote ---------- */
+.founder.section--alt { padding-bottom: 0; }
+.founder__quote.film-dark {
+  margin: var(--s-section) 0 0; /* full width: no browser margin on the figure */
+  padding-block: clamp(96px, 14vw, 180px);
+  overflow: hidden;
+}
+.founder__quote blockquote,
+.founder__quote figcaption {
+  position: relative;
+  z-index: 1;
+  margin-inline: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
+}
+.founder__quote blockquote { font-size: clamp(40px, 6.4vw, 96px); max-width: 16ch; color: #FFFFFF; text-wrap: balance; }
+.founder__quote figcaption { margin-top: var(--s-3); color: rgba(255, 255, 255, 0.65); letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; }
+
+/* ---------- footer: dark, large line ---------- */
+.footer.film-dark { border-top: 0; padding-block: clamp(72px, 10vw, 140px) var(--s-4); }
+.footer > .container { position: relative; z-index: 1; }
+.footer__claim { font-size: clamp(48px, 9vw, 132px); color: #FFFFFF; margin-bottom: clamp(48px, 7vw, 96px); }
+.footer .wordmark { color: #FFFFFF; }
+.footer__place,
+.footer__links a {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.footer__links a:hover { color: #FFFFFF; }
+
+/* ---------- scenes fade in with a light blur (src/film.ts) ---------- */
+.film-reveal .film-in:not(.film-dark),
+.film-reveal .film-dark.film-in > :not(.film-bg, .film-grain) {
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.5s ease-out, filter 0.5s ease-out;
+}
+/* dark scenes keep their black ground and film; only their content fades in */
+.film-reveal .film-in.is-shown:not(.film-dark),
+.film-reveal .film-dark.film-in.is-shown > :not(.film-bg, .film-grain) { opacity: 1; filter: none; }
+/* the pinned step story and the 3D result card: a filter would break the pinning or leave the
+   card soft, so these only fade */
+.film-reveal .how.film-in,
+.film-reveal .test.film-in { filter: none; }
+
+/* ---------- phones ---------- */
+@media (max-width: 899px) {
+  .hero .hero__title { font-size: 46px; }
+  .hero { padding-bottom: 32px; }
+  .hero__kicker-long { display: none; }
+  .hero__kicker-short { display: inline; }
+  /* the text stays readable on every frame of the film */
+  .film-bg--hero::after {
+    background:
+      radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.75)),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 100%);
+  }
+}
+
+/* ---------- 404 page (404.html, src/notfound.ts) ---------- */
+.notfound { background: var(--film); }
+.notfound__main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--nav-h) + 48px) 64px;
+}
+.notfound__grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; isolation: isolate; background: var(--film); }
+.notfound__inner { position: relative; z-index: 1; }
+.notfound__title {
+  margin-top: var(--s-3);
+  max-width: 14ch;
+  font: 400 clamp(46px, 8vw, 112px) / 1.02 var(--serif);
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+.notfound__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--s-5);
+  min-height: 44px;
+  color: #FFFFFF;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--blau-dunkel);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.notfound__link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+.notfound__link:hover svg { transform: translateX(3px); }
+.notfound__link:focus-visible { outline: 2px solid var(--blau-dunkel); outline-offset: 4px; border-radius: 4px; }
