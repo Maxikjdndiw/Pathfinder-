@@ -33,7 +33,11 @@ export function initFilmBackgrounds(): void {
     },
     { rootMargin: '200px 0px' },
   );
-  videos.forEach((v) => io.observe(v));
+  const begin = () => videos.forEach((v) => io.observe(v));
+  // the films wait for the title sequence (index.html), so its clip has the connection to itself
+  const w = window as Window & { __pfIntroDone?: boolean };
+  if (document.getElementById('intro') && !w.__pfIntroDone) window.addEventListener('pf-intro-done', begin, { once: true });
+  else begin();
 }
 
 /* 2. the launch film */

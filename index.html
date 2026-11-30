@@ -57,38 +57,67 @@
   </style>
 </head>
 <body>
-  <div class="intro" id="intro" aria-hidden="true"><video class="intro__video" muted playsinline preload="auto" poster="/film/intro-poster.jpg"></video><div class="intro__grain"></div><div class="intro__logo"><!--brand-mark--></div><p class="intro__name">Pathfinder DE</p></div>
+  <div class="intro" id="intro" aria-hidden="true"><video class="intro__video" muted playsinline preload="none" poster="/film/intro-poster.jpg"></video><div class="intro__grain"></div><div class="intro__logo"><!--brand-mark--></div><p class="intro__name">Pathfinder DE</p></div>
   <script>
-    /* the title sequence: once per session, skipped with reduced motion; with the intro clip
-       about 4.5 s, without it 1.2 s; a click or a key skips it */
+    /* the title sequence: once per session, skipped with reduced motion; a click or a key skips it.
+       The intro clip is downloaded completely first (about 0.6 MB) and only then played, so it
+       never stalls or freezes. While it loads the logo shows; if it is not there within 4 s, or
+       the browser does not allow it to play, the sequence ends with the logo only. When it ends,
+       "pf-intro-done" tells the page that the other films may start loading now. */
     (function () {
       var el = document.getElementById('intro');
       var seen = false;
       try { seen = sessionStorage.getItem('pf-intro') === '1'; sessionStorage.setItem('pf-intro', '1'); } catch (e) {}
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (seen || reduce) { el.remove(); return; }
+      if (seen || reduce) { el.remove(); window.__pfIntroDone = true; return; }
       document.documentElement.style.overflow = 'hidden';
-      var done = false, playing = false;
+      var t0 = Date.now(), done = false, ctrl = null, capTimer = 0;
       function out() {
-        if (done) return; done = true;
+        if (done) return;
+        // the logo stays at least 0.8 s, so nothing just flashes
+        var wait = 800 - (Date.now() - t0);
+        if (wait > 0) { setTimeout(out, wait); return; }
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
         el.classList.add('is-out');
         document.documentElement.style.overflow = '';
+        window.__pfIntroDone = true;
+        try { window.dispatchEvent(new Event('pf-intro-done')); } catch (e) {}
         setTimeout(function () { el.remove(); }, 400);
       }
       var video = el.querySelector('video');
       var saveData = navigator.connection && navigator.connection.saveData;
-      if (video && !saveData) {
-        video.addEventListener('playing', function () { playing = true; el.classList.add('is-film'); }, { once: true });
-        video.addEventListener('ended', out);
-        video.src = '/film/intro.mp4';
-        var p = video.play();
-        if (p && p.catch) p.catch(function () { /* autoplay blocked: without the clip */ });
+      var canClip = video && !saveData && window.fetch && window.URL && URL.createObjectURL;
+      // the clip has 4 s to arrive; without it the logo alone, as before
+      var startTimer = setTimeout(out, canClip ? 4000 : 800);
+      if (canClip) {
+        ctrl = window.AbortController ? new AbortController() : null;
+        fetch('/film/intro.mp4', ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) { if (!r.ok) throw new Error('intro'); return r.blob(); })
+          .then(function (blob) {
+            if (done) return;
+            var stallTimer = 0;
+            video.addEventListener('playing', function () {
+              clearTimeout(stallTimer);
+              if (el.classList.contains('is-film')) return;
+              clearTimeout(startTimer);
+              el.classList.add('is-film');
+              capTimer = setTimeout(out, 5000); // the clip is 4 s
+            });
+            video.addEventListener('ended', out);
+            video.addEventListener('error', out);
+            // never a frozen picture: if it really hangs (0.8 s without moving on), the sequence ends.
+            // A short "waiting" right at the start is normal and is ignored.
+            video.addEventListener('waiting', function () {
+              clearTimeout(stallTimer);
+              stallTimer = setTimeout(function () { if (el.classList.contains('is-film') && video.readyState < 3) out(); }, 800);
+            });
+            video.src = URL.createObjectURL(blob);
+            var p = video.play();
+            if (p && p.catch) p.catch(function () { out(); }); // autoplay not allowed: logo only
+          })
+          .catch(function () { /* no clip: the logo alone, startTimer ends it */ });
       }
-      // without the clip (not started within 1.5 s): end as before, after the logo
-      setTimeout(function () { if (!playing) out(); }, 1500);
-      // with the clip: never longer than its 4 s plus a little loading time
-      setTimeout(out, 6000);
-      // a click or a key skips it
       el.addEventListener('click', out);
       window.addEventListener('keydown', out, { once: true });
     })();
