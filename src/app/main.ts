@@ -11,6 +11,7 @@ import '../styles/base.css';
 import './app.css';
 import './theme.css';
 import './dashboard.css';
+import './denksport.css';
 import './film.css'; // film look, after all other app styles
 import { initAppFilmLook } from './film-look';
 import { parseMarkers, visibleText, type ModeButton, type Recommendation } from './markers';
@@ -20,6 +21,7 @@ import type { MapHandle } from './map';
 import { createLatticeLoader } from '../components/lattice-loader';
 import { daysLabel, daysLeft, renderDashboard, renderTicker, sourceFor } from './dashboard';
 import { openPhotoDialog } from './profile-photo';
+import { denksportKey, mountDenksport, type Denksport } from './denksport';
 import {
   COST_LABELS as PILL_LABELS,
   COST_STEPS,
@@ -35,7 +37,9 @@ import {
   formatDate,
   formatEuro,
   isPast,
+  isUnchecked,
   OFFERS,
+  UNCHECKED_TEXT,
   RECHTSFORM_LABEL,
   SPRACHE_LABEL,
   STUFE_LABEL,
@@ -152,8 +156,11 @@ function save() {
 }
 
 // ---------- screens ----------
-type Screen = 'login' | 'register' | 'dashboard' | 'chat' | 'vorlagen';
+/** the Denksport tab, built on its first visit */
+let denksport: Denksport | null = null;
+type Screen = 'login' | 'register' | 'dashboard' | 'chat' | 'vorlagen' | 'denksport';
 function show(screen: Screen) {
+  denksport?.setActive(screen === 'denksport');
   document.querySelectorAll<HTMLElement>('[data-screen]').forEach((el) => (el.hidden = el.dataset.screen !== screen));
   document.querySelectorAll<HTMLElement>('[data-when]').forEach((el) => (el.hidden = !el.dataset.when!.split(' ').includes(screen)));
   if (screen === 'login' || screen === 'register') history.replaceState(null, '', screen === 'register' ? '#zugang' : location.pathname);
@@ -432,7 +439,7 @@ function renderSources(body: HTMLElement, ids: string[]) {
   box.setAttribute('aria-label', 'Quellen');
   box.innerHTML = list
     .map((r) => {
-      const inner = `${esc(r.name)}<span class="src__date">${r.verified ? `geprüft am ${esc(formatDate(r.verified))}` : 'noch nicht geprüft'}</span>`;
+      const inner = `${esc(r.name)}<span class="src__date">${r.unchecked ? UNCHECKED_TEXT : r.verified ? `geprüft am ${esc(formatDate(r.verified))}` : 'noch nicht geprüft'}</span>`;
       return r.url ? `<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<span class="src">${inner}</span>`;
     })
     .join('');
@@ -453,7 +460,7 @@ function renderDeadlineCards(after: HTMLElement, items: { id: string; grund: str
         <div class="dl-card__top"><span class="dl-card__type">${esc(TYP_LABEL[o.typ] ?? o.typ)}</span>${days === null ? '<span class="pill pill--quiet">Frist offen</span>' : `<span class="pill${days < 0 ? ' pill--past' : ''}">${daysLabel(days)}</span>`}</div>
         <h4 class="dl-card__title">${esc(o.name)}</h4>
         ${grund ? `<p class="dl-card__why">${esc(grund)}</p>` : ''}
-        <p class="dl-card__date">${days === null ? 'Keine feste Frist bekannt' : `Frist ${esc(formatDate(o.frist))}`}, zuletzt geprüft am ${esc(formatDate(o.zuletzt_geprueft))}</p>
+        <p class="dl-card__date">${days === null ? 'Keine feste Frist bekannt' : `Frist ${esc(formatDate(o.frist))}`}, ${isUnchecked(o) ? UNCHECKED_TEXT : `zuletzt geprüft am ${esc(formatDate(o.zuletzt_geprueft))}`}</p>
         <button type="button" class="qbtn" data-save="${o.id}" data-save-kind="frist" aria-pressed="${on}">${on ? 'In Meine Fristen' : 'Zu Meine Fristen hinzufügen'}</button>
       </article>`;
     })
@@ -772,9 +779,9 @@ function card(o: Offer, pinned = false, fitP: FitProfile | null = null): string 
     ${fit?.pflicht.map((x) => `<p class="offer__hint offer__hint--fit">${esc(x)}</p>`).join('') ?? ''}
     <p class="offer__text">${esc(o.kurzbeschreibung)}</p>
     ${o.kosten_pro_jahr_eur === null && o.kosten_hinweis ? `<p class="offer__hint">${esc(o.kosten_hinweis)}</p>` : ''}
-    ${o.quelle_qualitaet === 'C' ? '<p class="offer__hint">Bitte auf der Karriereseite des Unternehmens prüfen.</p>' : ''}
+    ${isUnchecked(o) ? '<p class="offer__hint">Basisangaben, bitte auf der Seite der Hochschule prüfen.</p>' : o.quelle_qualitaet === 'C' ? '<p class="offer__hint">Bitte auf der Karriereseite des Unternehmens prüfen.</p>' : ''}
     <div class="offer__foot">
-      <span>Zuletzt geprüft am ${esc(formatDate(o.zuletzt_geprueft))}</span>
+      <span>${isUnchecked(o) ? 'Noch nicht auf der Quellseite geprüft' : `Zuletzt geprüft am ${esc(formatDate(o.zuletzt_geprueft))}`}</span>
       <span class="offer__btns">${saveButton(o, saved)}<a class="btn btn--quiet btn--small" href="${esc(o.link)}" target="_blank" rel="noopener noreferrer">Mehr erfahren<span class="btn__arrow" aria-hidden="true">→</span></a></span>
     </div>
   </article>`;
@@ -1625,7 +1632,20 @@ function openMentor() {
 }
 
 // ---------- main navigation (header and the sheet on phones) ----------
-type NavKey = 'start' | 'fristen' | 'ki' | 'mentor';
+type NavKey = 'start' | 'fristen' | 'ki' | 'mentor' | 'denksport';
+
+// ---------- Denksport: Sudoku (src/app/denksport.ts), built on first visit ----------
+function showDenksport() {
+  if (busy) return;
+  const host = $<HTMLElement>('[data-screen="denksport"]');
+  denksport ??= mountDenksport(host);
+  show('denksport');
+  denksport.open(code);
+  denksport.setActive(true);
+  showUser();
+  window.scrollTo(0, 0);
+  setNav('denksport');
+}
 function setNav(key: NavKey) {
   document.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((b) => {
     if (b.dataset.nav === key) b.setAttribute('aria-current', 'page');
@@ -1640,6 +1660,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((b) =>
     if (key === 'start') showDashboard();
     else if (key === 'fristen') showDashboard('fristen');
     else if (key === 'ki') openChat();
+    else if (key === 'denksport') showDenksport();
     else openMentor();
   }),
 );
@@ -1739,6 +1760,7 @@ $<HTMLButtonElement>('[data-action="delete"]').addEventListener('click', async (
   try {
     localStorage.removeItem(storeKey());
     localStorage.removeItem(fitKey());
+    localStorage.removeItem(denksportKey(code));
   } catch {
     /* nothing stored */
   }

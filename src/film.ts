@@ -141,5 +141,7 @@ export function initFilmGrain(): void {
   document.querySelectorAll<HTMLElement>('.film-bg').forEach((el) => mountGrain(el, 0.6)); // hero, Warum, quote
   document.querySelectorAll<HTMLElement>('[data-film-dialog]').forEach((el) => mountGrain(el, 0.6)); // the launch film
   document.querySelectorAll<HTMLElement>('.polaroid__img').forEach((el) => mountGrain(el, 0.5)); // polaroids (and their clip)
-  document.querySelectorAll<HTMLElement>('.network__canvas').forEach((el) => mountGrain(el, 0.5)); // globe photos
+  // the globe: one grain layer over the whole Netzwerk section, edge to edge, so there is no grainy
+  // box with hard edges around the globe (the canvas only spans the content width)
+  document.querySelectorAll<HTMLElement>('.network.film-dark').forEach((el) => mountGrain(el, 0.5).classList.add('network__grain'));
 }

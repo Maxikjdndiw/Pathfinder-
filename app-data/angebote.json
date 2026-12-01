@@ -219,8 +219,8 @@
   "online": false,
   "kosten_pro_jahr_eur": 17000,
   "kosten_label": "kostenintensiv",
-  "zeitraum": "Studienstart im Herbst, Studienjahr 2026/27 als Referenz",
-  "frist": null,
+  "zeitraum": "Studienstart im Herbst. Bewerbung für die Winter Session bis 26. Januar 2027",
+  "frist": "2027-01-26",
   "link": "https://www.unibocconi.it/en/fees",
   "lat": 45.4506,
   "lng": 9.1889,
@@ -4042,7 +4042,7 @@
   "kosten_bis_eur": 49860,
   "kosten_label": "sehr kostenintensiv",
   "zeitraum": "Bewerbung über UCAS im Jahr vor dem Start, bei Oxford und Cambridge meist Mitte Oktober, bei den meisten anderen Mitte Januar. Für EU-Studierende gilt seit 2021 die höhere Overseas-Gebühr.",
-  "frist": null,
+  "frist": "2027-01-13",
   "link": "https://www.lse.ac.uk/study-at-lse/undergraduate",
   "lat": 51.5145,
   "lng": -0.117,
@@ -4104,7 +4104,7 @@
   "kosten_bis_eur": 79230,
   "kosten_label": "sehr kostenintensiv",
   "zeitraum": "Bewerbung über UCAS im Jahr vor dem Start, bei Oxford und Cambridge meist Mitte Oktober, bei den meisten anderen Mitte Januar. Für EU-Studierende gilt seit 2021 die höhere Overseas-Gebühr. Bei Medizin gibt es für internationale Studierende eine feste Quote.",
-  "frist": null,
+  "frist": "2026-10-15",
   "link": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/course-fees",
   "lat": 51.7548,
   "lng": -1.2544,
@@ -4166,7 +4166,7 @@
   "kosten_bis_eur": 71250,
   "kosten_label": "sehr kostenintensiv",
   "zeitraum": "Bewerbung über UCAS im Jahr vor dem Start, bei Oxford und Cambridge meist Mitte Oktober, bei den meisten anderen Mitte Januar. Für EU-Studierende gilt seit 2021 die höhere Overseas-Gebühr.",
-  "frist": null,
+  "frist": "2026-10-15",
   "link": "https://www.undergraduate.study.cam.ac.uk/international-students/international-fees-and-costs",
   "lat": 52.2043,
   "lng": 0.1149,
@@ -4228,7 +4228,7 @@
   "kosten_bis_eur": 73240,
   "kosten_label": "sehr kostenintensiv",
   "zeitraum": "Bewerbung über UCAS im Jahr vor dem Start, bei Oxford und Cambridge meist Mitte Oktober, bei den meisten anderen Mitte Januar. Für EU-Studierende gilt seit 2021 die höhere Overseas-Gebühr.",
-  "frist": null,
+  "frist": "2027-01-13",
   "link": "https://www.imperial.ac.uk/study/fees-and-funding/undergraduate/tuition-fees/",
   "lat": 51.4988,
   "lng": -0.1749,
@@ -4288,7 +4288,7 @@
   ],
   "kosten_pro_jahr_eur": null,
   "zeitraum": "Bewerbung über UCAS im Jahr vor dem Start, bei Oxford und Cambridge meist Mitte Oktober, bei den meisten anderen Mitte Januar. Für EU-Studierende gilt seit 2021 die höhere Overseas-Gebühr. Beispiel Politics and International Affairs: A-Level-Anforderung AAA, Start September 2027.",
-  "frist": null,
+  "frist": "2027-01-13",
   "link": "https://www.kcl.ac.uk/study/undergraduate/fees-and-funding/tuition-fees",
   "lat": 51.5115,
   "lng": -0.116,
@@ -4347,7 +4347,7 @@
   "kosten_bis_eur": 52840,
   "kosten_label": "sehr kostenintensiv",
   "zeitraum": "Bewerbung über UCAS im Jahr vor dem Start, bei Oxford und Cambridge meist Mitte Oktober, bei den meisten anderen Mitte Januar. Für EU-Studierende gilt seit 2021 die höhere Overseas-Gebühr.",
-  "frist": null,
+  "frist": "2027-01-13",
   "link": "https://www.ucl.ac.uk/study/student-finances/tuition-fees/fee-schedules/fee-schedules-2027-2028/undergraduate-fees-2027-2028",
   "lat": 51.5246,
   "lng": -0.134,
@@ -4406,7 +4406,7 @@
   "kosten_bis_eur": 44400,
   "kosten_label": "sehr kostenintensiv",
   "zeitraum": "Bewerbung über UCAS. Studienstart 27. September 2027 laut Studiengangsseiten.",
-  "frist": null,
+  "frist": "2027-01-13",
   "link": "https://warwick.ac.uk/services/finance/studentfinance/fees/overseasfees/",
   "lat": 52.3793,
   "lng": -1.5615,
@@ -6124,8 +6124,8 @@
   "kosten_bis_eur": 28410,
   "kosten_label": "sehr kostenintensiv",
   "kosten_hinweis": "Gebühr für Nicht-Einheimische 2026/27: 224.000 Hongkong-Dollar (Wirtschaft, Jura, Geisteswissenschaften) oder 249.000 Hongkong-Dollar (Technik, Medizin, Naturwissenschaften). Euro-Wert grob umgerechnet.",
-  "zeitraum": "Start September 2027. Erste Auswahlrunde für internationale Bewerber mit Frist 25. November 2026, danach Bewerbung bis 25. August 2027 möglich",
-  "frist": "2026-11-25",
+  "zeitraum": "Start September 2027. Erste Auswahlrunde (25. November 2026) ist abgelaufen, spätere Bewerbungen werden laufend geprüft, letzter Termin 25. August 2027",
+  "frist": "2027-08-25",
   "link": "https://www.hku.hk/en/admission-aid/tuition-fee-scholarships",
   "quelle_qualitaet": "A",
   "kurzbeschreibung": "Älteste Universität Hongkongs, komplett englischsprachig, mit internationalem Bewerbungsweg für IB und andere ausländische Abschlüsse. Bewerbungsgebühr 780 Hongkong-Dollar. Frühe Bewerbung lohnt sich, weil Angebote ab Dezember kommen.",
@@ -6172,8 +6172,8 @@
   "kosten_pro_jahr_eur": 29640,
   "kosten_label": "sehr kostenintensiv",
   "kosten_hinweis": "Gebühr für Nicht-Einheimische 2027/28 laut HKUST 260.000 Hongkong-Dollar (ca. 33.300 US-Dollar). Persönliche Kosten kommen laut HKUST mit etwa 60.000 Hongkong-Dollar pro Jahr obendrauf, dazu Unterkunft.",
-  "zeitraum": "Start September 2027. Bewerbung mit internationalem Abschluss: Priority Round bis 25. November 2026, danach laufende Zulassung",
-  "frist": "2026-11-25",
+  "zeitraum": "Start September 2027. Prioritätsrunde (25. November 2026) ist abgelaufen, laufende Bewerbung bis 30. Juni 2027",
+  "frist": "2027-06-30",
   "link": "https://join.ust.hk/fees/",
   "quelle_qualitaet": "A",
   "kurzbeschreibung": "Technische Universität mit starker Informatik, Ingenieurwissenschaft und Business, komplett englischsprachig. Es gibt Stipendien für internationale Studierende (zum Beispiel Global Learners Scholarship und Future Leaders Award).",
@@ -6530,5 +6530,3418 @@
   "zulassung": "Bewerbung über das CAO, Zulassung nach Punkten aus dem Schulabschluss, Englischnachweis nur wenn nicht Muttersprache.",
   "sprache": "en",
   "wettbewerb": "mittel"
+ },
+ {
+  "id": "uni-bonn",
+  "typ": "hochschule",
+  "name": "Universität Bonn, Bachelor",
+  "anbieter": "Universität Bonn",
+  "felder": [
+   "wirtschaft",
+   "jura",
+   "naturwiss",
+   "politik",
+   "medizin",
+   "sprachen"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Bonn",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-bonn.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große Volluniversität, bekannt für Mathematik und Volkswirtschaft. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Volkswirtschaftslehre",
+   "Rechtswissenschaft",
+   "Mathematik"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 50.734,
+  "lng": 7.102,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "uni-goettingen",
+  "typ": "hochschule",
+  "name": "Universität Göttingen, Bachelor",
+  "anbieter": "Universität Göttingen",
+  "felder": [
+   "wirtschaft",
+   "jura",
+   "naturwiss",
+   "medizin",
+   "psychologie",
+   "politik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Göttingen",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-goettingen.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Traditionsreiche Volluniversität mit starken Naturwissenschaften. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Wirtschaftswissenschaften",
+   "Rechtswissenschaft",
+   "Physik"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 51.542,
+  "lng": 9.936,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "uni-muenster",
+  "typ": "hochschule",
+  "name": "Universität Münster, Bachelor",
+  "anbieter": "Universität Münster",
+  "felder": [
+   "wirtschaft",
+   "jura",
+   "psychologie",
+   "medizin",
+   "lehramt",
+   "politik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Münster",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-muenster.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Eine der größten Universitäten Deutschlands. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "BWL",
+   "Rechtswissenschaft",
+   "Psychologie"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 51.964,
+  "lng": 7.613,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "uni-freiburg",
+  "typ": "hochschule",
+  "name": "Universität Freiburg, Bachelor",
+  "anbieter": "Universität Freiburg",
+  "felder": [
+   "medizin",
+   "jura",
+   "naturwiss",
+   "psychologie",
+   "wirtschaft"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Freiburg",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://uni-freiburg.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Volluniversität mit starker Medizin und Biologie. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Medizin",
+   "Rechtswissenschaft",
+   "Biologie"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 47.994,
+  "lng": 7.846,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen. In Baden-Württemberg zahlen viele Studierende von außerhalb der EU zusätzlich Gebühren."
+ },
+ {
+  "id": "uni-tuebingen",
+  "typ": "hochschule",
+  "name": "Universität Tübingen, Bachelor",
+  "anbieter": "Universität Tübingen",
+  "felder": [
+   "medizin",
+   "naturwiss",
+   "ki",
+   "informatik",
+   "sprachen",
+   "politik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Tübingen",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://uni-tuebingen.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Volluniversität mit Forschungsschwerpunkt zu Künstlicher Intelligenz. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Medizin",
+   "Informatik",
+   "Kognitionswissenschaft"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 48.524,
+  "lng": 9.058,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen. In Baden-Württemberg zahlen viele Studierende von außerhalb der EU zusätzlich Gebühren."
+ },
+ {
+  "id": "uni-stuttgart",
+  "typ": "hochschule",
+  "name": "Universität Stuttgart, Bachelor",
+  "anbieter": "Universität Stuttgart",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "architektur",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Stuttgart",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-stuttgart.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Technische Universität, bekannt für Luft- und Raumfahrt und Fahrzeugtechnik. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Luft- und Raumfahrttechnik",
+   "Maschinenbau",
+   "Architektur"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 48.781,
+  "lng": 9.175,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen. In Baden-Württemberg zahlen viele Studierende von außerhalb der EU zusätzlich Gebühren."
+ },
+ {
+  "id": "tu-berlin",
+  "typ": "hochschule",
+  "name": "Technische Universität Berlin, Bachelor",
+  "anbieter": "Technische Universität Berlin",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "naturwiss",
+   "architektur",
+   "wirtschaft"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Berlin",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.tu.berlin",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große technische Universität in Berlin. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Informatik",
+   "Wirtschaftsingenieurwesen",
+   "Architektur"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 52.512,
+  "lng": 13.327,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "tu-darmstadt",
+  "typ": "hochschule",
+  "name": "Technische Universität Darmstadt, Bachelor",
+  "anbieter": "Technische Universität Darmstadt",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "ki",
+   "naturwiss",
+   "architektur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Darmstadt",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.tu-darmstadt.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Technische Universität mit starker Informatik. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Informatik",
+   "Elektrotechnik",
+   "Wirtschaftsingenieurwesen"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 49.875,
+  "lng": 8.656,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "tu-dresden",
+  "typ": "hochschule",
+  "name": "Technische Universität Dresden, Bachelor",
+  "anbieter": "Technische Universität Dresden",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "medizin",
+   "naturwiss",
+   "wirtschaft",
+   "psychologie"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Dresden",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://tu-dresden.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Breite technische Universität mit Medizin. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Maschinenbau",
+   "Informatik",
+   "Medizin"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 51.028,
+  "lng": 13.726,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "uni-passau",
+  "typ": "hochschule",
+  "name": "Universität Passau, Bachelor",
+  "anbieter": "Universität Passau",
+  "felder": [
+   "wirtschaft",
+   "jura",
+   "informatik",
+   "intl-business",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Passau",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-passau.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Kleinere Universität mit internationalem Profil. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Jura",
+   "BWL",
+   "International Cultural and Business Studies"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 48.567,
+  "lng": 13.452,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "uni-bayreuth",
+  "typ": "hochschule",
+  "name": "Universität Bayreuth, Bachelor",
+  "anbieter": "Universität Bayreuth",
+  "felder": [
+   "wirtschaft",
+   "jura",
+   "sport",
+   "gesundheit",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Bayreuth",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-bayreuth.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Bekannt für Philosophy and Economics und Sportökonomie. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Philosophy and Economics",
+   "Sportökonomie",
+   "Jura"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 49.929,
+  "lng": 11.586,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "uni-luebeck",
+  "typ": "hochschule",
+  "name": "Universität zu Lübeck, Bachelor",
+  "anbieter": "Universität zu Lübeck",
+  "felder": [
+   "medizin",
+   "gesundheit",
+   "informatik",
+   "ki",
+   "naturwiss",
+   "psychologie"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Lübeck",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-luebeck.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Schwerpunkt Medizin, Gesundheit und Technik in Schleswig-Holstein.",
+  "studiengaenge": [
+   "Medizin",
+   "Medizinische Informatik",
+   "Psychologie"
+  ],
+  "zulassung": "Bewerbung zum Wintersemester oft bis 15. Juli, je Studiengang prüfen.",
+  "lat": 53.835,
+  "lng": 10.705,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "th-luebeck",
+  "typ": "hochschule",
+  "name": "Technische Hochschule Lübeck, Bachelor",
+  "anbieter": "Technische Hochschule Lübeck",
+  "felder": [
+   "ingenieur",
+   "architektur",
+   "informatik",
+   "wirtschaft",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Lübeck",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.th-luebeck.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Praxisnahe Hochschule in Schleswig-Holstein.",
+  "studiengaenge": [
+   "Informatik",
+   "Bauingenieurwesen",
+   "Architektur"
+  ],
+  "zulassung": "Bewerbung zum Wintersemester oft bis 15. Juli, je Studiengang prüfen.",
+  "lat": 53.838,
+  "lng": 10.7,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "hs-flensburg",
+  "typ": "hochschule",
+  "name": "Hochschule Flensburg, Bachelor",
+  "anbieter": "Hochschule Flensburg",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "wirtschaft",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Flensburg",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://hs-flensburg.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Praxisnahe Hochschule nah an Schleswig.",
+  "studiengaenge": [
+   "Biotechnologie und Lebensmitteltechnologie",
+   "Medieninformatik",
+   "Wirtschaftsingenieurwesen"
+  ],
+  "zulassung": "Bewerbung zum Wintersemester oft bis 15. Juli, je Studiengang prüfen.",
+  "lat": 54.776,
+  "lng": 9.45,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "haw-kiel",
+  "typ": "hochschule",
+  "name": "HAW Kiel, Bachelor",
+  "anbieter": "HAW Kiel",
+  "felder": [
+   "wirtschaft",
+   "ingenieur",
+   "medien",
+   "informatik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Kiel",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.haw-kiel.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Hochschule für Angewandte Wissenschaften in Kiel.",
+  "studiengaenge": [
+   "BWL",
+   "Elektrotechnik",
+   "Multimedia Production"
+  ],
+  "zulassung": "Bewerbung zum Wintersemester oft bis 15. Juli, je Studiengang prüfen.",
+  "lat": 54.332,
+  "lng": 10.181,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "fh-westkueste",
+  "typ": "hochschule",
+  "name": "Fachhochschule Westküste, Bachelor",
+  "anbieter": "Fachhochschule Westküste",
+  "felder": [
+   "wirtschaft",
+   "psychologie",
+   "ingenieur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Heide",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.fh-westkueste.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Kleine Hochschule in Heide mit persönlicher Betreuung.",
+  "studiengaenge": [
+   "Wirtschaftspsychologie",
+   "International Tourism Management",
+   "Management und Technik"
+  ],
+  "zulassung": "Bewerbung zum Wintersemester oft bis 15. Juli, je Studiengang prüfen.",
+  "lat": 54.196,
+  "lng": 9.095,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "haw-hamburg",
+  "typ": "hochschule",
+  "name": "HAW Hamburg, Bachelor",
+  "anbieter": "HAW Hamburg",
+  "felder": [
+   "ingenieur",
+   "design",
+   "medien",
+   "mode",
+   "informatik",
+   "gesundheit"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Hamburg",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.haw-hamburg.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große Hochschule für Angewandte Wissenschaften, auch mit Design. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Fahrzeugbau",
+   "Modedesign",
+   "Medientechnik"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 53.557,
+  "lng": 10.023,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "udk-berlin",
+  "typ": "hochschule",
+  "name": "Universität der Künste Berlin, Bachelor",
+  "anbieter": "Universität der Künste Berlin",
+  "felder": [
+   "design",
+   "mode",
+   "architektur",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Berlin",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.udk-berlin.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Staatliche Kunstuniversität mit Auswahl über Eignungsprüfung. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Design",
+   "Architektur",
+   "Visuelle Kommunikation"
+  ],
+  "zulassung": "Künstlerische Eignungsprüfung, meist mit Mappe. Fristen liegen oft früh im Jahr.",
+  "lat": 52.509,
+  "lng": 13.327,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "folkwang",
+  "typ": "hochschule",
+  "name": "Folkwang Universität der Künste, Bachelor",
+  "anbieter": "Folkwang Universität der Künste",
+  "felder": [
+   "design",
+   "medien",
+   "lehramt"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Essen",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.folkwang-uni.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Staatliche Hochschule für Musik, Theater, Tanz und Gestaltung. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Fotografie",
+   "Industrial Design",
+   "Musik"
+  ],
+  "zulassung": "Künstlerische Eignungsprüfung je Studiengang.",
+  "lat": 51.388,
+  "lng": 7.005,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "filmuni-babelsberg",
+  "typ": "hochschule",
+  "name": "Filmuniversität Babelsberg KONRAD WOLF, Bachelor",
+  "anbieter": "Filmuniversität Babelsberg KONRAD WOLF",
+  "felder": [
+   "medien",
+   "design"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Potsdam",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.filmuniversitaet.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Staatliche Filmuniversität. Beispiel Szenografie: Bewerbung 1. bis 28. Januar 2027 und mindestens 26 Wochen Praxis.",
+  "studiengaenge": [
+   "Szenografie",
+   "Regie",
+   "Film und Fernsehproduktion"
+  ],
+  "zulassung": "Eignungsprüfung. Fristen und Praxisnachweis je Studiengang prüfen.",
+  "lat": 52.39,
+  "lng": 13.123,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "dshs-koeln",
+  "typ": "hochschule",
+  "name": "Deutsche Sporthochschule Köln, Bachelor",
+  "anbieter": "Deutsche Sporthochschule Köln",
+  "felder": [
+   "sport",
+   "gesundheit"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Köln",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.dshs-koeln.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Einzige reine Sportuniversität in Deutschland.",
+  "studiengaenge": [
+   "Sportmanagement und Sportkommunikation",
+   "Sport und Leistung",
+   "Lehramt Sport"
+  ],
+  "zulassung": "Sporteignungsprüfung vor der Bewerbung einplanen. Bewerbung zum Wintersemester bis 15. Juli.",
+  "lat": 50.933,
+  "lng": 6.867,
+  "kosten_hinweis": "Staatlich: in der Regel nur Semesterbeitrag. Höhe auf der Seite der Hochschule prüfen."
+ },
+ {
+  "id": "witten-herdecke",
+  "typ": "hochschule",
+  "name": "Universität Witten/Herdecke, Bachelor",
+  "anbieter": "Universität Witten/Herdecke",
+  "felder": [
+   "medizin",
+   "psychologie",
+   "wirtschaft",
+   "politik",
+   "jura"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Witten",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "de",
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 9816,
+  "kosten_label": "kostenpflichtig",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uni-wh.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Älteste deutsche Privatuniversität mit eigenem Auswahlverfahren.",
+  "studiengaenge": [
+   "Medizin",
+   "Psychologie",
+   "Philosophy, Politics and Economics"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 51.446,
+  "lng": 7.356,
+  "kosten_bis_eur": 12624,
+  "kosten_hinweis": "Bachelor laut Portal 4.908 bis 6.312 Euro pro Semester. Medizin und andere Staatsexamen teurer."
+ },
+ {
+  "id": "zeppelin-uni",
+  "typ": "hochschule",
+  "name": "Zeppelin Universität, Bachelor",
+  "anbieter": "Zeppelin Universität",
+  "felder": [
+   "wirtschaft",
+   "politik",
+   "medien",
+   "gruendung"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Friedrichshafen",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 10500,
+  "kosten_label": "kostenpflichtig",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.zu.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Kleine private Universität am Bodensee mit Projektstudium.",
+  "studiengaenge": [
+   "Corporate Management and Economics",
+   "Politics, Administration and International Relations",
+   "Communication"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 47.666,
+  "lng": 9.449,
+  "kosten_hinweis": "Laut Portal ab etwa 875 Euro pro Monat."
+ },
+ {
+  "id": "code-university",
+  "typ": "hochschule",
+  "name": "CODE University of Applied Sciences, Bachelor",
+  "anbieter": "CODE University of Applied Sciences",
+  "felder": [
+   "informatik",
+   "ki",
+   "design",
+   "gruendung"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Berlin",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://code.berlin",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Private, projektbasierte Hochschule für digitale Produkte. Gebühren auch einkommensabhängig nach dem Studium zahlbar.",
+  "studiengaenge": [
+   "Software Engineering",
+   "Interaction Design",
+   "Business Management"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 52.5,
+  "lng": 13.44,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "hsba-hamburg",
+  "typ": "hochschule",
+  "name": "HSBA Hamburg School of Business Administration, Bachelor",
+  "anbieter": "HSBA Hamburg School of Business Administration",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "intl-business"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Hamburg",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "de",
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.hsba.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Duales Studium in Hamburg. In den genannten dualen Programmen trägt laut Portal das Partnerunternehmen die Gebühr.",
+  "studiengaenge": [
+   "Business Administration (dual)",
+   "Logistics Management (dual)"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 53.548,
+  "lng": 9.988,
+  "kosten_hinweis": "Für dual Studierende laut Portal kostenlos. Bewerbung läuft über ein Partnerunternehmen."
+ },
+ {
+  "id": "nordakademie",
+  "typ": "hochschule",
+  "name": "NORDAKADEMIE Hochschule der Wirtschaft, Bachelor",
+  "anbieter": "NORDAKADEMIE Hochschule der Wirtschaft",
+  "felder": [
+   "wirtschaft",
+   "informatik",
+   "ingenieur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Elmshorn",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.nordakademie.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Duales Studium nahe Hamburg. Laut Portal keine Studiengebühren für dual Studierende im Bachelor.",
+  "studiengaenge": [
+   "BWL (dual)",
+   "Wirtschaftsinformatik (dual)",
+   "Wirtschaftsingenieurwesen (dual)"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 53.757,
+  "lng": 9.678,
+  "kosten_hinweis": "Bewerbung läuft über ein Partnerunternehmen."
+ },
+ {
+  "id": "klu-hamburg",
+  "typ": "hochschule",
+  "name": "Kühne Logistics University, Bachelor",
+  "anbieter": "Kühne Logistics University",
+  "felder": [
+   "wirtschaft",
+   "intl-business"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Hamburg",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.klu.org",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Private Universität mit Schwerpunkt Logistik und Management. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Business Administration",
+   "Logistics Management"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 53.544,
+  "lng": 9.994,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "tu-delft",
+  "typ": "hochschule",
+  "name": "TU Delft, Bachelor",
+  "anbieter": "TU Delft",
+  "felder": [
+   "ingenieur",
+   "architektur",
+   "informatik",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Delft",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 2771,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-15",
+  "link": "https://www.tudelft.nl/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Führende technische Universität der Niederlande.",
+  "studiengaenge": [
+   "Aerospace Engineering",
+   "Computer Science and Engineering",
+   "Architecture"
+  ],
+  "zulassung": "Numerus-fixus-Studiengänge (Aerospace, Architecture, Clinical Technology, Computer Science): Frist 15. Januar 2027. Andere Fristen unterscheiden sich, bitte prüfen.",
+  "lat": 52.002,
+  "lng": 4.373,
+  "kosten_hinweis": "EU-Studierende zahlen die gesetzliche Gebühr (2027/28 laut Portalen etwa 2.771 Euro)."
+ },
+ {
+  "id": "tu-eindhoven",
+  "typ": "hochschule",
+  "name": "TU Eindhoven, Bachelor",
+  "anbieter": "TU Eindhoven",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "ki",
+   "design"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Eindhoven",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 2771,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-15",
+  "link": "https://www.tue.nl/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Technische Universität mit englischsprachigen Bachelorprogrammen.",
+  "studiengaenge": [
+   "Computer Science and Engineering",
+   "Data Science",
+   "Industrial Design"
+  ],
+  "zulassung": "Frist 15. Januar 2027 gilt nur für Numerus-fixus-Studiengänge, sonst meist später.",
+  "lat": 51.448,
+  "lng": 5.49,
+  "kosten_hinweis": "EU-Studierende zahlen die gesetzliche Gebühr (2027/28 laut Portalen etwa 2.771 Euro)."
+ },
+ {
+  "id": "uni-groningen",
+  "typ": "hochschule",
+  "name": "Universität Groningen, Bachelor",
+  "anbieter": "Universität Groningen",
+  "felder": [
+   "wirtschaft",
+   "psychologie",
+   "intl-business",
+   "naturwiss",
+   "jura"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Groningen",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 2771,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.rug.nl",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Große Universität mit vielen englischsprachigen Bachelorprogrammen.",
+  "studiengaenge": [
+   "International Business",
+   "Psychology",
+   "Economics and Business Economics"
+  ],
+  "zulassung": "Numerus fixus (laut Portal zum Beispiel Psychology, International Business) bis 15. Januar, sonst meist 1. Mai.",
+  "lat": 53.219,
+  "lng": 6.563,
+  "kosten_hinweis": "EU-Studierende zahlen die gesetzliche Gebühr (2027/28 laut Portalen etwa 2.771 Euro)."
+ },
+ {
+  "id": "tilburg-university",
+  "typ": "hochschule",
+  "name": "Tilburg University, Bachelor",
+  "anbieter": "Tilburg University",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "jura",
+   "psychologie"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Tilburg",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 2771,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.tilburguniversity.edu",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Schwerpunkt Wirtschaft, Recht und Sozialwissenschaften. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Economics",
+   "International Business Administration",
+   "Global Law"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 51.563,
+  "lng": 5.043,
+  "kosten_hinweis": "EU-Studierende zahlen die gesetzliche Gebühr (2027/28 laut Portalen etwa 2.771 Euro)."
+ },
+ {
+  "id": "utrecht-university",
+  "typ": "hochschule",
+  "name": "Utrecht University, Bachelor",
+  "anbieter": "Utrecht University",
+  "felder": [
+   "naturwiss",
+   "politik",
+   "wirtschaft",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Utrecht",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 2771,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uu.nl/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große Forschungsuniversität. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "University College Utrecht",
+   "Economics and Business Economics"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 52.092,
+  "lng": 5.122,
+  "kosten_hinweis": "EU-Studierende zahlen die gesetzliche Gebühr (2027/28 laut Portalen etwa 2.771 Euro)."
+ },
+ {
+  "id": "leiden-university",
+  "typ": "hochschule",
+  "name": "Leiden University, Bachelor",
+  "anbieter": "Leiden University",
+  "felder": [
+   "jura",
+   "politik",
+   "diplomatie",
+   "internationale-orgs"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Leiden",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 2771,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.universiteitleiden.nl/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Älteste Universität der Niederlande, Standorte auch in Den Haag. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "International Studies",
+   "Security Studies",
+   "Urban Studies"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 52.157,
+  "lng": 4.485,
+  "kosten_hinweis": "EU-Studierende zahlen die gesetzliche Gebühr (2027/28 laut Portalen etwa 2.771 Euro)."
+ },
+ {
+  "id": "design-academy-eindhoven",
+  "typ": "hochschule",
+  "name": "Design Academy Eindhoven, Bachelor",
+  "anbieter": "Design Academy Eindhoven",
+  "felder": [
+   "design",
+   "mode"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NL",
+  "ort": "Eindhoven",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-02-28",
+  "link": "https://www.designacademy.nl",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Bekannte Designhochschule mit Portfolio und Online-Interview.",
+  "studiengaenge": [
+   "Bachelor Design"
+  ],
+  "zulassung": "Portfolio bis zur Frist, danach kurzes Online-Interview.",
+  "lat": 51.437,
+  "lng": 5.476,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "sse-stockholm",
+  "typ": "hochschule",
+  "name": "Stockholm School of Economics, Bachelor",
+  "anbieter": "Stockholm School of Economics",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "beratung"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "SE",
+  "ort": "Stockholm",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "kostenpflichtig",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-15",
+  "link": "https://www.hhs.se/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Private Wirtschaftshochschule, laut Portal für EU-Studierende ohne Studiengebühr.",
+  "studiengaenge": [
+   "BSc Business and Economics"
+  ],
+  "zulassung": "SAT ab 1300, ACT ab 28 oder ITB-Business ab 112 (laut Portal). Bewerbung an zwei Stellen: universityadmissions.se und Portal der Hochschule.",
+  "lat": 59.341,
+  "lng": 18.057,
+  "kosten_hinweis": "Keine Studiengebühr für EU, aber Lebenshaltungskosten in Stockholm."
+ },
+ {
+  "id": "sse-riga",
+  "typ": "hochschule",
+  "name": "Stockholm School of Economics in Riga, Bachelor",
+  "anbieter": "Stockholm School of Economics in Riga",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "gruendung",
+   "intl-business"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "LV",
+  "ort": "Riga",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 5950,
+  "kosten_label": "kostenpflichtig",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-04-06",
+  "link": "https://www.sseriga.edu/education/bachelor/admission",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "kurzbeschreibung": "Kleine englischsprachige Wirtschaftshochschule in Riga.",
+  "studiengaenge": [
+   "BSc Economics and Business"
+  ],
+  "zulassung": "Kostenloses Auswahlverfahren mit Online-Interview im Mai.",
+  "lat": 56.958,
+  "lng": 24.108,
+  "kosten_hinweis": "EU, EWR und EFTA: 5.950 Euro pro Jahr ab 2027/28 inklusive automatischem Stipendium."
+ },
+ {
+  "id": "aalto-university",
+  "typ": "hochschule",
+  "name": "Aalto University, Bachelor",
+  "anbieter": "Aalto University",
+  "felder": [
+   "wirtschaft",
+   "ingenieur",
+   "design",
+   "informatik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "FI",
+  "ort": "Espoo",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.aalto.fi/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Finnische Universität für Wirtschaft, Technik und Design.",
+  "studiengaenge": [
+   "Business",
+   "Technology",
+   "Design"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 60.185,
+  "lng": 24.827,
+  "kosten_hinweis": "Laut Portal keine Gebühr für EU, EWR und Schweiz."
+ },
+ {
+  "id": "kth-stockholm",
+  "typ": "hochschule",
+  "name": "KTH Royal Institute of Technology, Bachelor",
+  "anbieter": "KTH Royal Institute of Technology",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "ki",
+   "architektur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "SE",
+  "ort": "Stockholm",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.kth.se/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Größte technische Hochschule Schwedens. Die meisten Bachelor sind auf Schwedisch, das englische Angebot ist klein. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Information and Communication Technology"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 59.35,
+  "lng": 18.071,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "lund-university",
+  "typ": "hochschule",
+  "name": "Lund University, Bachelor",
+  "anbieter": "Lund University",
+  "felder": [
+   "wirtschaft",
+   "naturwiss",
+   "politik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "SE",
+  "ort": "Lund",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.lunduniversity.lu.se",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große schwedische Universität. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "International Business",
+   "Physics"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 55.711,
+  "lng": 13.194,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "bi-norway",
+  "typ": "hochschule",
+  "name": "BI Norwegian Business School, Bachelor",
+  "anbieter": "BI Norwegian Business School",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "marketing"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "NO",
+  "ort": "Oslo",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.bi.edu",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große private Wirtschaftshochschule in Oslo. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Bachelor of Business Administration"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 59.949,
+  "lng": 10.769,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "escp-bsc",
+  "typ": "hochschule",
+  "name": "ESCP Business School, Bachelor",
+  "anbieter": "ESCP Business School",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "intl-business",
+   "beratung"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "FR",
+  "ort": "Paris und weitere Standorte",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 17900,
+  "kosten_label": "kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://escp.eu",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Drei Jahre in drei Ländern, Standorte unter anderem Paris, Berlin, London, Madrid und Turin.",
+  "studiengaenge": [
+   "Bachelor in Management (BSc)"
+  ],
+  "zulassung": "Bewerbung in mehreren Runden mit Unterlagen und Interview. Früh bewerben.",
+  "lat": 48.864,
+  "lng": 2.38,
+  "kosten_bis_eur": 20800,
+  "kosten_hinweis": "Portale nennen für EU unterschiedliche Beträge (17.700 bis 20.800 Euro pro Jahr), teils plus Zusatzgebühren. Vor der Bewerbung prüfen."
+ },
+ {
+  "id": "essec-gbba",
+  "typ": "hochschule",
+  "name": "ESSEC Business School, Bachelor",
+  "anbieter": "ESSEC Business School",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "intl-business"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "FR",
+  "ort": "Cergy bei Paris",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 17400,
+  "kosten_label": "kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.essec.edu/en/program/global-bba-international/",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Vierjähriger Global BBA mit weiteren Standorten in Singapur und Rabat.",
+  "studiengaenge": [
+   "Global BBA"
+  ],
+  "zulassung": "Mehrere Bewerbungsrunden, Termine für 2027 prüfen.",
+  "lat": 49.037,
+  "lng": 2.077,
+  "kosten_hinweis": "Etwa 17.400 Euro pro Jahr inklusive Einschreibung (Stand 2026/27 laut Portal)."
+ },
+ {
+  "id": "ecole-polytechnique-bsc",
+  "typ": "hochschule",
+  "name": "École polytechnique, Bachelor of Science",
+  "anbieter": "École polytechnique, Bachelor",
+  "felder": [
+   "naturwiss",
+   "informatik",
+   "ki",
+   "ingenieur",
+   "wirtschaft"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "FR",
+  "ort": "Palaiseau bei Paris",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": 15900,
+  "kosten_label": "kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://programmes.polytechnique.edu/en/bachelor",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Sehr mathematischer englischsprachiger Bachelor.",
+  "studiengaenge": [
+   "Mathematik und Informatik",
+   "Mathematik und Physik",
+   "Mathematik und Wirtschaft"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 48.713,
+  "lng": 2.209,
+  "kosten_hinweis": "EU 15.900 Euro pro Jahr (2027), Lebenshaltung grob 12.000 Euro pro Jahr."
+ },
+ {
+  "id": "uc3m-madrid",
+  "typ": "hochschule",
+  "name": "Universidad Carlos III de Madrid, Bachelor",
+  "anbieter": "Universidad Carlos III de Madrid",
+  "felder": [
+   "wirtschaft",
+   "jura",
+   "politik",
+   "ingenieur",
+   "informatik",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "ES",
+  "ort": "Madrid",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en",
+   "es"
+  ],
+  "kosten_pro_jahr_eur": 1015,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-04-02",
+  "link": "https://www.uc3m.es",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Staatliche Universität mit vielen englischsprachigen Bachelorprogrammen.",
+  "studiengaenge": [
+   "Business Administration",
+   "International Studies",
+   "Engineering"
+  ],
+  "zulassung": "Early Admission bis 2. April 2027 (begrenzte Plätze) oder allgemeines Verfahren in Madrid mit UNEDasiss.",
+  "lat": 40.316,
+  "lng": -3.727,
+  "kosten_hinweis": "EU etwa 1.015 Euro pro Jahr für BWL (2026/27), dazu Verwaltungsgebühren."
+ },
+ {
+  "id": "nova-sbe",
+  "typ": "hochschule",
+  "name": "Nova School of Business and Economics, Bachelor",
+  "anbieter": "Nova School of Business and Economics",
+  "felder": [
+   "wirtschaft",
+   "finanzen"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "PT",
+  "ort": "Carcavelos bei Lissabon",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.novasbe.unl.pt/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Portugiesische Wirtschaftsfakultät am Meer. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Economics",
+   "Management"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 38.678,
+  "lng": -9.326,
+  "kosten_hinweis": "Quellen nennen je nach Bewerberweg etwa 700 oder 7.500 Euro pro Jahr. Vor der Bewerbung klären."
+ },
+ {
+  "id": "polito-torino",
+  "typ": "hochschule",
+  "name": "Politecnico di Torino, Bachelor",
+  "anbieter": "Politecnico di Torino",
+  "felder": [
+   "ingenieur",
+   "architektur",
+   "informatik",
+   "design"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "IT",
+  "ort": "Turin",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en",
+   "it"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.polito.it/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Technische Universität in der Autostadt Turin. Dreijähriger Bachelor.",
+  "studiengaenge": [
+   "Automotive Engineering",
+   "Computer Engineering",
+   "Architecture"
+  ],
+  "zulassung": "Aufnahmetest oder SAT, Englisch B2 für englische und Italienisch B2 für italienische Programme.",
+  "lat": 45.062,
+  "lng": 7.662,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "ied-milano",
+  "typ": "hochschule",
+  "name": "IED Istituto Europeo di Design, Bachelor",
+  "anbieter": "IED Istituto Europeo di Design",
+  "felder": [
+   "design",
+   "mode",
+   "medien",
+   "marketing"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "IT",
+  "ort": "Mailand",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en",
+   "it"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.ied.edu",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Private Designschule mit mehreren Standorten. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Fashion Design",
+   "Product Design",
+   "Graphic Design"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 45.452,
+  "lng": 9.213,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "ehl-lausanne",
+  "typ": "hochschule",
+  "name": "EHL Hospitality Business School, Bachelor",
+  "anbieter": "EHL Hospitality Business School",
+  "felder": [
+   "wirtschaft",
+   "intl-business",
+   "marketing"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "CH",
+  "ort": "Lausanne",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en",
+   "fr"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-06-15",
+  "link": "http://www.ehl.edu/de/studium/bachelor/zulassungsverfahren",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "kurzbeschreibung": "Bekannte Hochschule für Hotel- und Dienstleistungsmanagement.",
+  "studiengaenge": [
+   "BSc International Hospitality Management"
+  ],
+  "zulassung": "Start September 2027: Frist 15. Juni 2027, mit Visum 31. Mai. Bewerbungsgebühr CHF 220.",
+  "lat": 46.56,
+  "lng": 6.685,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "epfl",
+  "typ": "hochschule",
+  "name": "EPFL, Bachelor",
+  "anbieter": "EPFL",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "naturwiss",
+   "architektur",
+   "ki"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "CH",
+  "ort": "Lausanne",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "fr"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.epfl.ch/en",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Technische Spitzenhochschule. Jeder Bachelor verlangt Französisch auf B2.",
+  "studiengaenge": [
+   "Computer Science",
+   "Physics",
+   "Architecture"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 46.519,
+  "lng": 6.567,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "uni-zuerich",
+  "typ": "hochschule",
+  "name": "Universität Zürich, Bachelor",
+  "anbieter": "Universität Zürich",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "jura",
+   "medizin",
+   "psychologie"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "CH",
+  "ort": "Zürich",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.uzh.ch",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Größte Universität der Schweiz. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Wirtschaftswissenschaften",
+   "Rechtswissenschaft",
+   "Psychologie"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 47.374,
+  "lng": 8.551,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "meduni-wien",
+  "typ": "hochschule",
+  "name": "Medizinische Universität Wien, Bachelor",
+  "anbieter": "Medizinische Universität Wien",
+  "felder": [
+   "medizin"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "AT",
+  "ort": "Wien",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-03-31",
+  "link": "https://www.meduniwien.ac.at",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Zugang nur über den Test MedAT.",
+  "studiengaenge": [
+   "Humanmedizin",
+   "Zahnmedizin"
+  ],
+  "zulassung": "MedAT: Anmeldung und Zahlung 1. bis 31. März 2027 über medizinstudieren.at, Test voraussichtlich 9. Juli 2027. 2026 kostete er 110 Euro.",
+  "lat": 48.22,
+  "lng": 16.351,
+  "kosten_hinweis": "EU-Studierende zahlen innerhalb der Regelzeit in der Regel nur einen kleinen Studierendenbeitrag."
+ },
+ {
+  "id": "tu-wien",
+  "typ": "hochschule",
+  "name": "TU Wien, Bachelor",
+  "anbieter": "TU Wien",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "architektur",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "AT",
+  "ort": "Wien",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.tuwien.at",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Größte technische Hochschule Österreichs. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Informatik",
+   "Architektur",
+   "Technische Physik"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 48.199,
+  "lng": 16.37,
+  "kosten_hinweis": "EU-Studierende zahlen innerhalb der Regelzeit in der Regel nur einen kleinen Studierendenbeitrag."
+ },
+ {
+  "id": "uni-wien",
+  "typ": "hochschule",
+  "name": "Universität Wien, Bachelor",
+  "anbieter": "Universität Wien",
+  "felder": [
+   "jura",
+   "politik",
+   "psychologie",
+   "sprachen",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "AT",
+  "ort": "Wien",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.univie.ac.at",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große Volluniversität mit Aufnahmeverfahren in beliebten Fächern. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Rechtswissenschaft",
+   "Politikwissenschaft",
+   "Psychologie"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 48.213,
+  "lng": 16.36,
+  "kosten_hinweis": "EU-Studierende zahlen innerhalb der Regelzeit in der Regel nur einen kleinen Studierendenbeitrag."
+ },
+ {
+  "id": "edinburgh-undergraduate",
+  "typ": "hochschule",
+  "name": "University of Edinburgh, Bachelor",
+  "anbieter": "University of Edinburgh",
+  "felder": [
+   "wirtschaft",
+   "informatik",
+   "ki",
+   "jura",
+   "medizin",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "Edinburgh",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-13",
+  "link": "https://www.ed.ac.uk",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Vierjähriger Bachelor in Schottland.",
+  "studiengaenge": [
+   "Informatics",
+   "Economics",
+   "Law"
+  ],
+  "zulassung": "Bewerbung über UCAS. Hauptfrist 13. Januar 2027 (Medizin und Tiermedizin: 15. Oktober 2026, abgelaufen).",
+  "lat": 55.944,
+  "lng": -3.189,
+  "kosten_hinweis": "2026/27 international 29.600 Pfund (zum Beispiel Wirtschaft, Jura) oder 38.900 Pfund (Informatik, Naturwissenschaften). Für 2027 prüfen."
+ },
+ {
+  "id": "st-andrews",
+  "typ": "hochschule",
+  "name": "University of St Andrews, Bachelor",
+  "anbieter": "University of St Andrews",
+  "felder": [
+   "wirtschaft",
+   "diplomatie",
+   "politik",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "St Andrews",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-13",
+  "link": "https://www.st-andrews.ac.uk",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Traditionsreiche kleine Universität in Schottland.",
+  "studiengaenge": [
+   "International Relations",
+   "Economics",
+   "Physics"
+  ],
+  "zulassung": "Bewerbung über UCAS. Hauptfrist 13. Januar 2027 (Medizin und Tiermedizin: 15. Oktober 2026, abgelaufen).",
+  "lat": 56.341,
+  "lng": -2.793,
+  "kosten_hinweis": "2026/27 international 33.250 Pfund in Geistes- und Naturwissenschaften laut Portal, jährliche Erhöhungen möglich."
+ },
+ {
+  "id": "durham-university",
+  "typ": "hochschule",
+  "name": "Durham University, Bachelor",
+  "anbieter": "Durham University",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "jura",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "Durham",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-13",
+  "link": "https://www.durham.ac.uk",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Collegeuniversität in Nordengland. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Economics",
+   "Law",
+   "Natural Sciences"
+  ],
+  "zulassung": "Bewerbung über UCAS. Hauptfrist 13. Januar 2027 (Medizin und Tiermedizin: 15. Oktober 2026, abgelaufen).",
+  "lat": 54.766,
+  "lng": -1.575,
+  "kosten_hinweis": "Internationale Gebühr in Pfund, je Studiengang. Gilt in der Regel auch für EU-Studierende."
+ },
+ {
+  "id": "bath-university",
+  "typ": "hochschule",
+  "name": "University of Bath, Bachelor",
+  "anbieter": "University of Bath",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "ingenieur",
+   "sport"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "Bath",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-13",
+  "link": "https://www.bath.ac.uk",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Praxisnah, viele Studiengänge mit Praxisjahr. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Management",
+   "Economics",
+   "Sport"
+  ],
+  "zulassung": "Bewerbung über UCAS. Hauptfrist 13. Januar 2027 (Medizin und Tiermedizin: 15. Oktober 2026, abgelaufen).",
+  "lat": 51.378,
+  "lng": -2.327,
+  "kosten_hinweis": "Internationale Gebühr in Pfund, je Studiengang. Gilt in der Regel auch für EU-Studierende."
+ },
+ {
+  "id": "manchester-university",
+  "typ": "hochschule",
+  "name": "University of Manchester, Bachelor",
+  "anbieter": "University of Manchester",
+  "felder": [
+   "wirtschaft",
+   "informatik",
+   "ingenieur",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "Manchester",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-13",
+  "link": "https://www.manchester.ac.uk",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große Forschungsuniversität. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Computer Science",
+   "Management",
+   "Engineering"
+  ],
+  "zulassung": "Bewerbung über UCAS. Hauptfrist 13. Januar 2027 (Medizin und Tiermedizin: 15. Oktober 2026, abgelaufen).",
+  "lat": 53.467,
+  "lng": -2.234,
+  "kosten_hinweis": "Internationale Gebühr in Pfund, je Studiengang. Gilt in der Regel auch für EU-Studierende."
+ },
+ {
+  "id": "bristol-university",
+  "typ": "hochschule",
+  "name": "University of Bristol, Bachelor",
+  "anbieter": "University of Bristol",
+  "felder": [
+   "wirtschaft",
+   "ingenieur",
+   "informatik",
+   "jura"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "Bristol",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-13",
+  "link": "https://www.bristol.ac.uk",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große Forschungsuniversität im Südwesten. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Economics",
+   "Aerospace Engineering",
+   "Law"
+  ],
+  "zulassung": "Bewerbung über UCAS. Hauptfrist 13. Januar 2027 (Medizin und Tiermedizin: 15. Oktober 2026, abgelaufen).",
+  "lat": 51.458,
+  "lng": -2.603,
+  "kosten_hinweis": "Internationale Gebühr in Pfund, je Studiengang. Gilt in der Regel auch für EU-Studierende."
+ },
+ {
+  "id": "ual-csm",
+  "typ": "hochschule",
+  "name": "Central Saint Martins (UAL), Bachelor",
+  "anbieter": "Central Saint Martins (UAL)",
+  "felder": [
+   "mode",
+   "design"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "GB",
+  "ort": "London",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.arts.ac.uk/colleges/central-saint-martins",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Eine der bekanntesten Kunst- und Modeschulen der Welt. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Fashion",
+   "Graphic Communication Design",
+   "Product Design"
+  ],
+  "zulassung": "Portfolio ist zentral. Bewerbungsweg und Frist auf der Seite der Hochschule prüfen.",
+  "lat": 51.536,
+  "lng": -0.125,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "nus-singapore",
+  "typ": "hochschule",
+  "name": "National University of Singapore (NUS), Bachelor",
+  "anbieter": "National University of Singapore (NUS)",
+  "felder": [
+   "wirtschaft",
+   "informatik",
+   "ki",
+   "ingenieur",
+   "naturwiss",
+   "jura"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "SG",
+  "ort": "Singapur",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-02-17",
+  "link": "https://www.nus.edu.sg/oam",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Eine der führenden Universitäten Asiens.",
+  "studiengaenge": [
+   "Computer Science",
+   "Business Administration",
+   "Engineering"
+  ],
+  "zulassung": "Mit IB oder anderen internationalen Abschlüssen: 16. Dezember 2026 bis 17. Februar 2027.",
+  "lat": 1.297,
+  "lng": 103.776,
+  "kosten_hinweis": "2026/27 für Nicht-ASEAN etwa 21.400 SGD mit staatlichem Zuschuss (mit Verpflichtung, Bedingungen prüfen), sonst etwa 36.650 bis 39.700 SGD."
+ },
+ {
+  "id": "ntu-singapore",
+  "typ": "hochschule",
+  "name": "Nanyang Technological University (NTU), Bachelor",
+  "anbieter": "Nanyang Technological University (NTU)",
+  "felder": [
+   "ingenieur",
+   "informatik",
+   "ki",
+   "wirtschaft",
+   "medien"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "SG",
+  "ort": "Singapur",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-03-19",
+  "link": "https://www.ntu.edu.sg/admissions/undergraduate/admissions",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "kurzbeschreibung": "Technisch starke Universität in Singapur.",
+  "studiengaenge": [
+   "Computer Science",
+   "Engineering",
+   "Business"
+  ],
+  "zulassung": "Fenster 15. Oktober 2026 bis 19. März 2027, je nach Abschluss unterschiedlich.",
+  "lat": 1.348,
+  "lng": 103.683,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "smu-singapore",
+  "typ": "hochschule",
+  "name": "Singapore Management University, Bachelor",
+  "anbieter": "Singapore Management University",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "jura",
+   "informatik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "SG",
+  "ort": "Singapur",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://admissions.smu.edu.sg",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Städtische Universität mit Fokus Wirtschaft. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Business Management",
+   "Economics",
+   "Law"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 1.297,
+  "lng": 103.85,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "cuhk",
+  "typ": "hochschule",
+  "name": "Chinese University of Hong Kong (CUHK), Bachelor",
+  "anbieter": "Chinese University of Hong Kong (CUHK)",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "medizin",
+   "jura",
+   "ingenieur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "HK",
+  "ort": "Hongkong",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-07",
+  "link": "https://www.cuhk.edu.hk/adm/ApplicationGuide/ApplicationGuide_International.pdf",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "kurzbeschreibung": "Zweitälteste Universität Hongkongs mit College-System.",
+  "studiengaenge": [
+   "Business Administration",
+   "Medicine",
+   "Engineering"
+  ],
+  "zulassung": "Reguläre Runde bis 7. Januar 2027. Die frühe Runde ist abgelaufen.",
+  "lat": 22.419,
+  "lng": 114.207,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "ubc",
+  "typ": "hochschule",
+  "name": "University of British Columbia (UBC), Bachelor",
+  "anbieter": "University of British Columbia (UBC)",
+  "felder": [
+   "wirtschaft",
+   "informatik",
+   "naturwiss",
+   "ingenieur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "CA",
+  "ort": "Vancouver",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-15",
+  "link": "https://you.ubc.ca",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Große Universität an der Westküste Kanadas.",
+  "studiengaenge": [
+   "Commerce",
+   "Computer Science",
+   "Engineering"
+  ],
+  "zulassung": "Hauptfrist für September 2027 laut Portalen 15. Januar 2027. Stipendienfristen oft früher.",
+  "lat": 49.261,
+  "lng": -123.246,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "uni-toronto",
+  "typ": "hochschule",
+  "name": "University of Toronto, Bachelor",
+  "anbieter": "University of Toronto",
+  "felder": [
+   "wirtschaft",
+   "informatik",
+   "ki",
+   "medizin",
+   "naturwiss"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "CA",
+  "ort": "Toronto",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-15",
+  "link": "https://future.utoronto.ca",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Größte Forschungsuniversität Kanadas.",
+  "studiengaenge": [
+   "Computer Science",
+   "Rotman Commerce",
+   "Life Sciences"
+  ],
+  "zulassung": "Hauptfrist für September 2027 laut Portalen 15. Januar 2027. Stipendienfristen oft früher.",
+  "lat": 43.663,
+  "lng": -79.396,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "mcgill",
+  "typ": "hochschule",
+  "name": "McGill University, Bachelor",
+  "anbieter": "McGill University",
+  "felder": [
+   "wirtschaft",
+   "naturwiss",
+   "medizin",
+   "politik"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "CA",
+  "ort": "Montreal",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-01-15",
+  "link": "https://www.mcgill.ca/undergraduate-admissions",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Englischsprachige Universität in Montreal.",
+  "studiengaenge": [
+   "Management",
+   "Science",
+   "Arts"
+  ],
+  "zulassung": "Hauptfrist für September 2027 laut Portalen 15. Januar 2027. Stipendienfristen oft früher.",
+  "lat": 45.505,
+  "lng": -73.577,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "stanford",
+  "typ": "hochschule",
+  "name": "Stanford University, Bachelor",
+  "anbieter": "Stanford University",
+  "felder": [
+   "informatik",
+   "ki",
+   "ingenieur",
+   "wirtschaft",
+   "gruendung"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "US",
+  "ort": "Stanford",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://admission.stanford.edu",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Universität im Silicon Valley, extrem selektiv. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Computer Science",
+   "Engineering",
+   "Economics"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 37.428,
+  "lng": -122.17,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "nyu-new-york",
+  "typ": "hochschule",
+  "name": "New York University (NYU), Bachelor",
+  "anbieter": "New York University (NYU)",
+  "felder": [
+   "wirtschaft",
+   "finanzen",
+   "medien",
+   "design",
+   "jura"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "US",
+  "ort": "New York",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": "sehr kostenintensiv",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.nyu.edu/admissions.html",
+  "zielgruppe": "schueler",
+  "sprache": "en",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "C",
+  "kurzbeschreibung": "Große private Universität mitten in New York. Basisangaben, noch nicht auf der offiziellen Seite geprüft.",
+  "studiengaenge": [
+   "Business (Stern)",
+   "Film (Tisch)",
+   "Economics"
+  ],
+  "zulassung": "Voraussetzungen und Auswahl je Studiengang auf der offiziellen Seite prüfen.",
+  "lat": 40.73,
+  "lng": -73.997,
+  "kosten_hinweis": "Gebühr nicht geprüft, bitte auf der offiziellen Seite nachsehen."
+ },
+ {
+  "id": "bundesbank-hochschule-dual",
+  "typ": "studiengang",
+  "name": "Duales Studium Zentralbankwesen (Bundesbank)",
+  "anbieter": "Hochschule der Deutschen Bundesbank",
+  "felder": [
+   "finanzen",
+   "wirtschaft"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Hachenburg",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.bundesbank.de/de/karriere",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Bezahltes duales Studium bei der Bundesbank, 36 Monate, Start April oder Oktober.",
+  "studiengaenge": [
+   "Zentralbankwesen / Central Banking (dual)"
+  ],
+  "zulassung": "Bewerbung direkt bei der Bundesbank. Portale nennen verschiedene Fristen, bitte aktuell prüfen.",
+  "lat": 50.662,
+  "lng": 7.82,
+  "kosten_hinweis": "Bezahltes duales Studium, keine Studiengebühren."
+ },
+ {
+  "id": "zoll-dual",
+  "typ": "studiengang",
+  "name": "Duales Studium beim Zoll",
+  "anbieter": "Zoll",
+  "felder": [
+   "jura",
+   "politik",
+   "finanzen"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": "2027-04-15",
+  "link": "https://www.zoll-karriere.de/Karriere/Nachwuchskraefte/Karriere-beim-Zoll/Duales-Studium/duales-studium_node.html",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "kurzbeschreibung": "Bezahltes duales Studium mit Abschluss Bachelor of Laws.",
+  "studiengaenge": [
+   "Duales Studium gehobener Zolldienst (LL.B.)"
+  ],
+  "zulassung": "Bis 15. April 2027 für den Start am 1. März 2028. Allgemein: bis 15. Oktober für September des Folgejahres.",
+  "kosten_hinweis": "Du wirst bezahlt."
+ },
+ {
+  "id": "auswaertiges-amt-dual",
+  "typ": "studiengang",
+  "name": "Duales Studium Auswärtiger Dienst",
+  "anbieter": "Auswärtiges Amt",
+  "felder": [
+   "diplomatie",
+   "politik",
+   "eu",
+   "internationale-orgs"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Berlin",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Für den Start 2027 ist die Bewerbung geschlossen",
+  "frist": null,
+  "link": "https://www.auswaertiges-amt.de/de/karriere/diplomat-gehobener-dienst/bewerbung-und-auswahlverfahren",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "kurzbeschreibung": "Dreijähriges bezahltes duales Studium für den Auswärtigen Dienst.",
+  "studiengaenge": [
+   "Gehobener Auswärtiger Dienst (dual)"
+  ],
+  "zulassung": "Deutsche Staatsangehörigkeit und mindestens Fachhochschulreife. Bewerbungsfenster zuletzt August bis September.",
+  "lat": 52.515,
+  "lng": 13.399,
+  "kosten_hinweis": "Du erhältst Anwärterbezüge."
+ },
+ {
+  "id": "lufthansa-efa-dual",
+  "typ": "studiengang",
+  "name": "Duale Pilotenausbildung (ATPL und Bachelor)",
+  "anbieter": "European Flight Academy (Lufthansa Group)",
+  "felder": [
+   "ingenieur"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "rechtsform": "privat",
+  "unterrichtssprache": [
+   "de",
+   "en"
+  ],
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=93013",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Duale Pilotenausbildung mit Bachelor.",
+  "studiengaenge": [
+   "Verkehrspilotenlizenz ATPL mit Bachelor of Engineering"
+  ],
+  "zulassung": "Unter anderem Hochschulzugang und ein gültiges DLR-Zertifikat.",
+  "kosten_hinweis": "Kosten und Finanzierung unbedingt auf der offiziellen Seite prüfen."
+ },
+ {
+  "id": "polizei-sh-studium",
+  "typ": "studiengang",
+  "name": "Polizeistudium Schleswig-Holstein",
+  "anbieter": "Landespolizei Schleswig-Holstein",
+  "felder": [
+   "jura",
+   "politik",
+   "sport"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "Altenholz und Eutin",
+  "online": false,
+  "rechtsform": "oeffentlich",
+  "unterrichtssprache": [
+   "de"
+  ],
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": "staatlich",
+  "zeitraum": "Studienbeginn 2027, Termine auf der offiziellen Seite prüfen",
+  "frist": null,
+  "link": "https://www.schleswig-holstein.de",
+  "zielgruppe": "schueler",
+  "sprache": "de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "kurzbeschreibung": "Bezahltes Studium bei der Polizei in Schleswig-Holstein, Start 2. August 2027.",
+  "studiengaenge": [
+   "Studium für den gehobenen Polizeidienst"
+  ],
+  "zulassung": "Auswahltest mit Sportteil. Das Fristende wird laut Portalen etwa zwei Wochen vorher bekannt gegeben, früh bewerben.",
+  "lat": 54.138,
+  "lng": 10.616,
+  "kosten_hinweis": "Du wirst bezahlt."
+ },
+ {
+  "id": "yes-economic-summit-2027",
+  "typ": "wettbewerb",
+  "name": "YES! Young Economic Summit 2027",
+  "anbieter": "YES! Young Economic Solutions",
+  "felder": [
+   "wirtschaft",
+   "politik",
+   "gruendung"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Anmeldung 2. November bis 11. Dezember 2026, Arbeit Januar bis Mai 2027",
+  "frist": "2026-12-11",
+  "link": "https://www.young-economic-solutions.org/fragen-und-antworten/",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "sprache": "de",
+  "kurzbeschreibung": "Schulteams ab Klasse 10 entwickeln Lösungen zu Forschungsfragen mit Wirtschaftsforschern."
+ },
+ {
+  "id": "deutscher-gruenderpreis-schueler-2027",
+  "typ": "wettbewerb",
+  "name": "Deutscher Gründerpreis für Schülerinnen und Schüler 2027",
+  "anbieter": "Sparkassen, ZDF, Porsche, F.A.Z.",
+  "felder": [
+   "gruendung",
+   "wirtschaft",
+   "marketing"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Anmeldung bis 24. Februar 2027, Spielphase bis April 2027",
+  "frist": "2027-02-24",
+  "link": "https://www.begabungslotse.de/news/deutscher-gruenderpreis-2027-jugendliche-entwickeln-geschaeftsideen",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "sprache": "de",
+  "kurzbeschreibung": "Teams von zwei bis fünf ab Klasse 9 entwickeln eine Geschäftsidee mit Finanzplan."
+ },
+ {
+  "id": "jugend-gruendet-2027",
+  "typ": "wettbewerb",
+  "name": "JUGEND GRÜNDET 2026/27",
+  "anbieter": "JUGEND GRÜNDET",
+  "felder": [
+   "gruendung",
+   "wirtschaft",
+   "informatik"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Businessplan bis Januar 2027 (genauen Tag prüfen), Planspiel ab Februar 2027",
+  "frist": null,
+  "link": "https://www.jugend-gruendet.de/",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "sprache": "de",
+  "kurzbeschreibung": "Online-Wettbewerb mit Businessplan und Unternehmensplanspiel."
+ },
+ {
+  "id": "geschichtswettbewerb-2027",
+  "typ": "wettbewerb",
+  "name": "Geschichtswettbewerb des Bundespräsidenten 2026/27",
+  "anbieter": "Körber-Stiftung",
+  "felder": [
+   "politik",
+   "medien",
+   "lehramt"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "1. September 2026 bis 28. Februar 2027",
+  "frist": "2027-02-28",
+  "link": "https://koerber-stiftung.de/projekte/geschichtswettbewerb/",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "sprache": "de",
+  "kurzbeschreibung": "Eigene historische Forschung zum Thema Essen und Trinken, bis 21 Jahre, mit Geldpreisen."
+ },
+ {
+  "id": "ijso-2027",
+  "typ": "wettbewerb",
+  "name": "Internationale JuniorScienceOlympiade 2027",
+  "anbieter": "ScienceOlympiaden am IPN",
+  "felder": [
+   "naturwiss",
+   "medizin"
+  ],
+  "stufen": [
+   "jung"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Aufgabenrunde 1. November 2026 bis 15. Januar 2027",
+  "frist": "2027-01-15",
+  "link": "https://www.scienceolympiaden.de/ijso",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "sprache": "de",
+  "kurzbeschreibung": "Einstieg in Biologie, Chemie und Physik für Jüngere. Altersgrenze vorher prüfen."
+ },
+ {
+  "id": "physik-olympiade",
+  "typ": "wettbewerb",
+  "name": "Internationale PhysikOlympiade, Auswahlwettbewerb",
+  "anbieter": "ScienceOlympiaden am IPN",
+  "felder": [
+   "naturwiss",
+   "ingenieur"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Nächste 1. Runde ab 1. April 2027",
+  "frist": null,
+  "link": "https://www.scienceolympiaden.de/ipho/internationale-physik-olympiade-wettbewerb/information-aktuelle-runde-1",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "sprache": "de",
+  "kurzbeschreibung": "Die nächste 1. Runde startet am 1. April 2027. Altersregeln je Runde prüfen."
+ },
+ {
+  "id": "chemie-olympiade",
+  "typ": "wettbewerb",
+  "name": "Internationale ChemieOlympiade, Auswahlwettbewerb",
+  "anbieter": "ScienceOlympiaden am IPN",
+  "felder": [
+   "naturwiss",
+   "medizin"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "1. Runde jeweils ab April, Termine für die nächste Runde prüfen",
+  "frist": null,
+  "link": "https://www.scienceolympiaden.de/icho",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "sprache": "de",
+  "kurzbeschreibung": "Die 1. Runde beginnt jeweils im April."
+ },
+ {
+  "id": "biologie-olympiade",
+  "typ": "wettbewerb",
+  "name": "Internationale BiologieOlympiade, Auswahlwettbewerb",
+  "anbieter": "ScienceOlympiaden am IPN",
+  "felder": [
+   "naturwiss",
+   "medizin"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Anmeldung ab April, Stichtag laut Portal 25. September",
+  "frist": null,
+  "link": "https://www.scienceolympiaden.de/ibo/ibo-internationale-biologie-olympiade/aktuelle-runde/anmeldeportal",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "A",
+  "sprache": "de",
+  "kurzbeschreibung": "Registrierung ab April über das Portal der ScienceOlympiaden."
+ },
+ {
+  "id": "john-locke-essay",
+  "typ": "wettbewerb",
+  "name": "John Locke Institute Global Essay Prize",
+  "anbieter": "John Locke Institute",
+  "felder": [
+   "politik",
+   "jura",
+   "wirtschaft",
+   "psychologie"
+  ],
+  "stufen": [
+   "mittel",
+   "abschluss"
+  ],
+  "land": "INT",
+  "ort": "online",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Termine 2027 noch offen",
+  "frist": null,
+  "link": "https://www.johnlockeinstitute.com",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "sprache": "en",
+  "kurzbeschreibung": "Englischer Essay-Wettbewerb unter 19 Jahren. Die Termine für 2027 sind noch nicht bekannt gegeben, 2026 war Abgabe am 31. Mai."
+ },
+ {
+  "id": "bundeswettbewerb-fremdsprachen",
+  "typ": "wettbewerb",
+  "name": "Bundeswettbewerb Fremdsprachen",
+  "anbieter": "Bildung und Begabung",
+  "felder": [
+   "sprachen",
+   "intl-business"
+  ],
+  "stufen": [
+   "jung",
+   "mittel",
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": 0,
+  "kosten_label": null,
+  "zeitraum": "Fristen je Format, meist im Herbst",
+  "frist": null,
+  "link": "https://www.bundeswettbewerb-fremdsprachen.de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "sprache": "de",
+  "kurzbeschreibung": "Mehrere Formate für verschiedene Klassenstufen. Für 2026/27 liefen einige Anmeldungen schon ab."
+ },
+ {
+  "id": "weltwaerts",
+  "typ": "freiwilligendienst",
+  "name": "weltwärts Freiwilligendienst",
+  "anbieter": "Bundesministerium für wirtschaftliche Zusammenarbeit",
+  "felder": [
+   "internationale-orgs",
+   "politik",
+   "sprachen",
+   "lehramt"
+  ],
+  "stufen": [
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Fristen je Organisation",
+  "frist": null,
+  "link": "https://www.weltwaerts.de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "sprache": "de",
+  "kurzbeschreibung": "Entwicklungspolitischer Freiwilligendienst im Ausland für 6 bis 12 Monate. Bewerbung bei Entsendeorganisationen, jede mit eigener Frist."
+ },
+ {
+  "id": "europaeisches-solidaritaetskorps",
+  "typ": "freiwilligendienst",
+  "name": "Europäisches Solidaritätskorps",
+  "anbieter": "Europäische Union",
+  "felder": [
+   "eu",
+   "internationale-orgs",
+   "sprachen"
+  ],
+  "stufen": [
+   "abschluss"
+  ],
+  "land": "DE",
+  "ort": "bundesweit",
+  "online": false,
+  "kosten_pro_jahr_eur": null,
+  "kosten_label": null,
+  "zeitraum": "Laufend",
+  "frist": null,
+  "link": "https://youth.europa.eu/solidarity_de",
+  "zuletzt_geprueft": "2026-12-01",
+  "quelle_qualitaet": "B",
+  "sprache": "de",
+  "kurzbeschreibung": "Freiwilligendienst in Europa von 18 bis 30 Jahren, ohne Teilnahmegebühr, ohne zentrale Frist."
  }
 ]

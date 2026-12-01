@@ -40,8 +40,9 @@
        sequence ends as before without it, so the page never waits for it. -->
   <style>
     .intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 18px; background: #0B0B0C; transition: opacity 0.4s ease; }
-    /* fine film grain, as .grain in src/styles/grain.css (inline here, the intro shows before the page styles) */
-    .intro__grain { position: absolute; inset: 0; pointer-events: none; background-image: url('/film/grain.svg'); background-size: 220px; mix-blend-mode: overlay; opacity: 0.6; animation: intro-grain 1s steps(1) infinite; }
+    /* fine film grain, as .grain in src/styles/grain.css (inline here, the intro shows before the page styles).
+       grain-hq.svg is the same grain drawn at twice the resolution (440 px tile shown at 220 px), so it stays sharp on retina screens */
+    .intro__grain { position: absolute; inset: 0; pointer-events: none; background-image: url('/film/grain-hq.svg'); background-size: 220px; mix-blend-mode: overlay; opacity: 0.6; animation: intro-grain 1s steps(1) infinite; }
     @keyframes intro-grain { 0% { background-position: 0 0; } 12.5% { background-position: -73px 41px; } 25% { background-position: 96px -58px; } 37.5% { background-position: -18px -102px; } 50% { background-position: 64px 87px; } 62.5% { background-position: -105px -12px; } 75% { background-position: 29px 70px; } 87.5% { background-position: -46px -84px; } }
     .intro__logo { position: relative; width: 44px; height: 44px; opacity: 0; transform: scale(0.94); animation: intro-in 0.45s ease-out 0.05s forwards; }
     .intro__logo svg { width: 100%; height: 100%; }
@@ -59,7 +60,7 @@
 <body>
   <div class="intro" id="intro" aria-hidden="true"><video class="intro__video" muted playsinline preload="none" poster="/film/intro-poster.jpg"></video><div class="intro__grain"></div><div class="intro__logo"><!--brand-mark--></div><p class="intro__name">Pathfinder DE</p></div>
   <script>
-    /* the title sequence: once per session, skipped with reduced motion; a click or a key skips it.
+    /* the title sequence: once per session, skipped with reduced motion; a click, a key or a swipe up skips it.
        The intro clip is downloaded completely first (about 0.6 MB) and only then played, so it
        never stalls or freezes. While it loads the logo shows; if it is not there within 4 s, or
        the browser does not allow it to play, the sequence ends with the logo only. When it ends,
@@ -120,6 +121,14 @@
       }
       el.addEventListener('click', out);
       window.addEventListener('keydown', out, { once: true });
+      // swipe up (touch) or scroll down (trackpad, mouse wheel) skips it too
+      var touchY = null;
+      el.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+      el.addEventListener('touchmove', function (e) {
+        if (touchY !== null && touchY - e.touches[0].clientY > 30) { touchY = null; out(); }
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      el.addEventListener('wheel', function (e) { if (e.deltaY > 10) out(); }, { passive: true });
     })();
   </script>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -151,7 +160,7 @@
           <p class="hero__sub">Berufe, Unis und Stipendien, von denen dir keiner erzählt. Und Hilfe, um dort hinzukommen.</p>
           <div class="hero__actions cta-pair">
             <a class="cta-editorial" data-signup href="%SIGNUP_URL%">Kostenlos mitmachen<svg class="cta-editorial__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
-            <button class="film-play" type="button" data-film-open aria-haspopup="dialog"><span class="film-play__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>Film ansehen (0:54)</button>
+            <button class="film-play" type="button" data-film-open aria-haspopup="dialog"><span class="film-play__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>Film ansehen (0:28)</button>
           </div>
         </div>
       </div>
@@ -178,18 +187,18 @@
         <h2 class="display-2" id="fields-title" data-reveal>Egal ob Finance, Design, Marketing, Mode oder Tech.</h2>
         <p class="lead" data-reveal>Pathfinder DE ist für Schülerinnen und Schüler ab etwa 15 Jahren, die mehr wollen als das, was sie aus der Schule oder von TikTok kennen. Und für Eltern, die ihre Kinder dabei unterstützen.</p>
         <div class="tags-wrap" data-reveal>
-        <ul class="tags" aria-label="Bereiche">
-          <li class="tag glass" data-clip="finance" tabindex="0">Finance</li>
-          <li class="tag glass" data-clip="finance" tabindex="0">Wirtschaft</li>
-          <li class="tag glass" data-clip="beratung" tabindex="0">Unternehmensberatung</li>
-          <li class="tag glass" data-clip="design" tabindex="0">Design</li>
-          <li class="tag glass">Marketing</li>
-          <li class="tag glass" data-clip="mode" tabindex="0">Mode</li>
-          <li class="tag glass" data-clip="tech" tabindex="0">Tech</li>
-          <li class="tag glass">Medizin</li>
-          <li class="tag glass">Jura</li>
-          <li class="tag glass">Architektur</li>
-          <li class="tag glass">und mehr</li>
+        <ul class="tags field-list" aria-label="Bereiche">
+          <li class="field-list__item">Finance<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Wirtschaft<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Unternehmensberatung<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Design<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Marketing<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Mode<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Tech<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Medizin<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Jura<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">Architektur<span class="field-list__sep" aria-hidden="true">/</span></li>
+          <li class="field-list__item">und mehr</li>
         </ul>
         </div>
       </div>
@@ -544,6 +553,9 @@
       <ul class="footer__links">
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a class="footer__social" href="https://www.instagram.com/mypathfinder.site/" target="_blank" rel="noopener noreferrer" aria-label="Pathfinder DE auf Instagram (neuer Tab)"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Instagram</a></li>
+        <li><a class="footer__social" href="https://www.tiktok.com/@pathfinder.site" target="_blank" rel="noopener noreferrer" aria-label="Pathfinder DE auf TikTok (neuer Tab)"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.4v13.4a3.1 3.1 0 1 1-3.1-3.1c.3 0 .6 0 .9.1V8.9a6.6 6.6 0 1 0 5.6 6.5V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8a4.8 4.8 0 0 1-4.8-4.8z"/></svg>TikTok</a></li>
+        <li><a class="footer__social" href="https://www.linkedin.com/company/pathfinder-de/" target="_blank" rel="noopener noreferrer" aria-label="Pathfinder DE auf LinkedIn (neuer Tab)"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>LinkedIn</a></li>
       </ul>
     </div>
   </footer>

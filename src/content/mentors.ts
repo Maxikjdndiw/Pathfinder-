@@ -8,6 +8,8 @@ export interface Mentor {
   field: string;
   name: string;
   role: string;
+  /** optional square photo (path under public/, consent given); without it the initials show */
+  photo?: string;
   /** optional heading above the bullets */
   headline?: string;
   tips: string[];
@@ -18,6 +20,7 @@ export const MENTORS: Mentor[] = [
     field: 'Finance',
     name: 'Simone Simoncelli',
     role: 'Associate bei BlackRock',
+    photo: '/images/mentor-simoncelli.jpg',
     tips: [
       'In Networking investieren',
       'Diszipliniert und konstant lernen',

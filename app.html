@@ -45,13 +45,14 @@
   <header class="app-head">
     <div class="app-head__in">
       <a class="app-brand" href="/" aria-label="Pathfinder DE, zur Startseite"><!--brand-mark--><span>Pathfinder DE</span></a>
-      <nav class="app-nav" data-when="chat dashboard" aria-label="Hauptnavigation" hidden>
+      <nav class="app-nav" data-when="chat dashboard denksport" aria-label="Hauptnavigation" hidden>
         <button type="button" data-nav="start">Start</button>
         <button type="button" data-nav="fristen">Meine Fristen</button>
         <button type="button" data-nav="ki">KI-Assistent</button>
         <button type="button" data-nav="mentor">Mentor</button>
+        <button type="button" data-nav="denksport">Denksport</button>
       </nav>
-      <div class="app-head__actions" data-when="chat dashboard" hidden>
+      <div class="app-head__actions" data-when="chat dashboard denksport" hidden>
         <details class="menu">
           <summary class="menu__btn" aria-label="Konto und Einstellungen"><span class="menu__avatar" data-user-initial aria-hidden="true">P</span><svg class="menu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
           <div class="menu__list">
@@ -75,6 +76,7 @@
       <button type="button" data-nav="fristen">Meine Fristen</button>
       <button type="button" data-nav="ki">KI-Assistent</button>
       <button type="button" data-nav="mentor">Mentor</button>
+      <button type="button" data-nav="denksport">Denksport</button>
     </nav>
     <div class="sheet__more">
       <button type="button" data-sheet-action="profilbild">Profilbild</button>
@@ -200,6 +202,9 @@
 
     <!-- 2. Dashboard after login (src/app/dashboard.ts, texts in app-data/dashboard.json) -->
     <section class="dash" data-screen="dashboard" data-dash aria-label="Übersicht" hidden></section>
+
+    <!-- 2b. Denksport: Sudoku (src/app/denksport.ts), only in the browser -->
+    <section class="denk" data-screen="denksport" aria-labelledby="denk-title" hidden></section>
 
     <!-- 3. Chat -->
     <section class="chat" data-screen="chat" aria-label="Gespräch mit Pathfinder" hidden>

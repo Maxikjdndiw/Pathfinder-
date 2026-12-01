@@ -55,20 +55,30 @@ for (const s of sections) {
   else general.push(clean);
 }
 
-// 3b. Universities for mode 4: one line each, so the coach can name real ids in [[KARTE: ...]]
+// 3b. All offers for the coach: the fields the server-side selection needs (select-offers.ts)
+// plus the finished line the model sees. Only a selection of these lines goes into the prompt.
 const angebote = JSON.parse(read('angebote.json'));
-const hochschulListe = angebote
-  .filter((o) => o.typ === 'hochschule' || o.typ === 'studiengang')
-  .map((o) => `${o.id} | ${o.name} | ${o.land}, ${o.ort} | ${o.rechtsform ?? ''} | ${o.kosten_label ?? 'Kosten siehe Karte'} | Felder: ${o.felder.join(',')}`)
-  .join('\n');
-
-// 3c. All offers, one short line each: the ids the coach may use in ids= (every mode)
-const angebotsIndex = angebote
-  .map((o) => {
-    const kosten = [o.kosten_label, o.kosten_pro_jahr_eur ? `${o.kosten_pro_jahr_eur} Euro pro Jahr` : o.kosten_pro_jahr_eur === 0 ? 'kostenlos' : ''].filter(Boolean).join(', ') || 'keine Angabe';
-    return `${o.id} | ${o.name} | ${o.typ} | ${o.land} | Frist: ${o.frist ?? 'keine feste Frist'} | Kosten: ${kosten} | Quelle: ${o.anbieter} | Link: ${o.link} | geprüft: ${o.zuletzt_geprueft}`;
-  })
-  .join('\n');
+const RECHTSFORM = { oeffentlich: 'öffentlich', privat: 'privat' };
+const angebotsIndex = angebote.map((o) => {
+  const kosten = [o.kosten_label, o.kosten_pro_jahr_eur ? `${o.kosten_pro_jahr_eur} Euro pro Jahr` : o.kosten_pro_jahr_eur === 0 ? 'kostenlos' : ''].filter(Boolean).join(', ') || 'keine Angabe';
+  const uni = o.typ === 'hochschule' || o.typ === 'studiengang';
+  const unchecked = o.quelle_qualitaet === 'C' && uni;
+  const parts = [o.id, o.name, o.typ, o.ort ? `${o.land}, ${o.ort}` : o.land];
+  if (uni) parts.push(`Rechtsform: ${RECHTSFORM[o.rechtsform] ?? 'keine Angabe'}`, `Felder: ${(o.felder ?? []).join(',')}`);
+  parts.push(`Frist: ${o.frist ?? 'keine feste Frist'}`, `Kosten: ${kosten}`, `Quelle: ${o.anbieter}`, `Link: ${o.link}`, unchecked ? 'noch nicht auf der Quellseite geprüft' : `geprüft: ${o.zuletzt_geprueft}`);
+  return {
+    id: o.id,
+    name: o.name,
+    anbieter: o.anbieter ?? '',
+    typ: o.typ,
+    land: o.land ?? '',
+    ort: o.ort ?? '',
+    felder: o.felder ?? [],
+    stufen: o.stufen ?? [],
+    frist: o.frist ?? null,
+    zeile: parts.join(' | '),
+  };
+});
 
 // 3b. Dashboard content (app-data/dashboard.json): the whole file goes into the coach's knowledge
 const dash = JSON.parse(read('dashboard.json'));
@@ -116,8 +126,8 @@ export const VORLAGEN = ${JSON.stringify(teilA)};
 export const TIPPS_ALLGEMEIN = ${JSON.stringify(teilB)};
 export const WISSEN_STUDIUM = ${JSON.stringify(studium.join('\n\n'))};
 export const WISSEN_BY_MODUS: Record<'orientierung' | 'praktika' | 'cv_linkedin', string> = ${JSON.stringify(Object.fromEntries(Object.entries(byMode).map(([k, v]) => [k, v.join('\n\n')])))};
-export const HOCHSCHUL_LISTE = ${JSON.stringify(hochschulListe)};
-export const ANGEBOTS_INDEX = ${JSON.stringify(angebotsIndex)};
+export interface IndexOffer { id: string; name: string; anbieter: string; typ: string; land: string; ort: string; felder: string[]; stufen: string[]; frist: string | null; zeile: string }
+export const ANGEBOTS_INDEX: IndexOffer[] = ${JSON.stringify(angebotsIndex)};
 export const DASHBOARD_WISSEN = ${JSON.stringify(dashWissen)};
 export const LINKEDIN_WISSEN = ${JSON.stringify(read('linkedin.md').trim())};
 export const CV_VORLAGEN = ${JSON.stringify(cvVorlagen)};

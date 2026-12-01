@@ -1,8 +1,9 @@
 /**
  * System prompt for the Pathfinder DE coach.
- * Block 1 (cached, the same for every student and tab): coach rules, field profiles, offers, tips.
- * Block 2 (cached, one per tab): the tab's focus, for example the CV templates or the universities.
- * Block 3 (changes per student): knowledge for the chosen fields and the shared profile.
+ * Block 1 (cached, the same for every student and tab): coach rules, field profiles, tips.
+ * Block 2 (cached, one per tab): the tab's focus, for example the CV templates or the study knowledge.
+ * Block 3 (cached): the offers chosen for this chat (select-offers.ts, at most 40, sorted by id).
+ * Block 4 (changes per student): knowledge for the chosen fields and the shared profile.
  */
 import type Anthropic from '@anthropic-ai/sdk';
 import {
@@ -17,13 +18,12 @@ import {
   WISSEN_GENERAL,
   WISSEN_STUDIUM,
   WISSEN_BY_MODUS,
-  HOCHSCHUL_LISTE,
-  ANGEBOTS_INDEX,
   DASHBOARD_WISSEN,
   LINKEDIN_WISSEN,
   CV_VORLAGEN,
 } from './data.generated';
 import { MENTORS } from '../../../src/content/mentors';
+import { selectOffers, type SelectMessage } from './select-offers';
 
 export const MODES = ['orientierung', 'cv_linkedin', 'praktika', 'studium'] as const;
 export type Mode = (typeof MODES)[number];
@@ -79,11 +79,6 @@ const STATIC_PROMPT = `${PROMPT_CORE}
 
 Stand: ${STAND}
 Feld-Kennungen (für EMPFEHLUNGEN und PROFIL): ${FIELD_IDS.join(', ')}
-
-<angebote>
-Alle Angebote der geprüften Liste (Kennung | Name | Typ | Land | Frist | Quelle | Prüfdatum). Nur diese Kennungen gibt es, zum Beispiel für ids=, KARTE, FRISTEN und QUELLEN. Eine Frist in der Vergangenheit ist abgelaufen:
-${ANGEBOTS_INDEX}
-</angebote>
 
 <inhalte>
 Geprüfte Inhalte aus dem Dashboard des Schülers (Ticker, große Neuigkeit, Artikel). Die Kennungen gelten für QUELLEN:
@@ -142,20 +137,52 @@ ${LINKEDIN_WISSEN}
 ${WISSEN_BY_MODUS.cv_linkedin ? `\n<wissen_tab>\n${WISSEN_BY_MODUS.cv_linkedin}\n</wissen_tab>\n` : ''}</tab_fokus>`,
   praktika: `<tab_fokus modus="praktika">
 ${TAB_NOTE}
-Fokus: Praktika, Sommerkurse, Wettbewerbe und Bewerbungen dafür, passend zu Feldern und Stufe aus dem Profil. Nutze die Angebotsliste.
+Fokus: Praktika, Sommerkurse, Wettbewerbe und Bewerbungen dafür, passend zu Feldern und Stufe aus dem Profil. Nutze die Angebotsauswahl im Block <angebote>.
 ${WISSEN_BY_MODUS.praktika ? `\n<wissen_tab>\n${WISSEN_BY_MODUS.praktika}\n</wissen_tab>\n` : ''}</tab_fokus>`,
   studium: `<tab_fokus modus="studium">
 ${TAB_NOTE}
-Fokus: Hochschulen und Studienwege. Nutze den Studium-Block und die Hochschulliste. Hält der Schüler eine Note fest, setze sie mit [[PROFIL]] in "note".
+Fokus: Hochschulen und Studienwege. Nutze den Studium-Block und die Hochschulen in der Angebotsauswahl im Block <angebote>. Hält der Schüler eine Note fest, setze sie mit [[PROFIL]] in "note".
 
 ${WISSEN_STUDIUM}
-
-Hochschulen in der Liste (id | Name | Land, Ort | Rechtsform | Kosten | Felder):
-${HOCHSCHUL_LISTE}
 </tab_fokus>`,
 };
 
-export function buildSystem(mode: Mode, profile: Profile | null): Anthropic.TextBlockParam[] {
+const TYP_PLURAL: Record<string, string> = {
+  hochschule: 'Hochschulen',
+  studiengang: 'Studiengänge',
+  praktikum: 'Praktika',
+  wettbewerb: 'Wettbewerbe',
+  simulation: 'Simulationen',
+  onlinekurs: 'Onlinekurse',
+  sommerkurs: 'Sommerkurse',
+  kurs: 'Kurse',
+  freiwilligendienst: 'Freiwilligendienste',
+};
+
+/** today in Berlin as YYYY-MM-DD */
+export const berlinToday = (): string => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+
+/** the offers block: only the selection for this chat, with the rules for using it */
+export function offersBlock(mode: Mode, profile: Profile | null, messages: SelectMessage[], today: string): string {
+  const sel = selectOffers(mode, profile, messages, today);
+  const counts = Object.entries(sel.perTyp)
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .map(([t, n]) => `${n} ${TYP_PLURAL[t] ?? t}`)
+    .join(', ');
+  return `<angebote>
+Das ist nur eine Auswahl von ${sel.offers.length} Angeboten aus der vollständigen Liste mit ${sel.total} Angeboten (${counts}). Die Auswahl passt zu diesem Gespräch.
+- Die Karten im Frontend nutzen immer die vollständige Liste.
+- Sag nie, dass es ein Angebot oder eine Hochschule nicht gibt. Fehlt sie hier, steht sie vielleicht nur nicht in dieser Auswahl.
+- Kennungen für ids=, KARTE, FRISTEN und QUELLEN nur aus dieser Auswahl, nie erfunden.
+- Fehlt etwas Passendes, setze [[EMPFEHLUNGEN: ...]] mit felder, land und typen, aber ohne ids, und stelle eine kurze Rückfrage zur Richtung (zum Beispiel Fach, Land oder Art des Angebots).
+- Nenne ein Angebot nur dann "geprüft", wenn seine Zeile ein Datum zeigt. Steht dort "noch nicht auf der Quellseite geprüft", sag das dazu.
+- Eine Frist in der Vergangenheit ist abgelaufen.
+Format: Kennung | Name | Typ | Land, Ort | bei Hochschulen Rechtsform und Felder | Frist | Kosten | Quelle | Link | Prüfung
+${sel.offers.map((o) => o.zeile).join('\n')}
+</angebote>`;
+}
+
+export function buildSystem(mode: Mode, profile: Profile | null, messages: SelectMessage[] = [], today: string = berlinToday()): Anthropic.TextBlockParam[] {
   const clean = cleanProfile(profile);
   const felder = cleanFields(clean?.felder);
   const wissen = [WISSEN_GENERAL, ...felder.map((f) => WISSEN_BY_FIELD[f]).filter(Boolean)].join('\n\n');
@@ -163,9 +190,10 @@ export function buildSystem(mode: Mode, profile: Profile | null): Anthropic.Text
   return [
     { type: 'text', text: STATIC_PROMPT, cache_control: { type: 'ephemeral' } },
     { type: 'text', text: TAB_FOCUS[mode], cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: offersBlock(mode, clean, messages, today), cache_control: { type: 'ephemeral' } },
     {
       type: 'text',
-      text: `<wissen>\nStand: ${STAND}\n${wissen}\n</wissen>\n\n<schueler_profil>\n${profil}\n</schueler_profil>\n\n<modus>${mode}</modus>\n<heute>${new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date())}</heute>`,
+      text: `<wissen>\nStand: ${STAND}\n${wissen}\n</wissen>\n\n<schueler_profil>\n${profil}\n</schueler_profil>\n\n<modus>${mode}</modus>\n<heute>${today}</heute>`,
     },
   ];
 }

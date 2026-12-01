@@ -129,7 +129,7 @@ export default async (req: Request) => {
         }
 
         const client = new Anthropic();
-        const system = buildSystem(mode, profile);
+        const system = buildSystem(mode, profile, messages);
         const apiMessages = await toApiMessages(code, messages);
         // CV review on Sonnet: if a safety classifier declines, the API retries on the
         // fallback model it picks for that case (server-side fallback, "default" routing)

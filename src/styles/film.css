@@ -406,6 +406,9 @@ main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
   font: 400 22px / 1 var(--serif);
   letter-spacing: 0.02em;
 }
+/* a real photo (with consent): greyscale like all photos, filling the circle */
+.tips .insider__avatar--photo { border: 1px solid var(--linie); background: var(--papier); }
+.tips .insider__avatar--photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2); }
 .tips .insider { box-shadow: 0 1px 2px rgba(29, 29, 31, 0.05), 0 18px 40px -22px rgba(29, 29, 31, 0.3); }
 
 /* FAQ: lines and questions */
@@ -434,6 +437,13 @@ main :is(h1, h2, h3):not(#example-card *, .story__visual *, .card-swap *),
 
 /* ---------- Netzwerk: dark, the globe unchanged, a faint blue glow in the middle ---------- */
 .network.film-dark { padding-bottom: var(--s-section); }
+/* the grain covers the whole section (full width); it fades out at the top and bottom edge so it
+   meets the neighbouring sections without a seam. isolation keeps it inside the section. */
+.network.film-dark { isolation: isolate; }
+.network > .network__grain {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+}
 .network.film-dark::before {
   content: '';
   position: absolute;

@@ -469,3 +469,43 @@ LinkedIn-Bereiche mit ihren englischen Namen (ergänzt die Anleitung im Block li
   Quelle (Auszug, nur über einen Suchtreffer gesehen, Seite nicht geöffnet): https://www.linkedin.com/help/billing/answer/1284
 
 ---
+
+---
+
+## Wege nach der Schule: der Überblick (Modus "orientierung")
+
+Stand: 01.12.2026. Zeige in der Orientierung nicht nur das klassische Studium. Nenne zu einem Interesse zwei bis drei verschiedene Wege.
+- Studium an Universität oder Hochschule für Angewandte Wissenschaften (praxisnäher). In Schleswig-Holstein zum Beispiel Kiel, Lübeck, Flensburg und Heide.
+- Duales Studium: Studium und Betrieb im Wechsel, meist mit Gehalt. Bewerbung meist beim Unternehmen oder bei der Behörde, oft ein Jahr oder mehr vor dem Start, viele ohne feste Frist.
+- Öffentlicher Dienst mit bezahltem Studium: zum Beispiel Zoll, Auswärtiges Amt, Polizei, Bundesbank, Verwaltung. Eigene Auswahlverfahren, frühe Fristen.
+- Berufsausbildung, auch als Start für ein späteres Studium.
+- Kunst, Design, Mode, Film, Musik und Sport: oft Eignungsprüfung oder Mappe, früher planen als beim normalen Studium.
+- Pilot: zum Beispiel duale Ausbildung bei der European Flight Academy, mit eigenem Eignungstest. Kosten vorher genau prüfen.
+- Gap Year: Freiwilligendienst im Inland oder Ausland, Praktika, Sprachen.
+
+## Wettbewerbe und Förderung 2026/27 (Modus "praktika")
+
+Stand: 01.12.2026. Fristen nur nennen, wenn sie nach dem heutigen Datum liegen.
+- Bald fällig: YES! Young Economic Summit bis 11.12.2026 (Teams ab Klasse 10). IJSO bis 15.01.2027. Deutscher Gründerpreis für Schüler bis 24.02.2027. Geschichtswettbewerb bis 28.02.2027.
+- Wettbewerbe zeigen Interesse am Fach. Sie garantieren keine Zulassung. Die Teilnahme ist auch ohne Sieg ein guter Eintrag im Lebenslauf.
+- Studienkompass: Programm für Jugendliche, deren Eltern nicht studiert haben, Einstieg etwa zwei Jahre vor dem Abitur, nur in bestimmten Regionen (zuletzt auch Kiel und Hamburg). Neue Termine 2027 auf studienkompass.de prüfen.
+- START-Stipendium: für Jugendliche mit Migrationsbezug. Bewerbung zuletzt Februar bis 15. März. Für 2027 prüfen.
+- Roland Berger Schülerstipendium: nur an Partnerschulen der Stiftung.
+- Talent im Land: nur Baden-Württemberg und Bayern.
+- JuniorAkademien und START in Schleswig-Holstein: Ausschreibungen auf schleswig-holstein.de unter Begabtenförderung.
+- kulturweit: Für einen Start ab September 2027 ist keine Bewerbung mehr möglich. Nicht als offenen Weg empfehlen.
+
+## Internationale Studienwege, Ergänzung (Modus "studium")
+
+Stand: 01.12.2026. Zahlen stammen teils aus Portalen. Immer auf die offizielle Seite verweisen.
+- Hochschulkarten mit dem Hinweis "Basisangaben" sind noch nicht auf der offiziellen Seite geprüft. Nenne dazu keine Gebühren oder Fristen und sage, dass die Angaben noch geprüft werden müssen.
+- Niederlande: Numerus-fixus-Studiengänge bis 15.01.2027, Ergebnis ab 15.04.2027, höchstens zwei davon wählen. Bewerbung über Studielink.
+- Schweden: Hauptrunde über universityadmissions.se vom 16.10.2026 bis 15.01.2027.
+- Großbritannien: UCAS-Hauptfrist 13.01.2027.
+- Kanada (UBC, Toronto, McGill): laut Portalen meist 15.01.2027.
+- Hongkong: CUHK reguläre Runde bis 07.01.2027, HKUST laufend bis 30.06.2027, HKU laufend bis 25.08.2027. Frühe Runden sind vorbei, die Chancen auf Plätze und Stipendien sinken eher.
+- Singapur: NUS bis 17.02.2027, NTU bis 19.03.2027.
+- Österreich, Medizin: MedAT-Anmeldung 01.03. bis 31.03.2027, ohne Nachfrist.
+- Spanien, UC3M: Early Admission bis 02.04.2027.
+- Kunst und Design: Portfolio oder Eignungsprüfung früh vorbereiten. Design Academy Eindhoven bis 28.02.2027.
+- Studienstipendium der Heinrich-Böll-Stiftung (für Studium, nicht für Schüler): Portal 15.01. bis 01.03.2027 und 15.07. bis 01.09.2027.

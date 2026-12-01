@@ -92,6 +92,11 @@ export const RECHTSFORM_LABEL: Record<'oeffentlich' | 'privat', string> = { oeff
 
 export const OFFERS = raw as Offer[];
 
+/** universities and degree programmes with only basic data (quality C): no check date is shown */
+export const isUnchecked = (o: Pick<Offer, 'typ' | 'quelle_qualitaet'>): boolean =>
+  o.quelle_qualitaet === 'C' && (o.typ === 'hochschule' || o.typ === 'studiengang');
+export const UNCHECKED_TEXT = 'noch nicht auf der Quellseite geprüft';
+
 export const TYP_LABEL: Record<Typ, string> = {
   kurs: 'Kurs',
   sommerkurs: 'Sommerkurs',

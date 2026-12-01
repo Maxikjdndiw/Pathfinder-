@@ -6,7 +6,7 @@
  */
 import './dashboard.css';
 import content from '../../app-data/dashboard.json';
-import { FIELD_LABEL, formatDate, OFFERS, TYP_LABEL, type Offer } from './offers';
+import { FIELD_LABEL, formatDate, isUnchecked, OFFERS, TYP_LABEL, type Offer } from './offers';
 import { mountGrain } from '../components/film-grain';
 
 interface TickerItem {
@@ -74,11 +74,13 @@ export interface SourceRef {
   name: string;
   url: string;
   verified: string;
+  /** basic data only, never checked on the source page: no date */
+  unchecked?: boolean;
 }
 /** a source for an id from angebote.json or from dashboard.json */
 export function sourceFor(id: string): SourceRef | null {
   const o = OFFERS.find((x) => x.id === id);
-  if (o) return { name: o.anbieter || o.name, url: safeUrl(o.link), verified: o.zuletzt_geprueft };
+  if (o) return isUnchecked(o) ? { name: o.anbieter || o.name, url: safeUrl(o.link), verified: '', unchecked: true } : { name: o.anbieter || o.name, url: safeUrl(o.link), verified: o.zuletzt_geprueft };
   const t = data.ticker?.find((x) => x.id === id);
   if (t) return { name: text(t.source) || text(t.text), url: safeUrl(t.url), verified: isIso(t.lastVerified) ? t.lastVerified : '' };
   if (data.bigNews?.id === id) return { name: text(data.bigNews.source), url: safeUrl(data.bigNews.url), verified: isIso(data.bigNews.verified) ? data.bigNews.verified : '' };
@@ -378,7 +380,7 @@ export function renderDashboard(root: HTMLElement, ctx: DashboardContext): void 
         <div class="frist__date" aria-hidden="true">${days === null ? '<span class="frist__none">Ohne Frist</span>' : `<span class="frist__day">${d}</span><span class="frist__month">${MONTHS[m - 1]} ${y}</span>`}</div>
         <div class="frist__what">
           <p class="frist__title">${esc(o.name)}</p>
-          <p class="frist__meta">${esc(TYP_LABEL[o.typ] ?? o.typ)}${days !== null ? `, Frist ${esc(formatDate(o.frist))}` : ''}. Zuletzt geprüft am ${esc(formatDate(o.zuletzt_geprueft))}</p>
+          <p class="frist__meta">${esc(TYP_LABEL[o.typ] ?? o.typ)}${days !== null ? `, Frist ${esc(formatDate(o.frist))}` : ''}. ${isUnchecked(o) ? 'Noch nicht auf der Quellseite geprüft' : `Zuletzt geprüft am ${esc(formatDate(o.zuletzt_geprueft))}`}</p>
         </div>
         ${days !== null ? `<span class="pill${days < 0 ? ' pill--past' : ''}">${daysLabel(days)}</span>` : '<span class="pill pill--quiet">Frist offen</span>'}
         <div class="frist__actions">

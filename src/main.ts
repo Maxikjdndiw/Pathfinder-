@@ -194,7 +194,10 @@ if (insiderStack) {
       const parts = name.trim().split(/\s+/);
       return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
     };
-    const avatar = (name: string) => `<span class="insider__avatar insider__avatar--initials" aria-hidden="true">${esc(initials(name))}</span>`;
+    const avatar = (name: string, photo?: string) =>
+      photo
+        ? `<span class="insider__avatar insider__avatar--photo" aria-hidden="true"><picture><source srcset="${esc(photo.replace(/\.jpg$/, '.webp'))}" type="image/webp" /><img src="${esc(photo)}" alt="" width="240" height="240" loading="lazy" decoding="async" /></picture></span>`
+        : `<span class="insider__avatar insider__avatar--initials" aria-hidden="true">${esc(initials(name))}</span>`;
 
     const real = MENTORS.map((m, i) => {
       const el = document.createElement('article');
@@ -202,7 +205,7 @@ if (insiderStack) {
       el.innerHTML = `
         <div class="insider__top"><span class="insider__field">${esc(m.field)}</span><span class="insider__num">${num(i)}</span></div>
         <div class="insider__who">
-          ${avatar(m.name)}
+          ${avatar(m.name, m.photo)}
           ${lowerThirdHTML(`${esc(m.name)} · ${esc(m.role)}`)}
         </div>${m.headline ? `
         <p class="insider__headline">${esc(m.headline)}</p>` : ''}
