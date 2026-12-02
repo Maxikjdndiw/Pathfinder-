@@ -38,6 +38,8 @@ describe('system prompt', () => {
     const p = cleanProfile({ felder: ['mode'], cv_status: 'x'.repeat(500), passwort: 'geheim', berufe: [], note: '' });
     expect(p).toEqual({ felder: ['mode'], cv_status: 'x'.repeat(200) });
     expect(cleanProfile('quatsch')).toBeNull();
+    // the onboarding fields reach every chat
+    expect(cleanProfile({ schulsystem: 'IB', fokus: 'studium', hilfe: ['Unis'], budget_jahr: 'bis 20.000 €' })).toEqual({ schulsystem: 'IB', fokus: 'studium', hilfe: ['Unis'], budget_jahr: 'bis 20.000 €' });
     expect(buildSystem('studium', { note: 'IB 38' })[3].text).toContain('"note":"IB 38"');
   });
   it('A: quotes only the approved wording, with name and role', () => {

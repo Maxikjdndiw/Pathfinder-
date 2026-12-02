@@ -1,0 +1,670 @@
+{
+ "_hinweis": "Grobe Schätzungen von Pathfinder DE, ohne Gewähr. abi = geschätzter Abi-Schnitt für eine realistische Chance, zugang = geschätzte Zulassungshürde (niedrig, mittel, hoch, sehr hoch). zugang_geschaetzt = true: der Wert fehlte in angebote.json (Feld wettbewerb) und ist neu geschätzt; sonst übernommen aus wettbewerb.",
+ "schaetzungen": {
+  "bocconi-bsc": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "ie-university-bba": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "maastricht-bachelor": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "whu-bachelor": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "frankfurt-school-bachelor": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "uni-mannheim-bwl": {
+   "abi": 1.6,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "jgu-germersheim-translation": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "tum-informatik": {
+   "abi": 1.7,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "tetr-college-of-business": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "lse-undergraduate": {
+   "abi": 1.2,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "oxford-undergraduate": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "cambridge-undergraduate": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "imperial-undergraduate": {
+   "abi": 1.2,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "kcl-undergraduate": {
+   "abi": 1.7,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "ucl-undergraduate": {
+   "abi": 1.3,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "warwick-undergraduate": {
+   "abi": 1.4,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "harvard-college": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "yale-college": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "princeton-undergraduate": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "upenn-wharton": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "columbia-college": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "mit-undergraduate": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": false
+  },
+  "eth-zuerich-bachelor": {
+   "abi": 2.0,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "hsg-bachelor": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "esade-bba": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "eu-business-school-bachelor": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "hult-bba": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "upf-barcelona": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "marangoni-milano": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "polimi-bachelor": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "luiss-bachelor": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "unibo-bologna": {
+   "abi": 2.8,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "erasmus-rotterdam-bachelor": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "ebs-bachelor": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "lmu-muenchen": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "tum-management-technology": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "uni-koeln": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "hu-berlin": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "fu-berlin": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "uni-hamburg": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "uni-heidelberg": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "rwth-aachen": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "kit-karlsruhe": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "goethe-frankfurt": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "cau-kiel": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "uni-flensburg": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "wu-wien-bachelor": {
+   "abi": 3.0,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": false
+  },
+  "uva-economics-business": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "nyu-shanghai": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "fudan-uipe": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "hku-bachelor": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "hkust-bachelor": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "leuphana-college": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "constructor-university-bremen": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "bucerius-law-school": {
+   "abi": 1.3,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "uni-konstanz": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "cbs-copenhagen": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "sciences-po-college": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": false
+  },
+  "trinity-college-dublin": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": false
+  },
+  "uni-bonn": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-goettingen": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-muenster": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-freiburg": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-tuebingen": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-stuttgart": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "tu-berlin": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "tu-darmstadt": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "tu-dresden": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "uni-passau": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-bayreuth": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "uni-luebeck": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "th-luebeck": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "hs-flensburg": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "haw-kiel": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "fh-westkueste": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "haw-hamburg": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "udk-berlin": {
+   "abi": 2.3,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "folkwang": {
+   "abi": 2.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "filmuni-babelsberg": {
+   "abi": 2.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "dshs-koeln": {
+   "abi": 2.0,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "witten-herdecke": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "zeppelin-uni": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "code-university": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "hsba-hamburg": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "nordakademie": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "klu-hamburg": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "tu-delft": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "tu-eindhoven": {
+   "abi": 2.6,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "uni-groningen": {
+   "abi": 2.8,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "tilburg-university": {
+   "abi": 2.8,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "utrecht-university": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "leiden-university": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "design-academy-eindhoven": {
+   "abi": 2.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "sse-stockholm": {
+   "abi": 1.2,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "sse-riga": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "aalto-university": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "kth-stockholm": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "lund-university": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "bi-norway": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "escp-bsc": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "essec-gbba": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "ecole-polytechnique-bsc": {
+   "abi": 1.1,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "uc3m-madrid": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "nova-sbe": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "polito-torino": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "ied-milano": {
+   "abi": 2.7,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "ehl-lausanne": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "epfl": {
+   "abi": 2.2,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "uni-zuerich": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "meduni-wien": {
+   "abi": 1.5,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "tu-wien": {
+   "abi": 3.0,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "uni-wien": {
+   "abi": 3.0,
+   "zugang": "niedrig",
+   "zugang_geschaetzt": true
+  },
+  "edinburgh-undergraduate": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "st-andrews": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "durham-university": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "bath-university": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "manchester-university": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "bristol-university": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "ual-csm": {
+   "abi": 2.3,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "nus-singapore": {
+   "abi": 1.1,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "ntu-singapore": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "smu-singapore": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "cuhk": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "ubc": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "uni-toronto": {
+   "abi": 2.2,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "mcgill": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "stanford": {
+   "abi": 1.0,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "nyu-new-york": {
+   "abi": 1.5,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "bundesbank-hochschule-dual": {
+   "abi": 1.8,
+   "zugang": "hoch",
+   "zugang_geschaetzt": true
+  },
+  "zoll-dual": {
+   "abi": 2.6,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  },
+  "auswaertiges-amt-dual": {
+   "abi": 1.8,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "lufthansa-efa-dual": {
+   "abi": 2.2,
+   "zugang": "sehr hoch",
+   "zugang_geschaetzt": true
+  },
+  "polizei-sh-studium": {
+   "abi": 2.5,
+   "zugang": "mittel",
+   "zugang_geschaetzt": true
+  }
+ }
+}

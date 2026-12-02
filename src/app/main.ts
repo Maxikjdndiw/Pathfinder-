@@ -12,6 +12,9 @@ import './app.css';
 import './theme.css';
 import './dashboard.css';
 import './denksport.css';
+import './unis.css';
+import './onboarding.css';
+import './tour.css';
 import './film.css'; // film look, after all other app styles
 import { initAppFilmLook } from './film-look';
 import { parseMarkers, visibleText, type ModeButton, type Recommendation } from './markers';
@@ -22,6 +25,9 @@ import { createLatticeLoader } from '../components/lattice-loader';
 import { daysLabel, daysLeft, renderDashboard, renderTicker, sourceFor } from './dashboard';
 import { openPhotoDialog } from './profile-photo';
 import { denksportKey, mountDenksport, type Denksport } from './denksport';
+import { mountUnis } from './unis';
+import { PROFILE_KEYS, runOnboarding, toProfile, type Answers } from './onboarding';
+import { startTour } from './tour';
 import {
   COST_LABELS as PILL_LABELS,
   COST_STEPS,
@@ -85,6 +91,10 @@ interface State {
   mentorThread?: boolean;
   /** time of the newest mentor message the student has seen */
   mentorSeen?: string;
+  /** onboarding answers (for editing them later); the readable values are in profile */
+  onboarding?: Answers;
+  /** the onboarding was finished once (it is shown only after the first login) */
+  onboardingDone?: boolean;
 }
 
 const MENTOR = '[[SYSTEM: MENTOR_ANFRAGE]]';
@@ -158,7 +168,7 @@ function save() {
 // ---------- screens ----------
 /** the Denksport tab, built on its first visit */
 let denksport: Denksport | null = null;
-type Screen = 'login' | 'register' | 'dashboard' | 'chat' | 'vorlagen' | 'denksport';
+type Screen = 'login' | 'register' | 'dashboard' | 'chat' | 'vorlagen' | 'denksport' | 'unis' | 'onboarding';
 function show(screen: Screen) {
   denksport?.setActive(screen === 'denksport');
   document.querySelectorAll<HTMLElement>('[data-screen]').forEach((el) => (el.hidden = el.dataset.screen !== screen));
@@ -218,7 +228,25 @@ document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.addE
 function updateMentorSlot() {
   const slot = $<HTMLElement>('[data-mentor-slot]');
   slot.hidden = view === 'mentor' || state.mode === 'orientierung' || !hasReply(chat());
+  syncChatClear();
 }
+
+// ---------- "Chatverlauf löschen": only the open tab's messages; profile and other tabs stay ----------
+function syncChatClear() {
+  const box = document.querySelector<HTMLElement>('[data-chat-clear]');
+  if (box) box.hidden = view === 'mentor' || !chat().some((m) => !m.hidden);
+}
+// new messages and redraws: the button follows the open tab's history
+new MutationObserver(syncChatClear).observe(log, { childList: true, subtree: true });
+$<HTMLButtonElement>('[data-chat-clear-btn]').addEventListener('click', () => {
+  if (busy) return;
+  if (!confirm('Chatverlauf dieses Tabs löschen?\n\nNur der Verlauf dieses Tabs wird gelöscht. Dein Profil und deine Daten bleiben erhalten.')) return;
+  state.chats[state.mode] = [];
+  save();
+  renderAll();
+  syncChatClear();
+  openTab(state.mode);
+});
 
 // ---------- rendering of messages ----------
 /** Small, safe formatting: paragraphs, lists, code blocks for CV templates, **bold**. */
@@ -1556,7 +1584,13 @@ function enterChat() {
   if (loginName) state.name = loginName;
   loginName = '';
   save();
-  showDashboard();
+  // the first login: the short onboarding first (it decides where to go next)
+  if (!state.onboardingDone) openOnboarding(false);
+  else {
+    showDashboard();
+    // came from "Mehr entdecken" on the quiz result: straight into the Orientierung tab
+    if (takeExplore()) openOrientierung();
+  }
   // logged in before names were returned: ask once, quietly
   if (state.name === undefined) void fetchName();
   void loadPhoto();
@@ -1587,6 +1621,7 @@ function showDashboard(to: 'top' | 'fristen' = 'top') {
     ask: (q) => openChat(q),
     openMentor: () => openMentor(),
     unsave: (id) => saveItem(id, false),
+    explore: () => openOrientierung(),
   });
   showUser();
   if (to === 'fristen') {
@@ -1598,6 +1633,17 @@ function showDashboard(to: 'top' | 'fristen' = 'top') {
     window.scrollTo(0, 0);
     setNav('start');
   }
+  // the tour: once after the onboarding, on the dashboard (only if it is still on screen by then)
+  if (state.onboardingDone && !state.profile.tourSeen) setTimeout(() => !dashRoot.hidden && runTour(), 450);
+}
+
+/** the tour (src/app/tour.ts); when it ends or is skipped, tourSeen goes into the profile */
+function runTour() {
+  if (busy) return;
+  startTour(() => {
+    state.profile = { ...state.profile, tourSeen: true };
+    save();
+  });
 }
 
 /** the chat with the open tab, exactly as it was left; a question from the dashboard is sent right away */
@@ -1632,7 +1678,36 @@ function openMentor() {
 }
 
 // ---------- main navigation (header and the sheet on phones) ----------
-type NavKey = 'start' | 'fristen' | 'ki' | 'mentor' | 'denksport';
+type NavKey = 'start' | 'fristen' | 'ki' | 'mentor' | 'denksport' | 'unis';
+
+// ---------- Universitäten: all universities with search and filters, no AI (src/app/unis.ts) ----------
+let unis: { refresh(): void } | null = null;
+function showUnis() {
+  if (busy) return;
+  const host = $<HTMLElement>('[data-screen="unis"]');
+  if (!unis) unis = mountUnis(host, { card: (o) => card(o), toggleSaved, prefs: () => {
+        const a = state.onboarding ?? {};
+        const felder = Array.isArray(state.profile.felder) ? (state.profile.felder as string[]) : a.felder;
+        // only a study budget presets the cost filter (a course budget does not)
+        return { ziel: a.ziel, felder, budget: state.profile.fokus === 'studium' ? a.budget : undefined };
+      },
+    });
+  else unis.refresh();
+  show('unis');
+  showUser();
+  window.scrollTo(0, 0);
+  setNav('unis');
+}
+
+/** "Mehr entdecken" (quiz result, dashboard): the AI tab Orientierung */
+function openOrientierung() {
+  if (busy) return;
+  if (state.mode !== 'orientierung') {
+    state.mode = 'orientierung';
+    save();
+  }
+  openChat();
+}
 
 // ---------- Denksport: Sudoku (src/app/denksport.ts), built on first visit ----------
 function showDenksport() {
@@ -1661,6 +1736,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((b) =>
     else if (key === 'fristen') showDashboard('fristen');
     else if (key === 'ki') openChat();
     else if (key === 'denksport') showDenksport();
+    else if (key === 'unis') showUnis();
     else openMentor();
   }),
 );
@@ -1692,6 +1768,51 @@ async function loadPhoto() {
     /* offline: the initials stay */
   }
 }
+// ---------- onboarding (src/app/onboarding.ts): after the first login, later via "Mein Profil" ----------
+function openOnboarding(edit: boolean) {
+  if (busy) return;
+  const host = $<HTMLElement>('[data-screen="onboarding"]');
+  const back = state.onboardingDone ? () => showDashboard() : null;
+  show('onboarding');
+  window.scrollTo(0, 0);
+  runOnboarding(host, {
+    initial: state.onboarding,
+    edit,
+    onClose: () => back?.(),
+    onDone: (a) => {
+      // the answers replace the onboarding fields in the shared profile; everything else stays
+      const profile = { ...state.profile };
+      for (const k of PROFILE_KEYS) delete profile[k];
+      const fresh = toProfile(a);
+      if (!a.felder?.length && state.onboarding?.felder?.length) delete profile.felder;
+      state.profile = { ...profile, ...fresh };
+      state.onboarding = a;
+      state.onboardingDone = true;
+      save();
+      // the grade check ("Passt das?") starts with the right school system
+      if (!fitProfile.abschluss && (a.system === 'de' || a.system === 'ib' || a.system === 'alevel')) {
+        fitProfile.abschluss = a.system === 'de' ? 'abitur' : a.system;
+        saveFit();
+      }
+      unis = null; // the Universitäten tab picks up the new answers next time
+      host.innerHTML = '';
+      if (edit) return showDashboard();
+      // "Keine Ahnung" (or "Mehr entdecken" from the quiz): the Orientierung tab, else the dashboard
+      const explore = takeExplore();
+      showDashboard();
+      if (a.richtung === 'keine' || explore) openOrientierung();
+    },
+  });
+}
+$<HTMLButtonElement>('[data-action="tour"]').addEventListener('click', () => {
+  (document.querySelector('.menu') as HTMLDetailsElement | null)?.removeAttribute('open');
+  showDashboard();
+  setTimeout(runTour, 350);
+});
+$<HTMLButtonElement>('[data-action="profil"]').addEventListener('click', () => {
+  (document.querySelector('.menu') as HTMLDetailsElement | null)?.removeAttribute('open');
+  openOnboarding(true);
+});
 $<HTMLButtonElement>('[data-action="profilbild"]').addEventListener('click', () => {
   (document.querySelector('.menu') as HTMLDetailsElement | null)?.removeAttribute('open');
   openPhotoDialog({
@@ -1767,6 +1888,26 @@ $<HTMLButtonElement>('[data-action="delete"]').addEventListener('click', async (
   logout();
 });
 
+// "Mehr entdecken" from the quiz (/app#entdecken): remembered until the login, then the Orientierung tab
+const EXPLORE_KEY = 'pf-app:entdecken';
+function takeExplore(): boolean {
+  try {
+    if (sessionStorage.getItem(EXPLORE_KEY) !== '1') return false;
+    sessionStorage.removeItem(EXPLORE_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+if (location.hash === '#entdecken') {
+  try {
+    sessionStorage.setItem(EXPLORE_KEY, '1');
+  } catch {
+    /* without storage the dashboard opens after the login */
+  }
+  history.replaceState(null, '', location.pathname);
+}
+
 // already logged in on this device?
 try {
   code = localStorage.getItem(CODE_KEY) ?? '';
@@ -1774,7 +1915,15 @@ try {
   code = '';
 }
 if (code) enterChat();
-else show(location.hash === '#zugang' ? 'register' : 'login');
+else {
+  let explore = false;
+  try {
+    explore = sessionStorage.getItem(EXPLORE_KEY) === '1';
+  } catch {
+    explore = false;
+  }
+  show(explore || location.hash === '#zugang' ? 'register' : 'login');
+}
 // the loading screen in app.html waits for this (and for the fonts)
 requestAnimationFrame(() => requestAnimationFrame(() => window.dispatchEvent(new Event('pf-ready'))));
 window.addEventListener('hashchange', () => {

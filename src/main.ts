@@ -199,6 +199,8 @@ if (insiderStack) {
         ? `<span class="insider__avatar insider__avatar--photo" aria-hidden="true"><picture><source srcset="${esc(photo.replace(/\.jpg$/, '.webp'))}" type="image/webp" /><img src="${esc(photo)}" alt="" width="240" height="240" loading="lazy" decoding="async" /></picture></span>`
         : `<span class="insider__avatar insider__avatar--initials" aria-hidden="true">${esc(initials(name))}</span>`;
 
+    // name and company can link out (new tab); a tap on a link never flips the card (cardSwap.ts)
+    const link = (html: string, url?: string) => (url ? `<a class="insider__link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${html}</a>` : html);
     const real = MENTORS.map((m, i) => {
       const el = document.createElement('article');
       el.className = `insider insider--featured${compact ? ' insider--compact' : ''}`;
@@ -206,7 +208,7 @@ if (insiderStack) {
         <div class="insider__top"><span class="insider__field">${esc(m.field)}</span><span class="insider__num">${num(i)}</span></div>
         <div class="insider__who">
           ${avatar(m.name, m.photo)}
-          ${lowerThirdHTML(`${esc(m.name)} · ${esc(m.role)}`)}
+          ${lowerThirdHTML(`${link(esc(m.name), m.nameUrl)} · ${m.company ? esc(m.role).replace(esc(m.company.name), link(esc(m.company.name), m.company.url)) : esc(m.role)}`)}
         </div>${m.headline ? `
         <p class="insider__headline">${esc(m.headline)}</p>` : ''}
         <ul class="insider__bullets">${m.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;

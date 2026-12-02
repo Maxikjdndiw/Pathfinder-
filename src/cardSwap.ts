@@ -511,6 +511,7 @@ export function createCardSwap(root: HTMLElement, cards: HTMLElement[], options:
   const onDown = (event: PointerEvent) => {
     state.dragged = false;
     if (!o.draggable || event.button > 0 || count < 2) return;
+    if ((event.target as Element).closest?.('a[href]')) return;
     const target = (event.target as Element).closest?.('[data-swap-index]');
     if (!target || !root.contains(target)) return;
     const index = Number(target.getAttribute('data-swap-index'));
@@ -556,6 +557,8 @@ export function createCardSwap(root: HTMLElement, cards: HTMLElement[], options:
   };
 
   const onClick = (event: MouseEvent) => {
+    // links inside a card (for example a profile link) open normally and never flip the card
+    if ((event.target as Element).closest?.('a[href]')) return;
     if (state.dragged) {
       state.dragged = false;
       return;

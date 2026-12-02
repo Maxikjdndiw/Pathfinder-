@@ -12,6 +12,10 @@ export interface Mentor {
   photo?: string;
   /** optional heading above the bullets */
   headline?: string;
+  /** optional profile link on the name (opens in a new tab) */
+  nameUrl?: string;
+  /** optional link on the company name inside the role (opens in a new tab) */
+  company?: { name: string; url: string };
   tips: string[];
 }
 
@@ -27,6 +31,39 @@ export const MENTORS: Mentor[] = [
       'Der Uni-Name definiert nicht deine Ziele',
       'Dranbleiben und flexibel sein',
       'Nie aufhören zu lernen',
+    ],
+  },
+  {
+    field: 'Private Equity',
+    name: 'Martin Blaumoser',
+    role: 'Managing Director bei Callista Private Equity',
+    nameUrl: 'https://www.linkedin.com/in/martin-blaumoser-956063149/',
+    photo: '/images/mentor-blaumoser.jpg',
+    company: { name: 'Callista Private Equity', url: 'https://www.callista-pe.de' },
+    headline: 'Bereich Operations',
+    tips: [
+      'Mindestens 2 bis 3 Jahre Beratungs- oder Berufserfahrung mitbringen',
+      'Kommunikationsstärke entwickeln',
+      'Umsetzungsstärke zeigen',
+      'Affinität zu Zahlen haben',
+      'Unternehmerisch denken und handeln',
+      'Sprachen lernen',
+    ],
+  },
+  {
+    field: 'Private Equity',
+    name: 'Martin Blaumoser',
+    role: 'Managing Director bei Callista Private Equity',
+    nameUrl: 'https://www.linkedin.com/in/martin-blaumoser-956063149/',
+    photo: '/images/mentor-blaumoser.jpg',
+    company: { name: 'Callista Private Equity', url: 'https://www.callista-pe.de' },
+    headline: 'Investmentteam',
+    tips: [
+      'Analytische Fähigkeiten aufbauen',
+      'Geschäftsmodelle gut beurteilen können',
+      'Affinität zu Zahlen haben',
+      'Praktika während des Studiums machen',
+      'Einstiegschancen prüfen, z. B. Projektstudien oder Werkstudentenstellen',
     ],
   },
   {

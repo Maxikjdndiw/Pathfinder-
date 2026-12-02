@@ -45,18 +45,21 @@
   <header class="app-head">
     <div class="app-head__in">
       <a class="app-brand" href="/" aria-label="Pathfinder DE, zur Startseite"><!--brand-mark--><span>Pathfinder DE</span></a>
-      <nav class="app-nav" data-when="chat dashboard denksport" aria-label="Hauptnavigation" hidden>
+      <nav class="app-nav" data-when="chat dashboard denksport unis" aria-label="Hauptnavigation" hidden>
         <button type="button" data-nav="start">Start</button>
         <button type="button" data-nav="fristen">Meine Fristen</button>
         <button type="button" data-nav="ki">KI-Assistent</button>
         <button type="button" data-nav="mentor">Mentor</button>
+        <button type="button" data-nav="unis">Universitäten</button>
         <button type="button" data-nav="denksport">Denksport</button>
       </nav>
-      <div class="app-head__actions" data-when="chat dashboard denksport" hidden>
+      <div class="app-head__actions" data-when="chat dashboard denksport unis" hidden>
         <details class="menu">
           <summary class="menu__btn" aria-label="Konto und Einstellungen"><span class="menu__avatar" data-user-initial aria-hidden="true">P</span><svg class="menu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
           <div class="menu__list">
             <p class="menu__name" data-user-name hidden></p>
+            <button type="button" data-action="profil">Mein Profil</button>
+            <button type="button" data-action="tour">Tour wiederholen</button>
             <button type="button" data-action="profilbild">Profilbild</button>
             <button type="button" data-action="vorlagen">Vorlagen</button>
             <button type="button" data-action="delete">Meine Daten löschen</button>
@@ -76,9 +79,12 @@
       <button type="button" data-nav="fristen">Meine Fristen</button>
       <button type="button" data-nav="ki">KI-Assistent</button>
       <button type="button" data-nav="mentor">Mentor</button>
+      <button type="button" data-nav="unis">Universitäten</button>
       <button type="button" data-nav="denksport">Denksport</button>
     </nav>
     <div class="sheet__more">
+      <button type="button" data-sheet-action="profil">Mein Profil</button>
+      <button type="button" data-sheet-action="tour">Tour wiederholen</button>
       <button type="button" data-sheet-action="profilbild">Profilbild</button>
       <button type="button" data-sheet-action="vorlagen">Vorlagen</button>
       <button type="button" data-sheet-action="delete">Meine Daten löschen</button>
@@ -203,8 +209,14 @@
     <!-- 2. Dashboard after login (src/app/dashboard.ts, texts in app-data/dashboard.json) -->
     <section class="dash" data-screen="dashboard" data-dash aria-label="Übersicht" hidden></section>
 
+    <!-- 2a. Onboarding after the first login, editable later via "Mein Profil" (src/app/onboarding.ts) -->
+    <section class="ob" data-screen="onboarding" aria-label="Kurz zu dir" hidden></section>
+
     <!-- 2b. Denksport: Sudoku (src/app/denksport.ts), only in the browser -->
     <section class="denk" data-screen="denksport" aria-labelledby="denk-title" hidden></section>
+
+    <!-- 2c. Universitäten: all universities with search and filters, no AI (src/app/unis.ts) -->
+    <section class="unis" data-screen="unis" aria-labelledby="unis-title" hidden></section>
 
     <!-- 3. Chat -->
     <section class="chat" data-screen="chat" aria-label="Gespräch mit Pathfinder" hidden>
@@ -214,6 +226,8 @@
         <button type="button" role="tab" data-tab="praktika">Praktika</button>
         <button type="button" role="tab" data-tab="studium">Studium</button>
       </nav>
+      <!-- deletes only the open tab's messages, after a confirm step -->
+      <div class="chat-clear" data-chat-clear hidden><button type="button" class="qbtn qbtn--muted chat-clear__btn" data-chat-clear-btn>Chatverlauf löschen</button></div>
       <!-- empty state: greeting and start suggestions -->
       <div class="welcome" data-welcome hidden>
         <h1 class="welcome__title">Hi, schön, dass du da bist.</h1>
@@ -247,6 +261,7 @@
       <section class="mentor-chat" data-mentor-chat aria-label="Gespräch mit deinem Mentor" hidden>
         <p class="lower-third mentor-chat__lt" data-lower-third><span class="lower-third__line" aria-hidden="true"></span><span class="lower-third__text">Maxi · Gründer und Mentor</span></p>
         <p class="mentor-chat__status" data-mentor-status>Ein Mensch ist informiert. Eine Antwort kann etwas dauern.</p>
+        <p class="mentor-plan">Aktuell schreibst du direkt mit dem Gründer von Pathfinder. <span class="mentor-plan__soon"><span class="mentor-plan__badge">Geplant</span>, aber noch nicht verfügbar: Du kannst später Fachleute aus den Berufsfeldern anschreiben, die dich interessieren.</span></p>
         <!-- shown while the conversation has no messages yet (pure CSS: .mentor-chat:has(> [data-mentor-log]:empty)) -->
         <div class="empty-film empty-film--plain mentor-empty"><div class="empty-film__text"><p class="empty-film__title">Noch keine Nachrichten.</p><p>Schreib deinem Mentor, wo du gerade stehst.</p></div></div>
         <div class="chat__log" data-mentor-log aria-live="polite"></div>

@@ -627,6 +627,7 @@ export class QuizApp {
         <div class="q-result__card" data-card></div>
         <div class="q-result__cta">
           <div class="q-result__buttons">
+            <a class="btn btn--primary btn--large" href="/app#entdecken">${R.explore}${ARROW}</a>
             <a class="btn btn--primary btn--large" href="${SIGNUP_URL}">${R.cta}${ARROW}</a>
             <button class="btn btn--glass" type="button" data-share>${R.share}</button>
           </div>

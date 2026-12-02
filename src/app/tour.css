@@ -1,0 +1,68 @@
+/* Tour (src/app/tour.ts): soft dim, a rounded cutout that glides, a bubble in the card style. */
+.tour { position: fixed; inset: 0; z-index: 400; pointer-events: auto; }
+/* the cutout: everything around it is dimmed by its big shadow, the outline is the accent */
+.tour__hole {
+  position: fixed;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--accent, #0066CC), 0 0 0 200vmax rgba(29, 29, 31, 0.42);
+  transition: left 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+.tour__hole.is-off { left: 50% !important; top: 50% !important; width: 0 !important; height: 0 !important; box-shadow: 0 0 0 200vmax rgba(29, 29, 31, 0.42); }
+
+.tour__bubble {
+  position: fixed;
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px 20px 16px;
+  border: 1px solid var(--linie, #E3DED3);
+  border-radius: 18px;
+  background: var(--papierkarte, #FBF9F4);
+  color: var(--tinte, #1D1D1F);
+  box-shadow: var(--shadow-lift);
+  transition: left 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tour__bubble.is-center { left: 50% !important; top: 50% !important; translate: -50% -50%; }
+.tour__arrow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: var(--papierkarte, #FBF9F4);
+  border: 1px solid var(--linie, #E3DED3);
+  transform: rotate(45deg);
+}
+.tour__arrow.is-up { top: -8px; border-right: 0; border-bottom: 0; }
+.tour__arrow.is-down { bottom: -8px; border-left: 0; border-top: 0; }
+.tour__arrow[hidden] { display: none; }
+.app .tour__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+.tour__text { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.tour__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.tour__dots { display: flex; gap: 6px; }
+.tour__dots[hidden] { display: none; }
+.tour__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--linie, #E3DED3); transition: background 0.2s ease; }
+.tour__dot.is-on { background: var(--accent, #0066CC); }
+.tour__actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.tour__skip {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 500 14px / 1 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tour__skip:hover { color: var(--tinte, #1D1D1F); }
+.tour__skip[hidden] { display: none; }
+.tour__skip:focus-visible { outline: 2px solid var(--accent, #0066CC); outline-offset: 2px; }
+.tour__next { min-height: 44px; }
+
+/* phones: the bubble sits at the bottom edge, the cutout always stays above it */
+@media (max-width: 640px) {
+  .tour__bubble:not(.is-center) { left: 16px; right: 16px; top: auto !important; bottom: calc(16px + env(safe-area-inset-bottom)); width: auto; }
+  .tour__bubble { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour__hole, .tour__bubble, .tour__dot { transition: none; }
+}

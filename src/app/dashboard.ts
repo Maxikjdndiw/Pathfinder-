@@ -57,6 +57,8 @@ export interface DashboardContext {
   ask(question?: string): void;
   openMentor(): void;
   unsave(id: string): void;
+  /** "Mehr entdecken" below the stories: the AI tab Orientierung */
+  explore?(): void;
 }
 
 const data = content as Content;
@@ -408,7 +410,7 @@ export function renderDashboard(root: HTMLElement, ctx: DashboardContext): void 
         </div>
       </div>
     </section>
-    ${cards.length ? `<section class="dash-sec" aria-labelledby="stories-title"><h2 class="dash-sec__title" id="stories-title">Zum Lesen</h2><div class="dash-stories${cards.length > 2 ? ' dash-stories--3' : ''}">${cards.join('')}</div></section>` : ''}
+    ${cards.length ? `<section class="dash-sec" aria-labelledby="stories-title"><h2 class="dash-sec__title" id="stories-title">Zum Lesen</h2><div class="dash-stories${cards.length > 2 ? ' dash-stories--3' : ''}">${cards.join('')}</div>${ctx.explore ? '<div class="dash-more"><button type="button" class="qbtn qbtn--strong" data-dash-explore>Mehr entdecken</button></div>' : ''}</section>` : ''}
     <section class="dash-sec" id="fristen" aria-labelledby="fristen-title" tabindex="-1">
       <div class="dash-sec__head"><h2 class="dash-sec__title" id="fristen-title">Meine Fristen</h2>${deadlines.length ? `<span class="count" aria-label="${deadlines.length} gespeichert">${deadlines.length}</span>` : ''}</div>
       ${
@@ -444,6 +446,7 @@ export function renderDashboard(root: HTMLElement, ctx: DashboardContext): void 
   // empty "Meine Fristen": the photo gets the film grain
   root.querySelectorAll<HTMLElement>('[data-empty-grain]').forEach((el) => mountGrain(el, 0.5));
   root.querySelector<HTMLButtonElement>('[data-dash="mentor"]')?.addEventListener('click', () => ctx.openMentor());
+  root.querySelector<HTMLButtonElement>('[data-dash-explore]')?.addEventListener('click', () => ctx.explore?.());
   root.querySelectorAll<HTMLButtonElement>('[data-unsave]').forEach((b) =>
     b.addEventListener('click', () => {
       ctx.unsave(b.dataset.unsave!);

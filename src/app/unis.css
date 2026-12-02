@@ -1,0 +1,72 @@
+/* "Universitäten" tab (src/app/unis.ts). Filters and cards reuse the assistant's classes. */
+.unis { padding: 56px 0 var(--section, 72px); }
+.unis__label {
+  margin: 0;
+  font: 500 11.5px / 1.4 var(--font-body);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--warmgrau, #6F6B63);
+}
+.app .unis__title { margin: 10px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5.4vw, 56px); line-height: 1.02; letter-spacing: -0.02em; }
+.unis__lead { margin: 14px 0 0; max-width: 56ch; color: var(--ink-muted); line-height: 1.55; }
+.unis .unis__search { margin-top: 28px; }
+.unis__filters { margin-top: 14px; }
+.unis__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 12px; }
+.unis__bar .recs__count { margin: 0; }
+.unis__sort { gap: 8px; }
+.unis__sort-icon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+/* reload: the icon turns once, the cards fade and settle again */
+.unis.is-reloading .unis__sort-icon { animation: unis-spin 0.65s linear; }
+.unis.is-reloading .unis__cards { opacity: 0.25; transform: translateY(6px); }
+.unis__cards { transition: opacity 0.25s ease, transform 0.25s ease; }
+@keyframes unis-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .unis.is-reloading .unis__sort-icon { animation: none; }
+  .unis__cards { transition: none; }
+  .unis.is-reloading .unis__cards { transform: none; }
+}
+
+/* the estimates on each card, marked as such right below them */
+.uni-est { margin-top: 12px; padding: 12px 14px; border: 1px dashed var(--linie, #E3DED3); border-radius: 12px; }
+.uni-est__list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.uni-est__list div { display: grid; gap: 4px; }
+.uni-est__list dt { font-size: 11.5px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--warmgrau, #6F6B63); }
+.uni-est__list dd { margin: 0; font-weight: 500; color: var(--ink); }
+.uni-est__level { display: inline-flex; align-items: center; gap: 6px; }
+.uni-est__level::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.uni-est__level--niedrig { color: #2F7D4F; }
+.uni-est__level--mittel { color: #8A6A16; }
+.uni-est__level--hoch { color: #A4501C; }
+.uni-est__level--sehr-hoch { color: #B42318; }
+.uni-est__note { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+
+/* "Mehr entdecken" below the stories on the dashboard */
+.dash-more { margin-top: 20px; }
+
+/* mentor tab: the plan, with a clear "Geplant" badge */
+.mentor-plan { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-muted); }
+.mentor-plan__badge {
+  display: inline-block;
+  margin-right: 1px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  color: #0066CC;
+}
+
+/* "Chatverlauf löschen" in each AI tab */
+.chat-clear { display: flex; justify-content: flex-end; margin: 8px 0 0; }
+.chat-clear[hidden] { display: none; }
+.chat-clear__btn { min-height: 36px; padding: 0 12px; font-size: 13.5px; }

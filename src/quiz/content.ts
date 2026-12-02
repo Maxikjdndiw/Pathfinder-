@@ -502,6 +502,8 @@ export const COPY = {
     pathsHeading: 'Deine Wege',
     wildcard: 'Wildcard',
     cta: 'Kostenlos mitmachen',
+    /** opens the signup (logged out) or straight the AI tab Orientierung (logged in) */
+    explore: 'Mehr entdecken',
     share: 'Als Story teilen',
     shareTitle: 'Mein Pathfinder Run Ergebnis',
     radarHeading: 'Dein Profil',

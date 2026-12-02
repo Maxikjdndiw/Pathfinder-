@@ -1,0 +1,84 @@
+/* Onboarding (src/app/onboarding.ts): full screen, one centered question per screen.
+   Existing tokens, fonts, the answer cards (.start) and the cost slider (.range2) only. */
+.ob {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  background: var(--papier, #F4F1EA);
+  color: var(--tinte, #1D1D1F);
+  overflow-y: auto;
+}
+.ob[hidden] { display: none; }
+.ob__bar { position: sticky; top: 0; height: 3px; background: var(--linie, #E3DED3); }
+.ob__fill { display: block; height: 100%; width: 0; background: var(--accent, #0066CC); transition: width 0.35s ease; }
+.ob__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 6px 12px; }
+.ob__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinte, #1D1D1F);
+  cursor: pointer;
+}
+.ob__back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ob__back:hover { background: var(--linie, #E3DED3); }
+.ob__back[hidden] { visibility: hidden; display: grid; }
+.ob__skip {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 500 14px / 1 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ob__skip:hover { color: var(--tinte, #1D1D1F); }
+.ob__skip[hidden] { display: none; }
+.ob__back:focus-visible, .ob__skip:focus-visible { outline: 2px solid var(--accent, #0066CC); outline-offset: 2px; }
+
+.ob__stage { flex: 1; display: grid; place-items: center; padding: 24px 20px 56px; }
+.ob__screen { width: min(100%, 640px); }
+.app .ob__q {
+  margin: 0 0 36px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: center;
+  outline: none;
+}
+
+/* answers: the existing start cards, large and easy to tap */
+.ob__cards { display: grid; gap: 12px; }
+.ob__cards--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app .ob-card { min-height: 64px; align-content: center; padding: 18px 20px; }
+.app .ob-card--small { min-height: 56px; padding: 14px 16px; }
+.app .ob-card--small .start__title { font-size: 15px; }
+.app .ob-card:hover { border-color: var(--line-strong); }
+.app .ob-card[aria-pressed="true"] { border-color: var(--accent, #0066CC); box-shadow: 0 0 0 1px var(--accent, #0066CC) inset; }
+.app .ob-card[aria-pressed="true"] .start__title { color: var(--accent, #0066CC); }
+
+.ob__budget { display: grid; gap: 20px; }
+.ob__amount { display: block; text-align: center; font: 500 22px / 1.2 var(--font-body); }
+.ob__range { height: 44px; }
+.ob__range input { pointer-events: auto; }
+.ob__next { display: flex; justify-content: center; margin-top: 32px; }
+.ob__next .btn { min-width: 200px; min-height: 52px; }
+
+@media (min-width: 720px) {
+  .ob__cards--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob__fill { transition: none; }
+}
+
+/* "Mein Profil" in the menus: nothing new, it uses the menu's own buttons */

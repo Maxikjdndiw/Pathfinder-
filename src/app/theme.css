@@ -26,7 +26,9 @@
 .app-main { width: min(var(--wrap), 100%); padding: 0 var(--gutter); }
 
 /* ---------- header ---------- */
-.app-head {
+/* ".app" in front: app.css can load after this file (separate CSS chunks), and its grid header
+   would put the news ticker into the same row and squeeze the navigation */
+.app-head, .app .app-head {
   display: block; padding: 0; gap: 0;
   background: rgba(250, 249, 245, 0.9);
   -webkit-backdrop-filter: blur(14px) saturate(140%);

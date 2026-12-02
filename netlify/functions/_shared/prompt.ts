@@ -40,9 +40,28 @@ export interface Profile {
   ziel?: string;
   naechster_schritt?: string;
   stufe?: string;
+  /** from the onboarding (src/app/onboarding.ts) */
+  schulsystem?: string;
+  schulstufe?: string;
+  schuljahre?: string;
+  abschlussjahr?: string;
+  jahre_bis_abschluss?: string;
+  fokus?: string;
+  richtung?: string;
+  studienziel?: string;
+  budget_jahr?: string;
+  budget_fuer?: string;
+  stipendium_noetig?: string;
+  so_guenstig_wie_moeglich?: string;
+  hilfe?: string[];
 }
-const PROFILE_TEXT = ['klasse', 'bundesland', 'note', 'cv_status', 'ziel', 'naechster_schritt', 'stufe'] as const;
-const PROFILE_LIST = ['interessen', 'felder', 'berufe'] as const;
+const PROFILE_TEXT = [
+  'klasse', 'bundesland', 'note', 'cv_status', 'ziel', 'naechster_schritt', 'stufe',
+  // onboarding
+  'schulsystem', 'schulstufe', 'schuljahre', 'abschlussjahr', 'jahre_bis_abschluss', 'fokus', 'richtung', 'studienziel',
+  'budget_jahr', 'budget_fuer', 'stipendium_noetig', 'so_guenstig_wie_moeglich',
+] as const;
+const PROFILE_LIST = ['interessen', 'felder', 'berufe', 'hilfe'] as const;
 
 /** Only the known profile fields, short, so a tampered browser cannot blow up the prompt. */
 export function cleanProfile(raw: unknown): Profile | null {
